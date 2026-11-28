@@ -1,0 +1,8 @@
+{
+  "candidate_id": "db98ae4b09e34266a404d252ef4765d2",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 0.019473745000141207,
+  "diagnostics": "IndentationError: expected an indented block after class definition on line 304 (solution.py, line 305)",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261118-154403/candidates/db98ae4b09e34266a404d252ef4765d2"
+}

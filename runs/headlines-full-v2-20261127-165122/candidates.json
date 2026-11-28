@@ -1,0 +1,578 @@
+[
+  {
+    "candidate_id": "93dd8c7657fc43e895b7163b6feb9433",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 16.667262805000064,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nTraceback (most recent call last):\n  File \"/solution.py\", line 977, in <module>\n    main()\n  File \"/solution.py\", line 973, in main\n    args.func(args)\n  File \"/solution.py\", line 787, in cmd_train\n    result = _train_one_fold(\n             ^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 717, in _train_one_fold\n    logits = model(ids_a, sc_a, ids_b, sc_b)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 488, in forward\n    u_a = self.utility(ids_a, scalars_a)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 478, in utility\n    z = self.encoder(ids, scalars)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 416, in forward\n    text_vec = self.encode_text(ids)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 397, in encode_text\n    acc = c if acc is None else acc + c\n                                ~~~~^~~\nRuntimeError: The size of tensor a (32) must match the size of tensor b (33) at non-singleton dimension 2\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/93dd8c7657fc43e895b7163b6feb9433"
+  },
+  {
+    "candidate_id": "fbe0a58f6858443685742caa28ea528c",
+    "status": "valid",
+    "metric": 0.6553191489361702,
+    "elapsed_seconds": 494.569402696,
+    "diagnostics": "Trusted validation accuracy=0.65531915; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/fbe0a58f6858443685742caa28ea528c"
+  },
+  {
+    "candidate_id": "f4fe54e886e349a3b23871cf6afc7996",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 600.0891049430002,
+    "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/f4fe54e886e349a3b23871cf6afc7996"
+  },
+  {
+    "candidate_id": "5b4ea5ba9dbd485ea55f3f03199fccdc",
+    "status": "valid",
+    "metric": 0.6510638297872341,
+    "elapsed_seconds": 531.2623410649994,
+    "diagnostics": "Trusted validation accuracy=0.65106383; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/5b4ea5ba9dbd485ea55f3f03199fccdc"
+  },
+  {
+    "candidate_id": "434a6761b2334325b5f90f1e8a19d85f",
+    "status": "valid",
+    "metric": 0.6351063829787233,
+    "elapsed_seconds": 15.448560722000366,
+    "diagnostics": "Trusted validation accuracy=0.63510638; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/434a6761b2334325b5f90f1e8a19d85f"
+  },
+  {
+    "candidate_id": "c3f5609c1d354dc792f649b4466c023b",
+    "status": "valid",
+    "metric": 0.6436170212765957,
+    "elapsed_seconds": 320.6655578339996,
+    "diagnostics": "Trusted validation accuracy=0.64361702; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c3f5609c1d354dc792f649b4466c023b"
+  },
+  {
+    "candidate_id": "d7db7cffdab14445b43d53849c67e46f",
+    "status": "valid",
+    "metric": 0.6478723404255319,
+    "elapsed_seconds": 492.64952990599977,
+    "diagnostics": "Trusted validation accuracy=0.64787234; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/d7db7cffdab14445b43d53849c67e46f"
+  },
+  {
+    "candidate_id": "ca16a245e48e49429bb4fe2a54986936",
+    "status": "valid",
+    "metric": 0.6893617021276596,
+    "elapsed_seconds": 232.07974922999983,
+    "diagnostics": "Trusted validation accuracy=0.68936170; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/ca16a245e48e49429bb4fe2a54986936"
+  },
+  {
+    "candidate_id": "3c8b3def66d843b18dea90fc8f0fd005",
+    "status": "valid",
+    "metric": 0.6542553191489362,
+    "elapsed_seconds": 267.6114594999999,
+    "diagnostics": "Trusted validation accuracy=0.65425532; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/3c8b3def66d843b18dea90fc8f0fd005"
+  },
+  {
+    "candidate_id": "608854d0a3c34157833424619f7e7102",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 299.66976489900026,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nfold 0 epoch 1 loss 0.6748 val_acc 0.6638\nfold 0 epoch 2 loss 0.5458 val_acc 0.6850\nfold 0 epoch 3 loss 0.3473 val_acc 0.6744\nfold 0 epoch 4 loss 0.2072 val_acc 0.6753\nfold 0 epoch 5 loss 0.1594 val_acc 0.6792\nfold 0 linear-only val_acc 0.7018\nfold 0 summary: best_acc=0.6850 best_epoch=2\nTraceback (most recent call last):\n  File \"/solution.py\", line 1371, in <module>\n    main()\n  File \"/solution.py\", line 1367, in main\n    args.func(args)\n  File \"/solution.py\", line 1123, in cmd_train\n    result = _train_one_fold(\n             ^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 1000, in _train_one_fold\n    fold_tfidf = TfidfPairUtility().fit(a_tr, b_tr)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 429, in fit\n    self.svd.fit(X_all)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/decomposition/_truncated_svd.py\", line 206, in fit\n    self.fit_transform(X)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/decomposition/_truncated_svd.py\", line 244, in fit_transform\n    U, Sigma, VT = _randomized_svd(\n                   ^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/extmath.py\", line 597, in _randomized_svd\n    Q = _randomized_range_finder(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/extmath.py\", line 378, in _randomized_range_finder\n    Q, _ = normalizer(A @ Q)\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/linalg/_decomp_lu.py\", line 350, in lu\n    P, L, U = _linalg_lu(a1, permute_l, overwrite_a)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nMemoryError\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/608854d0a3c34157833424619f7e7102"
+  },
+  {
+    "candidate_id": "b85a1ab7a6524d5aa22ec1bf0fd5d765",
+    "status": "valid",
+    "metric": 0.6808510638297872,
+    "elapsed_seconds": 505.19431311900007,
+    "diagnostics": "Trusted validation accuracy=0.68085106; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/b85a1ab7a6524d5aa22ec1bf0fd5d765"
+  },
+  {
+    "candidate_id": "c47711a056b94cecb0aa598c70d0c772",
+    "status": "valid",
+    "metric": 0.6531914893617021,
+    "elapsed_seconds": 150.4183188119996,
+    "diagnostics": "Trusted validation accuracy=0.65319149; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c47711a056b94cecb0aa598c70d0c772"
+  },
+  {
+    "candidate_id": "79ebf09c988b4fa18b310dd7254dc58e",
+    "status": "valid",
+    "metric": 0.6840425531914893,
+    "elapsed_seconds": 300.4118448500003,
+    "diagnostics": "Trusted validation accuracy=0.68404255; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/79ebf09c988b4fa18b310dd7254dc58e"
+  },
+  {
+    "candidate_id": "66d9df6bcebc4f56b14196704305f029",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 114.42349947200091,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nfold 0 epoch 1 loss 0.6758 val_acc 0.6668\nfold 0 epoch 2 loss 0.5447 val_acc 0.6867\nfold 0 epoch 3 loss 0.3256 val_acc 0.6769\nfold 0 epoch 4 loss 0.1989 val_acc 0.6704\nfold 0 epoch 5 loss 0.1584 val_acc 0.6718\nfold 0 linear-only val_acc 0.7011\nfold 0 summary: best_acc=0.6867 best_epoch=2\nfold 1 epoch 1 loss 0.6765 val_acc 0.6512\nfold 1 epoch 2 loss 0.5456 val_acc 0.6737\nfold 1 epoch 3 loss 0.3265 val_acc 0.6661\nfold 1 epoch 4 loss 0.2022 val_acc 0.6650\nfold 1 epoch 5 loss 0.1564 val_acc 0.6578\nfold 1 linear-only val_acc 0.6899\nfold 1 summary: best_acc=0.6737 best_epoch=2\nfold 2 epoch 1 loss 0.6781 val_acc 0.6610\nfold 2 epoch 2 loss 0.5479 val_acc 0.6820\nfold 2 epoch 3 loss 0.3271 val_acc 0.6729\nfold 2 epoch 4 loss 0.1993 val_acc 0.6776\nfold 2 epoch 5 loss 0.1628 val_acc 0.6682\nfold 2 linear-only val_acc 0.6997\nfold 2 summary: best_acc=0.6820 best_epoch=2\nCV accuracy: 0.6808 +/- 0.0054\nlinear-only OOF accuracy: 0.6969\nselected blend alpha: 0.7500 (OOF acc 0.7044)\nstacked meta OOF accuracy: 0.6952\nselected fusion mode: blend (OOF acc 0.7044)\nfinal training epochs: 4\nfinal epoch 1 loss 0.6572\nfinal epoch 2 loss 0.4870\nfinal epoch 3 loss 0.2934\nfinal epoch 4 loss 0.2011\nTraceback (most recent call last):\n  File \"/solution.py\", line 1767, in <module>\n    main()\n  File \"/solution.py\", line 1763, in main\n    args.func(args)\n  File \"/solution.py\", line 1568, in cmd_train\n    X_lin_all = final_tfidf.transform_diffs(a_texts, b_texts)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 598, in transform_diffs\n    d_c = (a_c - b_c).tocsr()\n           ~~~~^~~~~\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_base.py\", line 856, in __sub__\n    return self._sub_sparse(other)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_compressed.py\", line 261, in _sub_sparse\n    return self._binopt(other, '_minus_')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_compressed.py\", line 1221, in _binopt\n    data = np.empty(maxnnz, dtype=upcast(self.dtype, other.dtype))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 22.0 MiB for an array with shape (2881411,) and data type float64\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/66d9df6bcebc4f56b14196704305f029"
+  },
+  {
+    "candidate_id": "17dfc837e644458c98f33386fbde9da2",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.1280482820002362,
+    "diagnostics": "ValueError: Training did not save a model",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/17dfc837e644458c98f33386fbde9da2"
+  },
+  {
+    "candidate_id": "7dc75c4e2d014ff0a78f2e94bec7bccc",
+    "status": "valid",
+    "metric": 0.6425531914893617,
+    "elapsed_seconds": 71.34054995400038,
+    "diagnostics": "Trusted validation accuracy=0.64255319; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/7dc75c4e2d014ff0a78f2e94bec7bccc"
+  },
+  {
+    "candidate_id": "c20b694906b74ff8a73ca304c0616dd3",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.1272506629993586,
+    "diagnostics": "ValueError: Training did not save a model",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c20b694906b74ff8a73ca304c0616dd3"
+  },
+  {
+    "candidate_id": "eb580fd2b1644356ac559c05dbc0784f",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 145.0192546039998,
+    "diagnostics": "RuntimeError: Candidate train exited 139:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/eb580fd2b1644356ac559c05dbc0784f"
+  },
+  {
+    "candidate_id": "1e660c16a98a42869602a16b20544bd9",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.17884866500025964,
+    "diagnostics": "ValueError: Training did not save a model",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/1e660c16a98a42869602a16b20544bd9"
+  },
+  {
+    "candidate_id": "d61944513dbd407ea3d5c362d7132d30",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.1651400270002341,
+    "diagnostics": "ValueError: Training did not save a model",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/d61944513dbd407ea3d5c362d7132d30"
+  },
+  {
+    "candidate_id": "c3c97bc9f4684230927f5f8470bed210",
+    "status": "valid",
+    "metric": 0.6925531914893617,
+    "elapsed_seconds": 84.00486363600066,
+    "diagnostics": "Trusted validation accuracy=0.69255319; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c3c97bc9f4684230927f5f8470bed210"
+  },
+  {
+    "candidate_id": "eb9ce7972e32428484de09b8a634649c",
+    "status": "valid",
+    "metric": 0.7,
+    "elapsed_seconds": 69.07361188600044,
+    "diagnostics": "Trusted validation accuracy=0.70000000; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/eb9ce7972e32428484de09b8a634649c"
+  },
+  {
+    "candidate_id": "bd4fbb09b1f74061acd8601d60010ed8",
+    "status": "valid",
+    "metric": 0.6808510638297872,
+    "elapsed_seconds": 90.927042239,
+    "diagnostics": "Trusted validation accuracy=0.68085106; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/bd4fbb09b1f74061acd8601d60010ed8"
+  },
+  {
+    "candidate_id": "e9843eff3ddc444ca0696c39df3a3b61",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 90.3617191279991,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n[train] rows=8301 classes=[0, 1]\n[cv] fold 0: OOF seedbag(K=5)+multiC(|C|=3) collected (best_iter=16)\n[cv] fold 1: OOF seedbag(K=5)+multiC(|C|=3) collected (best_iter=16)\n[cv] alpha=0.00 oof_acc=0.6486\n[cv] alpha=0.25 oof_acc=0.6576\n[cv] alpha=0.50 oof_acc=0.6691\n[cv] alpha=0.75 oof_acc=0.6757\n[cv] alpha=1.00 oof_acc=0.6856\n[train] selected alpha=1.00 OOF accuracy=0.6856\nTraceback (most recent call last):\n  File \"/solution.py\", line 1960, in <module>\n    main()\n  File \"/solution.py\", line 1954, in main\n    run_train(args.data, args.model)\n  File \"/solution.py\", line 1891, in run_train\n    f\"(best_iter={getattr(ranker.model_, 'best_iteration', -1)})\"\n                          ^^^^^^^^^^^^^\nAttributeError: 'SeedBaggedGBMRanker' object has no attribute 'model_'. Did you mean: 'models_'?\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/e9843eff3ddc444ca0696c39df3a3b61"
+  },
+  {
+    "candidate_id": "848c5e9fdf0b4569ba02f3849e86d4dc",
+    "status": "valid",
+    "metric": 0.6606382978723404,
+    "elapsed_seconds": 29.99144569300006,
+    "diagnostics": "Trusted validation accuracy=0.66063830; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/848c5e9fdf0b4569ba02f3849e86d4dc"
+  },
+  {
+    "candidate_id": "67694ec728cc43f69013d435b2ac3bbf",
+    "status": "valid",
+    "metric": 0.6606382978723404,
+    "elapsed_seconds": 50.80530320999969,
+    "diagnostics": "Trusted validation accuracy=0.66063830; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/67694ec728cc43f69013d435b2ac3bbf"
+  },
+  {
+    "candidate_id": "d22132c5c1eb407b8acc97f0963eba55",
+    "status": "valid",
+    "metric": 0.698936170212766,
+    "elapsed_seconds": 150.99014382699897,
+    "diagnostics": "Trusted validation accuracy=0.69893617; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/d22132c5c1eb407b8acc97f0963eba55"
+  },
+  {
+    "candidate_id": "9dde19a769a84137b8b75ebed2755d9c",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 176.37426309799957,
+    "diagnostics": "RuntimeError: Candidate train exited 139:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/9dde19a769a84137b8b75ebed2755d9c"
+  },
+  {
+    "candidate_id": "eaf0baac71aa41d489d906bd0e783685",
+    "status": "valid",
+    "metric": 0.698936170212766,
+    "elapsed_seconds": 481.71591478499977,
+    "diagnostics": "Trusted validation accuracy=0.69893617; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/eaf0baac71aa41d489d906bd0e783685"
+  },
+  {
+    "candidate_id": "cc81f35ff24547888afbaa68b085c355",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 600.0649348940005,
+    "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/cc81f35ff24547888afbaa68b085c355"
+  },
+  {
+    "candidate_id": "49a60cfaba144e9bad9e25de64c20c22",
+    "status": "valid",
+    "metric": 0.6808510638297872,
+    "elapsed_seconds": 416.0278983099997,
+    "diagnostics": "Trusted validation accuracy=0.68085106; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/49a60cfaba144e9bad9e25de64c20c22"
+  },
+  {
+    "candidate_id": "22fbd2e0bc2147368cce189aa35db643",
+    "status": "valid",
+    "metric": 0.6829787234042554,
+    "elapsed_seconds": 14.915855432000171,
+    "diagnostics": "Trusted validation accuracy=0.68297872; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/22fbd2e0bc2147368cce189aa35db643"
+  },
+  {
+    "candidate_id": "2bcecb525abf44bdba14a937fad8205d",
+    "status": "valid",
+    "metric": 0.698936170212766,
+    "elapsed_seconds": 126.32512384899928,
+    "diagnostics": "Trusted validation accuracy=0.69893617; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/2bcecb525abf44bdba14a937fad8205d"
+  },
+  {
+    "candidate_id": "7448e18b27444db1ad9b12d4d7be2139",
+    "status": "valid",
+    "metric": 0.6808510638297872,
+    "elapsed_seconds": 97.86008462100108,
+    "diagnostics": "Trusted validation accuracy=0.68085106; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/7448e18b27444db1ad9b12d4d7be2139"
+  },
+  {
+    "candidate_id": "6b87ab3bae15442d881be8e6258f66c4",
+    "status": "valid",
+    "metric": 0.6819148936170213,
+    "elapsed_seconds": 22.44552749200011,
+    "diagnostics": "Trusted validation accuracy=0.68191489; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/6b87ab3bae15442d881be8e6258f66c4"
+  },
+  {
+    "candidate_id": "8059e5a8344d468cb7480de1592e47c2",
+    "status": "valid",
+    "metric": 0.6978723404255319,
+    "elapsed_seconds": 150.48782396999923,
+    "diagnostics": "Trusted validation accuracy=0.69787234; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/8059e5a8344d468cb7480de1592e47c2"
+  },
+  {
+    "candidate_id": "6acf17e7f016491b9fabc6ed6a7eea4b",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.016624678999505704,
+    "diagnostics": "SyntaxError: invalid character '—' (U+2014) (solution.py, line 6)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/6acf17e7f016491b9fabc6ed6a7eea4b"
+  },
+  {
+    "candidate_id": "fcf2231f10814bc781877e2730dadfd2",
+    "status": "valid",
+    "metric": 0.674468085106383,
+    "elapsed_seconds": 158.33082167800058,
+    "diagnostics": "Trusted validation accuracy=0.67446809; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/fcf2231f10814bc781877e2730dadfd2"
+  },
+  {
+    "candidate_id": "ceadd9cdd9ac49b1870c4a751b409b22",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 390.7140317760004,
+    "diagnostics": "RuntimeError: Candidate train exited 152:\n/solution.py:446: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n/solution.py:446: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/ceadd9cdd9ac49b1870c4a751b409b22"
+  },
+  {
+    "candidate_id": "052fd3255d6b477cb4811ff9468a7b2d",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 36.91775362299995,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nfold 0 epoch 1 loss 0.6748 val_acc 0.6638\nfold 0 epoch 2 loss 0.5458 val_acc 0.6850\nfold 0 epoch 3 loss 0.3473 val_acc 0.6744\nfold 0 epoch 4 loss 0.2072 val_acc 0.6753\nfold 0 epoch 5 loss 0.1594 val_acc 0.6792\nTraceback (most recent call last):\n  File \"/solution.py\", line 1363, in <module>\n    main()\n  File \"/solution.py\", line 1359, in main\n    args.func(args)\n  File \"/solution.py\", line 1122, in cmd_train\n    fold_gbm = fit_gbm_utility(X_tr_dense, y[tr])\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 739, in fit_gbm_utility\n    model.fit(X_aug, y_aug)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\", line 603, in fit\n    X_binned_train = self._bin_data(\n                     ^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\", line 1122, in _bin_data\n    X_binned = self._bin_mapper.fit_transform(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/base.py\", line 969, in fit_transform\n    return self.fit(X, **fit_params).transform(X)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py\", line 287, in fit\n    non_cat_thresholds = Parallel(n_jobs=self.n_threads, backend=\"threading\")(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 2096, in __call__\n    next(output)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1697, in _get_outputs\n    self._start(iterator, pre_dispatch)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1680, in _start\n    if self.dispatch_one_batch(iterator):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1562, in dispatch_one_batch\n    self._dispatch(tasks)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1459, in _dispatch\n    job = self._backend.submit(batch, callback=batch_tracker)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/_parallel_backends.py\", line 339, in submit\n    return self._get_pool().apply_async(\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/_parallel_backends.py\", line 507, in _get_pool\n    self._pool = ThreadPool(self._n_jobs)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/multiprocessing/pool.py\", line 930, in __init__\n    Pool.__init__(self, processes, initializer, initargs)\n  File \"/usr/lib/python3.12/multiprocessing/pool.py\", line 245, in __init__\n    self._task_handler.start()\n  File \"/usr/lib/python3.12/threading.py\", line 992, in start\n    _start_new_thread(self._bootstrap, ())\nRuntimeError: can't start new thread\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/052fd3255d6b477cb4811ff9468a7b2d"
+  },
+  {
+    "candidate_id": "aa6af6e4739b43478db6afe11c05f354",
+    "status": "valid",
+    "metric": 0.5670212765957446,
+    "elapsed_seconds": 417.6711223839993,
+    "diagnostics": "Trusted validation accuracy=0.56702128; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/aa6af6e4739b43478db6afe11c05f354"
+  },
+  {
+    "candidate_id": "4963d01d1499460a9572683c15f1ea1d",
+    "status": "valid",
+    "metric": 0.6904255319148936,
+    "elapsed_seconds": 407.69777450999936,
+    "diagnostics": "Trusted validation accuracy=0.69042553; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/4963d01d1499460a9572683c15f1ea1d"
+  },
+  {
+    "candidate_id": "dd836f6804254e03a670beb35f78b437",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 564.6978392750007,
+    "diagnostics": "RuntimeError: Candidate train exited 139:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/dd836f6804254e03a670beb35f78b437"
+  },
+  {
+    "candidate_id": "578eb1bc70c44ad08c18b9d17f5c5a72",
+    "status": "valid",
+    "metric": 0.6840425531914893,
+    "elapsed_seconds": 76.48494260000007,
+    "diagnostics": "Trusted validation accuracy=0.68404255; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/578eb1bc70c44ad08c18b9d17f5c5a72"
+  },
+  {
+    "candidate_id": "52a609f092d84e85a07a207da140432c",
+    "status": "valid",
+    "metric": 0.6787234042553192,
+    "elapsed_seconds": 110.15186414199889,
+    "diagnostics": "Trusted validation accuracy=0.67872340; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/52a609f092d84e85a07a207da140432c"
+  },
+  {
+    "candidate_id": "3d442bf6999f421188a5fa50455cdcd6",
+    "status": "valid",
+    "metric": 0.7021276595744681,
+    "elapsed_seconds": 61.12164091399973,
+    "diagnostics": "Trusted validation accuracy=0.70212766; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/3d442bf6999f421188a5fa50455cdcd6"
+  },
+  {
+    "candidate_id": "d017825642724c0e8477fbf4ac385d1b",
+    "status": "valid",
+    "metric": 0.7085106382978723,
+    "elapsed_seconds": 29.847896334002144,
+    "diagnostics": "Trusted validation accuracy=0.70851064; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/d017825642724c0e8477fbf4ac385d1b"
+  },
+  {
+    "candidate_id": "6e67dbd41a3f47eb883b6c9ad8d9ca5c",
+    "status": "valid",
+    "metric": 0.7021276595744681,
+    "elapsed_seconds": 50.48524336099945,
+    "diagnostics": "Trusted validation accuracy=0.70212766; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/6e67dbd41a3f47eb883b6c9ad8d9ca5c"
+  },
+  {
+    "candidate_id": "645f9b7ac6ac4cd4b2890f4333b05a64",
+    "status": "valid",
+    "metric": 0.7117021276595744,
+    "elapsed_seconds": 122.2737397810015,
+    "diagnostics": "Trusted validation accuracy=0.71170213; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/645f9b7ac6ac4cd4b2890f4333b05a64"
+  },
+  {
+    "candidate_id": "a0ff6ab08d7c4060b8b82831feb78578",
+    "status": "valid",
+    "metric": 0.6968085106382979,
+    "elapsed_seconds": 36.69849913700091,
+    "diagnostics": "Trusted validation accuracy=0.69680851; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/a0ff6ab08d7c4060b8b82831feb78578"
+  },
+  {
+    "candidate_id": "eebe4e122c0d435683c70ff8974a0a76",
+    "status": "valid",
+    "metric": 0.7053191489361702,
+    "elapsed_seconds": 46.494209764001425,
+    "diagnostics": "Trusted validation accuracy=0.70531915; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/eebe4e122c0d435683c70ff8974a0a76"
+  },
+  {
+    "candidate_id": "70add3339aae40f082cb0dd3ee665e8a",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.016315536999172764,
+    "diagnostics": "SyntaxError: unterminated string literal (detected at line 1) (solution.py, line 1)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/70add3339aae40f082cb0dd3ee665e8a"
+  },
+  {
+    "candidate_id": "baf44922837e400b8d06afd7f50008cc",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.02205164299812168,
+    "diagnostics": "SyntaxError: invalid character '—' (U+2014) (solution.py, line 147)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/baf44922837e400b8d06afd7f50008cc"
+  },
+  {
+    "candidate_id": "c02a1f99c9634aafba9a2dd810d15a29",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 109.62664904799749,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nview=word12 C=0.01 oof_acc=0.6427\nview=word12 C=0.03 oof_acc=0.6470\nview=word12 C=0.1 oof_acc=0.6540\nview=word12 C=0.3 oof_acc=0.6621\nview=word12 C=1.0 oof_acc=0.6750\nview=word12 C=3.0 oof_acc=0.6759\nview=word12 best C=3.0 oof_acc=0.6759\nview=char25 C=0.01 oof_acc=0.6639\nview=char25 C=0.03 oof_acc=0.6708\nview=char25 C=0.1 oof_acc=0.6780\nview=char25 C=0.3 oof_acc=0.6850\nview=char25 C=1.0 oof_acc=0.6877\nview=char25 C=3.0 oof_acc=0.6845\nview=char25 best C=1.0 oof_acc=0.6877\nview=word13 C=0.01 oof_acc=0.6558\nview=word13 C=0.03 oof_acc=0.6562\nview=word13 C=0.1 oof_acc=0.6639\nview=word13 C=0.3 oof_acc=0.6784\nview=word13 C=1.0 oof_acc=0.6859\nview=word13 C=3.0 oof_acc=0.6850\nview=word13 best C=1.0 oof_acc=0.6859\nview=svd C=0.3 oof_acc=0.6291\nview=svd C=1.0 oof_acc=0.6304\nview=svd C=3.0 oof_acc=0.6305\nview=svd best C=3.0 oof_acc=0.6305 rank=128\nblend weights: {'word12': 0.25, 'char25': 0.25, 'word13': 0.25, 'svd': 0.25}\nblend oof acc: 0.6902\nmeta oof acc: 0.7073\nadopting gbm_stack (meta_oof=0.7073 > blend_oof=0.6902)\nsaved head word12 -> /model/linear_word12.npz\nTraceback (most recent call last):\n  File \"/solution.py\", line 1930, in <module>\n    main()\n  File \"/solution.py\", line 1926, in main\n    args.func(args)\n  File \"/solution.py\", line 1656, in cmd_train\n    head = LinearBTUtility(C=float(best_C[view])).fit(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 1046, in fit\n    X = sp.vstack([X, X_sw], format=\"csr\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_construct.py\", line 1200, in vstack\n    return _block([[b] for b in blocks], format, dtype, return_spmatrix=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_construct.py\", line 1332, in _block\n    A = _compressed_sparse_stack(blocks[:, 0], 0, return_spmatrix)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_construct.py\", line 1019, in _compressed_sparse_stack\n    indices = np.empty(data.size, dtype=idx_dtype)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 22.0 MiB for an array with shape (5773092,) and data type int32\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c02a1f99c9634aafba9a2dd810d15a29"
+  },
+  {
+    "candidate_id": "72ec081d8c32443a8604ddfcab175fa2",
+    "status": "valid",
+    "metric": 0.7031914893617022,
+    "elapsed_seconds": 71.14484590000211,
+    "diagnostics": "Trusted validation accuracy=0.70319149; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/72ec081d8c32443a8604ddfcab175fa2"
+  },
+  {
+    "candidate_id": "c84b512e6ac14cc98fb75f9707bce597",
+    "status": "valid",
+    "metric": 0.5670212765957446,
+    "elapsed_seconds": 67.9255635710033,
+    "diagnostics": "Trusted validation accuracy=0.56702128; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c84b512e6ac14cc98fb75f9707bce597"
+  },
+  {
+    "candidate_id": "972a36733ec5446e83272badc62ef61f",
+    "status": "valid",
+    "metric": 0.6659574468085107,
+    "elapsed_seconds": 259.64112410300004,
+    "diagnostics": "Trusted validation accuracy=0.66595745; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/972a36733ec5446e83272badc62ef61f"
+  },
+  {
+    "candidate_id": "85263f927bc444828d16db72dfa29896",
+    "status": "valid",
+    "metric": 0.7085106382978723,
+    "elapsed_seconds": 161.93101954099984,
+    "diagnostics": "Trusted validation accuracy=0.70851064; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/85263f927bc444828d16db72dfa29896"
+  },
+  {
+    "candidate_id": "ce91033b9885436da13a08665048f146",
+    "status": "valid",
+    "metric": 0.6882978723404255,
+    "elapsed_seconds": 132.5066763270006,
+    "diagnostics": "Trusted validation accuracy=0.68829787; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/ce91033b9885436da13a08665048f146"
+  },
+  {
+    "candidate_id": "16046dba30bd41ef9fcd14d4c67be756",
+    "status": "valid",
+    "metric": 0.5829787234042553,
+    "elapsed_seconds": 109.89067336699736,
+    "diagnostics": "Trusted validation accuracy=0.58297872; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/16046dba30bd41ef9fcd14d4c67be756"
+  },
+  {
+    "candidate_id": "2c3ea241473d48e5b94da01b1ec9521b",
+    "status": "valid",
+    "metric": 0.6638297872340425,
+    "elapsed_seconds": 49.189938041999994,
+    "diagnostics": "Trusted validation accuracy=0.66382979; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/2c3ea241473d48e5b94da01b1ec9521b"
+  },
+  {
+    "candidate_id": "ee9a0c8f24a34623851a5fcca989af9f",
+    "status": "valid",
+    "metric": 0.6904255319148936,
+    "elapsed_seconds": 152.79550982900037,
+    "diagnostics": "Trusted validation accuracy=0.69042553; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/ee9a0c8f24a34623851a5fcca989af9f"
+  },
+  {
+    "candidate_id": "b0ec90d738ec499e9d1e936d1e509153",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 43.859895432000485,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n/solution.py:960: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\nLoaded 8301 training rows, label_map={0: 0, 1: 1}\n=== Fold 1/3 ===\nTraceback (most recent call last):\n  File \"/solution.py\", line 1977, in <module>\n    main()\n  File \"/solution.py\", line 1971, in main\n    run_train(args.data, args.model)\n  File \"/solution.py\", line 1669, in run_train\n    model, val_acc, best_epoch = train_model(\n                                 ^^^^^^^^^^^^\n  File \"/solution.py\", line 1546, in train_model\n    avg_loss = _train_epoch(\n               ^^^^^^^^^^^^^\n  File \"/solution.py\", line 1490, in _train_epoch\n    loss.backward()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/_tensor.py\", line 623, in backward\n    torch.autograd.backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 395, in backward\n    _engine_run_backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/graph.py\", line 1113, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: could not create a primitive\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/b0ec90d738ec499e9d1e936d1e509153"
+  },
+  {
+    "candidate_id": "0b6f491ca40349e2a672f4e438d65527",
+    "status": "valid",
+    "metric": 0.6723404255319149,
+    "elapsed_seconds": 298.5187450129997,
+    "diagnostics": "Trusted validation accuracy=0.67234043; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/0b6f491ca40349e2a672f4e438d65527"
+  },
+  {
+    "candidate_id": "8ce13535e1354661be5f5f87d6562f0f",
+    "status": "valid",
+    "metric": 0.6829787234042554,
+    "elapsed_seconds": 391.5501687920005,
+    "diagnostics": "Trusted validation accuracy=0.68297872; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/8ce13535e1354661be5f5f87d6562f0f"
+  },
+  {
+    "candidate_id": "0a1c05c9d6ac45ec873f88a364228a69",
+    "status": "valid",
+    "metric": 0.7085106382978723,
+    "elapsed_seconds": 31.24644632199852,
+    "diagnostics": "Trusted validation accuracy=0.70851064; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/0a1c05c9d6ac45ec873f88a364228a69"
+  },
+  {
+    "candidate_id": "f5a2a1f15e784f38bfc3346c90806b67",
+    "status": "valid",
+    "metric": 0.6946808510638298,
+    "elapsed_seconds": 71.81971996300126,
+    "diagnostics": "Trusted validation accuracy=0.69468085; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/f5a2a1f15e784f38bfc3346c90806b67"
+  },
+  {
+    "candidate_id": "be7181a0887648f0ae1ebf129ddccde0",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.01430824599810876,
+    "diagnostics": "SyntaxError: invalid character '—' (U+2014) (solution.py, line 3)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/be7181a0887648f0ae1ebf129ddccde0"
+  },
+  {
+    "candidate_id": "a964f435ba1149cea97f36bf73aa9514",
+    "status": "valid",
+    "metric": 0.6712765957446809,
+    "elapsed_seconds": 162.8865677770009,
+    "diagnostics": "Trusted validation accuracy=0.67127660; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/a964f435ba1149cea97f36bf73aa9514"
+  },
+  {
+    "candidate_id": "e792da9470e54cec86216ce18f366e38",
+    "status": "valid",
+    "metric": 0.675531914893617,
+    "elapsed_seconds": 233.4473525800022,
+    "diagnostics": "Trusted validation accuracy=0.67553191; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/e792da9470e54cec86216ce18f366e38"
+  },
+  {
+    "candidate_id": "369994ebf9be46f783383371e35847f0",
+    "status": "valid",
+    "metric": 0.7053191489361702,
+    "elapsed_seconds": 215.08970012099962,
+    "diagnostics": "Trusted validation accuracy=0.70531915; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/369994ebf9be46f783383371e35847f0"
+  },
+  {
+    "candidate_id": "dbad01ed2e48482ab86471fa11810fde",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 123.45031583500167,
+    "diagnostics": "RuntimeError: Candidate train exited 139:\n/solution.py:764: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n/solution.py:976: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n/solution.py:764: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/dbad01ed2e48482ab86471fa11810fde"
+  }
+]

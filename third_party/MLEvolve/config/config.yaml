@@ -132,7 +132,18 @@ agent:
     fusion_max_time_hours: 10
     fusion_min_successful_nodes: 2
     fusion_min_branches: 2
-
+    # Budget-progress alternative window (course integration): runs stopped early by
+    # budget protection never reach the 6-10h time window; when the integration
+    # exposes consumed-budget fraction, the same gate opens past 25% consumed.
+    # The original time window above is preserved unchanged; either condition suffices.
+    # Lower bound only: an upper bound would close the gate exactly at the end of the
+    # budget, including the final slice this mechanism exists to serve (runs stopping
+    # at the dispatch cap sit at fraction 1.0).
+    fusion_min_budget_fraction: 0.25
+    # Final-slice guarantee: once consumed budget reaches this fraction, the
+    # aggregation window opens even without global stagnation (a best that keeps
+    # improving within noise never stagnates). Branch-material requirements stay.
+    fusion_final_slice_fraction: 0.85
     # Stagnation detection master switch (ablation: set False for vanilla MCTS baseline)
     use_stagnation_detection: True
 

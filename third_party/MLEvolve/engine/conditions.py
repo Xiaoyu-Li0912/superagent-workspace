@@ -6,8 +6,45 @@ import time
 logger = logging.getLogger("MLEvolve")
 
 
+def budget_fraction(agent):
+    """Consumed-budget fraction from the optional course integration probe, else None."""
+    integration = getattr(agent, "integration", None)
+    probe = getattr(integration, "budget_progress", None)
+    if probe is None:
+        return None
+    try:
+        value = probe()
+    except Exception:
+        return None
+    if value is None:
+        return None
+    return max(0.0, min(1.0, float(value)))
+
+
+def _fusion_window_open(scfg, elapsed_time, agent):
+    """Original absolute-time window, OR a budget-progress window for short-budget runs.
+
+    The upstream time window [fusion_min_time_hours, fusion_max_time_hours] is kept
+    unchanged. Runs that stop early on budget protection never reach it, so an
+    alternative window on consumed-budget fraction (when the course integration
+    exposes one) opens the same gate without weakening any original condition.
+
+    The budget window has a lower bound only. An upper bound would close the gate
+    exactly at the end of the budget — including the final slice this mechanism
+    exists to serve (observed: runs stopping at the dispatch cap sit at fraction
+    1.0, where an upper bound of 0.95 fired before the final-slice check).
+    """
+    if scfg.fusion_min_time_hours * 3600 <= elapsed_time <= scfg.fusion_max_time_hours * 3600:
+        return True, "time"
+    fraction = budget_fraction(agent)
+    min_fraction = float(getattr(scfg, "fusion_min_budget_fraction", 0.25))
+    if fraction is not None and fraction >= min_fraction:
+        return True, "budget"
+    return False, ""
+
+
 def should_trigger_branch_fusion(agent) -> bool:
-    """Whether to trigger multi-branch aggregation: time window, min branches with success, global stagnation, under max attempts."""
+    """Whether to trigger multi-branch aggregation: time/budget window, min branches with success, global stagnation, under max attempts."""
     if agent.fusion_draft_count >= agent.max_fusion_drafts:
         return False
 
@@ -16,7 +53,8 @@ def should_trigger_branch_fusion(agent) -> bool:
 
     scfg = agent.scfg
     elapsed_time = time.time() - agent.search_start_time
-    if elapsed_time < scfg.fusion_min_time_hours * 3600 or elapsed_time > scfg.fusion_max_time_hours * 3600:
+    window_open, window_path = _fusion_window_open(scfg, elapsed_time, agent)
+    if not window_open:
         return False
 
     successful_branches = [
@@ -27,10 +65,18 @@ def should_trigger_branch_fusion(agent) -> bool:
         return False
 
     if not is_globally_stagnant(agent):
-        return False
+        # Final-slice guarantee: near the end of the authorized budget, open the
+        # aggregation window even without global stagnation — a search whose best
+        # keeps improving within noise may never stagnate before the budget ends.
+        # The min-successful-branches requirement above is intentionally kept.
+        fraction = budget_fraction(agent)
+        final_slice = float(getattr(scfg, "fusion_final_slice_fraction", 0.85))
+        if not (fraction is not None and fraction >= final_slice):
+            return False
+        window_path = "budget-final"
 
     logger.info(
-        f"Branch fusion conditions met at {elapsed_time/3600:.1f}h "
+        f"Branch fusion conditions met via {window_path} window at {elapsed_time/3600:.1f}h "
         f"with {len(successful_branches)} successful branches"
     )
     return True

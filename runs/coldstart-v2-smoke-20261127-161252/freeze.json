@@ -1,0 +1,17 @@
+{
+  "candidate": {
+    "candidate_id": "f853822d60824577b39b5f987a4b0699",
+    "status": "valid",
+    "metric": 0.6542553191489362,
+    "elapsed_seconds": 16.890671127000132,
+    "diagnostics": "Trusted validation accuracy=0.65425532; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coldstart-v2-smoke-20261127-161252/candidates/f853822d60824577b39b5f987a4b0699"
+  },
+  "files": {
+    "model/antisym_linear.pkl": "0cb85922abde7a4b3eb1d679b3ea6ad95f44dcd58af5600888b2b4f8e1533d7c",
+    "model/feat_antisym.pkl": "9bd495fcf82e066053cb6441e77fae4a96163d2c6b92f636eb63676ac3ef62cd",
+    "model/meta.json": "6f7814250c5e340cb493c52204564405c8749b3d1885f26dcdda884dd2741b73",
+    "solution.py": "ad1e120325aa46f4a846383a402566fa4bb6b48f0bee09997cbc61086f22f0c1"
+  },
+  "locked": true
+}

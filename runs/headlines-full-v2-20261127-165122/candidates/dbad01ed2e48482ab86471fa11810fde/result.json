@@ -1,0 +1,8 @@
+{
+  "candidate_id": "dbad01ed2e48482ab86471fa11810fde",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 123.45031583500167,
+  "diagnostics": "RuntimeError: Candidate train exited 139:\n/solution.py:764: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n/solution.py:976: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n/solution.py:764: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/dbad01ed2e48482ab86471fa11810fde"
+}

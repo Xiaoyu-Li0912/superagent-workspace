@@ -1,0 +1,285 @@
+{
+  "status": "frozen",
+  "stop_reason": "step_limit",
+  "candidates": 3,
+  "valid_candidates": 2,
+  "failed_candidates": 1,
+  "completed_steps": 3,
+  "best_candidate": "f853822d60824577b39b5f987a4b0699",
+  "validation_accuracy": 0.6542553191489362,
+  "cost": {
+    "cap_rmb": 8.0,
+    "charged_or_reserved_rmb": 0.699754,
+    "settled_rmb": 0.699754,
+    "unknown_reserved_rmb": 0.0,
+    "inflight_reserved_rmb": 0.0,
+    "max_unknown_calls": 1000000,
+    "input_tokens": 179054,
+    "output_tokens": 130175,
+    "unresolved_calls": 0,
+    "calls": [
+      {
+        "id": "1ca70392a87b4bc8a3fee34190e9e787",
+        "created": 1795767193.2089877,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 1036000,
+        "input_tokens": 680,
+        "output_tokens": 89,
+        "usage": "{\"completion_tokens\": 89, \"prompt_tokens\": 680, \"total_tokens\": 769, \"completion_tokens_details\": {\"reasoning_tokens\": 64}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "035fe34efb28470e9937788031d93627",
+        "created": 1795767196.582839,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 2004000,
+        "input_tokens": 1504,
+        "output_tokens": 125,
+        "usage": "{\"completion_tokens\": 125, \"prompt_tokens\": 1504, \"total_tokens\": 1629, \"completion_tokens_details\": {\"reasoning_tokens\": 71}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "07073ee0279c4fedbea26ff8fd122513",
+        "created": 1795767201.8366168,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 4489000,
+        "input_tokens": 1605,
+        "output_tokens": 721,
+        "usage": "{\"completion_tokens\": 721, \"prompt_tokens\": 1605, \"total_tokens\": 2326, \"completion_tokens_details\": {\"reasoning_tokens\": 512}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "9d5f9c944b0442e19dcabae8710bc722",
+        "created": 1795767246.677476,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 36901000,
+        "input_tokens": 3989,
+        "output_tokens": 8228,
+        "usage": "{\"completion_tokens\": 8228, \"prompt_tokens\": 3989, \"total_tokens\": 12217, \"completion_tokens_details\": {\"reasoning_tokens\": 4735}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "e72a277a8895419b92ec9c89fd08493c",
+        "created": 1795767451.7654686,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 32395000,
+        "input_tokens": 4311,
+        "output_tokens": 7021,
+        "usage": "{\"completion_tokens\": 7021, \"prompt_tokens\": 4311, \"total_tokens\": 11332, \"completion_tokens_details\": {\"reasoning_tokens\": 3699}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "f48d30178d9a4e34a8c4338ece660c46",
+        "created": 1795767618.6156836,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 57418000,
+        "input_tokens": 7318,
+        "output_tokens": 12525,
+        "usage": "{\"completion_tokens\": 12525, \"prompt_tokens\": 7318, \"total_tokens\": 19843, \"completion_tokens_details\": {\"reasoning_tokens\": 9547}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "48c9eb9af3804bfe9c2eedfdac2af55b",
+        "created": 1795767889.9006789,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 60457000,
+        "input_tokens": 10821,
+        "output_tokens": 12409,
+        "usage": "{\"completion_tokens\": 12409, \"prompt_tokens\": 10821, \"total_tokens\": 23230, \"completion_tokens_details\": {\"reasoning_tokens\": 10412}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "e5b6faa79c0c40f3b2825a2d78eaa732",
+        "created": 1795768158.3987682,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 40336000,
+        "input_tokens": 12072,
+        "output_tokens": 7066,
+        "usage": "{\"completion_tokens\": 7066, \"prompt_tokens\": 12072, \"total_tokens\": 19138, \"completion_tokens_details\": {\"reasoning_tokens\": 1926}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "199ce70157ac428598052de9d7a98af3",
+        "created": 1795768272.5809214,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 18768000,
+        "input_tokens": 9052,
+        "output_tokens": 2429,
+        "usage": "{\"completion_tokens\": 2429, \"prompt_tokens\": 9052, \"total_tokens\": 11481, \"completion_tokens_details\": {\"reasoning_tokens\": 2311}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "f624092c652f40d6b1c6fdba4c42115c",
+        "created": 1795768339.135614,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 32931000,
+        "input_tokens": 4107,
+        "output_tokens": 7206,
+        "usage": "{\"completion_tokens\": 7206, \"prompt_tokens\": 4107, \"total_tokens\": 11313, \"completion_tokens_details\": {\"reasoning_tokens\": 3974}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "feab4bd60f354950b500739cecce7452",
+        "created": 1795768496.9000816,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 31347000,
+        "input_tokens": 7371,
+        "output_tokens": 5994,
+        "usage": "{\"completion_tokens\": 5994, \"prompt_tokens\": 7371, \"total_tokens\": 13365, \"completion_tokens_details\": {\"reasoning_tokens\": 3188}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "a08373effafc47de9414fb2b2772a8ea",
+        "created": 1795768627.6120794,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 47545000,
+        "input_tokens": 10717,
+        "output_tokens": 9207,
+        "usage": "{\"completion_tokens\": 9207, \"prompt_tokens\": 10717, \"total_tokens\": 19924, \"completion_tokens_details\": {\"reasoning_tokens\": 7026}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "727fbfb3e34d44949cb53c1ff3cc8f05",
+        "created": 1795768822.769152,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 41340000,
+        "input_tokens": 12128,
+        "output_tokens": 7303,
+        "usage": "{\"completion_tokens\": 7303, \"prompt_tokens\": 12128, \"total_tokens\": 19431, \"completion_tokens_details\": {\"reasoning_tokens\": 1263}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "20708bbd1929430985a0424067117920",
+        "created": 1795768947.5397224,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 13687000,
+        "input_tokens": 9967,
+        "output_tokens": 930,
+        "usage": "{\"completion_tokens\": 930, \"prompt_tokens\": 9967, \"total_tokens\": 10897, \"completion_tokens_details\": {\"reasoning_tokens\": 812}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "8746672ecffd42ffb93bf5b6a01e96c5",
+        "created": 1795768975.3112276,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 47440000,
+        "input_tokens": 4224,
+        "output_tokens": 10804,
+        "usage": "{\"completion_tokens\": 10804, \"prompt_tokens\": 4224, \"total_tokens\": 15028, \"completion_tokens_details\": {\"reasoning_tokens\": 4228}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "18e58cfd044946b0a9043cbbd75272f1",
+        "created": 1795769201.090846,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 33062000,
+        "input_tokens": 10806,
+        "output_tokens": 5564,
+        "usage": "{\"completion_tokens\": 5564, \"prompt_tokens\": 10806, \"total_tokens\": 16370, \"completion_tokens_details\": {\"reasoning_tokens\": 2788}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "cc331adc4c6e4795b8e4082e050816da",
+        "created": 1795769344.9611528,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 43787000,
+        "input_tokens": 14111,
+        "output_tokens": 7419,
+        "usage": "{\"completion_tokens\": 7419, \"prompt_tokens\": 14111, \"total_tokens\": 21530, \"completion_tokens_details\": {\"reasoning_tokens\": 4912}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "d927d515ed9c47d286ad2d591a1e8a0f",
+        "created": 1795769528.7239294,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 59740000,
+        "input_tokens": 15876,
+        "output_tokens": 10966,
+        "usage": "{\"completion_tokens\": 10966, \"prompt_tokens\": 15876, \"total_tokens\": 26842, \"completion_tokens_details\": {\"reasoning_tokens\": 912}}"
+      },
+      {
+        "id": "03c9e147e0da46118888ff6e63ff88d3",
+        "created": 1795769761.4382265,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 67184000,
+        "input_tokens": 13884,
+        "output_tokens": 13325,
+        "usage": "{\"completion_tokens\": 13325, \"prompt_tokens\": 13884, \"total_tokens\": 27209, \"completion_tokens_details\": {\"reasoning_tokens\": 13229}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "8db7789efaa3401a866b8be23b041c3f",
+        "created": 1795770095.1657357,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 7146000,
+        "input_tokens": 6122,
+        "output_tokens": 256,
+        "usage": "{\"completion_tokens\": 256, \"prompt_tokens\": 6122, \"total_tokens\": 6378, \"completion_tokens_details\": {\"reasoning_tokens\": 65}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "bdaddc33ba3d4ed0b804c796f68323f5",
+        "created": 1795770102.3974454,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 8543000,
+        "input_tokens": 7435,
+        "output_tokens": 277,
+        "usage": "{\"completion_tokens\": 277, \"prompt_tokens\": 7435, \"total_tokens\": 7712, \"completion_tokens_details\": {\"reasoning_tokens\": 62}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "eeed09774a034256bc34d5d465e452dd",
+        "created": 1795770143.30195,
+        "state": "settled",
+        "reserve": 1179648000,
+        "charged": 12198000,
+        "input_tokens": 10954,
+        "output_tokens": 311,
+        "usage": "{\"completion_tokens\": 311, \"prompt_tokens\": 10954, \"total_tokens\": 11265, \"completion_tokens_details\": {\"reasoning_tokens\": 75}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      }
+    ]
+  },
+  "error_research": {
+    "searches": 0,
+    "cache_size": 0,
+    "hits": 0,
+    "misses": 0,
+    "hit_rate": 0.0,
+    "sources": []
+  },
+  "method_research": {
+    "searches": 3,
+    "cache_size": 3,
+    "hits": 1,
+    "misses": 2,
+    "hit_rate": 0.333,
+    "refused_queries": [
+      {
+        "phrase": "Shared Two-Tower Clickability Scorer",
+        "reason": "task-specific term(s) refused: ['two']"
+      },
+      {
+        "phrase": "TF-IDF text vectorization",
+        "reason": "single vague term refused: text"
+      }
+    ],
+    "sources": [
+      {
+        "query": "linear models",
+        "title": "eriklindernoren/ML-From-Scratch (★33463)",
+        "url": "https://github.com/eriklindernoren/ML-From-Scratch"
+      },
+      {
+        "query": "linear models",
+        "title": "h2oai/h2o-3 (★7532)",
+        "url": "https://github.com/h2oai/h2o-3"
+      },
+      {
+        "query": "linear models",
+        "title": "fla-org/flash-linear-attention (★6094)",
+        "url": "https://github.com/fla-org/flash-linear-attention"
+      }
+    ]
+  }
+}

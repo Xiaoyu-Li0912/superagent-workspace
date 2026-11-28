@@ -1,0 +1,8 @@
+{
+  "candidate_id": "1125d1f1914441c89812e0d9862bce62",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 59.375699367999914,
+  "diagnostics": "RuntimeError: Candidate train exited 134:\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/1125d1f1914441c89812e0d9862bce62"
+}

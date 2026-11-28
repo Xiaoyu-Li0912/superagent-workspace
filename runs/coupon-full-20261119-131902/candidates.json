@@ -1,0 +1,618 @@
+[
+  {
+    "candidate_id": "405a7bab1bb34d2eb2fbf78e46830105",
+    "status": "valid",
+    "metric": 0.7571428571428571,
+    "elapsed_seconds": 13.188117105000856,
+    "diagnostics": "Trusted validation accuracy=0.75714286; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/405a7bab1bb34d2eb2fbf78e46830105"
+  },
+  {
+    "candidate_id": "d6fd29f18bbb4efe91da72a5972b5f6e",
+    "status": "valid",
+    "metric": 0.7645320197044335,
+    "elapsed_seconds": 69.54651571100021,
+    "diagnostics": "Trusted validation accuracy=0.76453202; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/d6fd29f18bbb4efe91da72a5972b5f6e"
+  },
+  {
+    "candidate_id": "ac44a561a131448eaca641404f84aa7f",
+    "status": "valid",
+    "metric": 0.7714285714285715,
+    "elapsed_seconds": 131.32987506300015,
+    "diagnostics": "Trusted validation accuracy=0.77142857; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/ac44a561a131448eaca641404f84aa7f"
+  },
+  {
+    "candidate_id": "049baa1962804b4783f29d633cda24f0",
+    "status": "valid",
+    "metric": 0.7620689655172413,
+    "elapsed_seconds": 300.2702005279998,
+    "diagnostics": "Trusted validation accuracy=0.76206897; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/049baa1962804b4783f29d633cda24f0"
+  },
+  {
+    "candidate_id": "9aeead8f1927481fb0be160f8a12a7e4",
+    "status": "valid",
+    "metric": 0.7566502463054188,
+    "elapsed_seconds": 191.20504964700012,
+    "diagnostics": "Trusted validation accuracy=0.75665025; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/9aeead8f1927481fb0be160f8a12a7e4"
+  },
+  {
+    "candidate_id": "ea42c3b953d04de5bef6434bbd78fc6f",
+    "status": "valid",
+    "metric": 0.7665024630541872,
+    "elapsed_seconds": 503.2472707630004,
+    "diagnostics": "Trusted validation accuracy=0.76650246; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/ea42c3b953d04de5bef6434bbd78fc6f"
+  },
+  {
+    "candidate_id": "f3e7dba8fc58476bab95763d399332a3",
+    "status": "valid",
+    "metric": 0.765024630541872,
+    "elapsed_seconds": 62.845941307999965,
+    "diagnostics": "Trusted validation accuracy=0.76502463; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/f3e7dba8fc58476bab95763d399332a3"
+  },
+  {
+    "candidate_id": "f6e7ade694f24c8cbde87dd5fffc083a",
+    "status": "valid",
+    "metric": 0.7610837438423645,
+    "elapsed_seconds": 29.139229712999622,
+    "diagnostics": "Trusted validation accuracy=0.76108374; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/f6e7ade694f24c8cbde87dd5fffc083a"
+  },
+  {
+    "candidate_id": "dd61653918194bd0b0774c54b339152b",
+    "status": "valid",
+    "metric": 0.7620689655172413,
+    "elapsed_seconds": 317.95369991000007,
+    "diagnostics": "Trusted validation accuracy=0.76206897; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/dd61653918194bd0b0774c54b339152b"
+  },
+  {
+    "candidate_id": "8117755a32a1416ca43285f8b5f0c88a",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 600.0479181559995,
+    "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/8117755a32a1416ca43285f8b5f0c88a"
+  },
+  {
+    "candidate_id": "99564e5713b449488b91fce856a1e5a3",
+    "status": "valid",
+    "metric": 0.7620689655172413,
+    "elapsed_seconds": 203.07618652200017,
+    "diagnostics": "Trusted validation accuracy=0.76206897; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/99564e5713b449488b91fce856a1e5a3"
+  },
+  {
+    "candidate_id": "a59194c0208f447b9f2d84d9005c55ee",
+    "status": "valid",
+    "metric": 0.7551724137931034,
+    "elapsed_seconds": 489.94924134100074,
+    "diagnostics": "Trusted validation accuracy=0.75517241; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/a59194c0208f447b9f2d84d9005c55ee"
+  },
+  {
+    "candidate_id": "e6515795bf624a338c0ad69e0cd1a946",
+    "status": "valid",
+    "metric": 0.7551724137931034,
+    "elapsed_seconds": 425.1561493830004,
+    "diagnostics": "Trusted validation accuracy=0.75517241; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/e6515795bf624a338c0ad69e0cd1a946"
+  },
+  {
+    "candidate_id": "fba81c65ac934262a29c381f595ca6a7",
+    "status": "valid",
+    "metric": 0.7591133004926108,
+    "elapsed_seconds": 484.3068680359993,
+    "diagnostics": "Trusted validation accuracy=0.75911330; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/fba81c65ac934262a29c381f595ca6a7"
+  },
+  {
+    "candidate_id": "860ce5b856464d4b8180dc203612318a",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 80.4054622650001,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/860ce5b856464d4b8180dc203612318a"
+  },
+  {
+    "candidate_id": "0e823dfa952349b8b9e5ae92c14ce27f",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.026493935998587403,
+    "diagnostics": "SyntaxError: expected 'except' or 'finally' block (solution.py, line 1102)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/0e823dfa952349b8b9e5ae92c14ce27f"
+  },
+  {
+    "candidate_id": "2143c2107efd4fb0a3717ba602b325a0",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.02426758200090262,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 1095)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/2143c2107efd4fb0a3717ba602b325a0"
+  },
+  {
+    "candidate_id": "ca62a40dcf9e4e87912ec3792b7b279a",
+    "status": "valid",
+    "metric": 0.7571428571428571,
+    "elapsed_seconds": 24.074163956998746,
+    "diagnostics": "Trusted validation accuracy=0.75714286; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/ca62a40dcf9e4e87912ec3792b7b279a"
+  },
+  {
+    "candidate_id": "1f8f2aa7afc244cba456f55db90457aa",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.01316686700010905,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 1087)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/1f8f2aa7afc244cba456f55db90457aa"
+  },
+  {
+    "candidate_id": "7f8a476262a749a5a14743a274a347d8",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.007984396999745513,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 20)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/7f8a476262a749a5a14743a274a347d8"
+  },
+  {
+    "candidate_id": "8ad4d792f5ee4caaa635a1ff82bf675e",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.0067228610005258815,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 18)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/8ad4d792f5ee4caaa635a1ff82bf675e"
+  },
+  {
+    "candidate_id": "bdbc40b6c5874437bde2359964da94a1",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.008522786998582887,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 21)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/bdbc40b6c5874437bde2359964da94a1"
+  },
+  {
+    "candidate_id": "354936230fe74618bf03ee7cd184e6c5",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 5.566520394999316,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\nTraceback (most recent call last):\n  File \"/solution.py\", line 1154, in <module>\n    train(args.data, args.model)\n  File \"/solution.py\", line 1059, in train\n    oof, cb_used = _run_cv(X, y_enc)\n                   ^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 1008, in _run_cv\n    fe, lgb_m, cb_m, use_cb, bo_m = _fit_members(\n                                    ^^^^^^^^^^^^^\n  File \"/solution.py\", line 981, in _fit_members\n    bo_m = CredibilityBackoffModel().fit(X_tr_raw, y_tr)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 824, in fit\n    df = self._prepare(X)\n         ^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 800, in _prepare\n    if hs is not None and len(hs) == len(df):\n                          ^^^^^^^\nTypeError: object of type 'numpy.float64' has no len()\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/354936230fe74618bf03ee7cd184e6c5"
+  },
+  {
+    "candidate_id": "bf79acd3404e4263b9d6d7c61bb08fc9",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.005565448000197648,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 24)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/bf79acd3404e4263b9d6d7c61bb08fc9"
+  },
+  {
+    "candidate_id": "65cf10ede43c4a5aa16fd8b43928ae47",
+    "status": "valid",
+    "metric": 0.7625615763546798,
+    "elapsed_seconds": 75.48018182699889,
+    "diagnostics": "Trusted validation accuracy=0.76256158; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/65cf10ede43c4a5aa16fd8b43928ae47"
+  },
+  {
+    "candidate_id": "e25c7bf3bd72462ea93af1ab96545ef3",
+    "status": "valid",
+    "metric": 0.761576354679803,
+    "elapsed_seconds": 68.50283710599979,
+    "diagnostics": "Trusted validation accuracy=0.76157635; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/e25c7bf3bd72462ea93af1ab96545ef3"
+  },
+  {
+    "candidate_id": "03a7f85f461f460497642a886aefc03d",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.011376827000276535,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 616)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/03a7f85f461f460497642a886aefc03d"
+  },
+  {
+    "candidate_id": "4c8214fff0f94952a5904861dbaee37d",
+    "status": "valid",
+    "metric": 0.7620689655172413,
+    "elapsed_seconds": 7.2145541940008115,
+    "diagnostics": "Trusted validation accuracy=0.76206897; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/4c8214fff0f94952a5904861dbaee37d"
+  },
+  {
+    "candidate_id": "9291bd43a62f40c88e7bdb147c7f3bcb",
+    "status": "valid",
+    "metric": 0.7532019704433498,
+    "elapsed_seconds": 20.89251574300033,
+    "diagnostics": "Trusted validation accuracy=0.75320197; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/9291bd43a62f40c88e7bdb147c7f3bcb"
+  },
+  {
+    "candidate_id": "ce5c325e79ce4d4bafe1d6d9bdb4d6df",
+    "status": "valid",
+    "metric": 0.7630541871921183,
+    "elapsed_seconds": 73.14520637899841,
+    "diagnostics": "Trusted validation accuracy=0.76305419; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/ce5c325e79ce4d4bafe1d6d9bdb4d6df"
+  },
+  {
+    "candidate_id": "c11da0eb7b9547548c0bf7ef9a4ed6e1",
+    "status": "valid",
+    "metric": 0.7640394088669951,
+    "elapsed_seconds": 8.34337892700023,
+    "diagnostics": "Trusted validation accuracy=0.76403941; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/c11da0eb7b9547548c0bf7ef9a4ed6e1"
+  },
+  {
+    "candidate_id": "3f8ca643af5c4ff5905e0e4c74bc880e",
+    "status": "valid",
+    "metric": 0.7566502463054188,
+    "elapsed_seconds": 22.728519774000233,
+    "diagnostics": "Trusted validation accuracy=0.75665025; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/3f8ca643af5c4ff5905e0e4c74bc880e"
+  },
+  {
+    "candidate_id": "9c6acb6c30e8416ca1b07dda08553b1e",
+    "status": "valid",
+    "metric": 0.7640394088669951,
+    "elapsed_seconds": 89.04362731999936,
+    "diagnostics": "Trusted validation accuracy=0.76403941; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/9c6acb6c30e8416ca1b07dda08553b1e"
+  },
+  {
+    "candidate_id": "44eb241b2f6846998f7831dd1e8b07b2",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 326.73740699300106,
+    "diagnostics": "RuntimeError: Candidate train exited 152:\nany times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n/solution.py:299: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`\n  X[\"x__\" + cv + \"__\" + ov] = ((cpn_raw == cv) & (occ_raw == ov)).astype(float)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/44eb241b2f6846998f7831dd1e8b07b2"
+  },
+  {
+    "candidate_id": "03cb131230764369a4d6c63b98268c13",
+    "status": "valid",
+    "metric": 0.7596059113300493,
+    "elapsed_seconds": 20.35851335499865,
+    "diagnostics": "Trusted validation accuracy=0.75960591; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/03cb131230764369a4d6c63b98268c13"
+  },
+  {
+    "candidate_id": "874240750a004927803808d1775008c1",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.014784865999899921,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 718)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/874240750a004927803808d1775008c1"
+  },
+  {
+    "candidate_id": "5624f34d36564b7984f4f83f15a5f9b6",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.016369854000004125,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 716)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/5624f34d36564b7984f4f83f15a5f9b6"
+  },
+  {
+    "candidate_id": "d13ea8008911442a8aa3b90d585c086f",
+    "status": "valid",
+    "metric": 0.7576354679802956,
+    "elapsed_seconds": 140.37633488199936,
+    "diagnostics": "Trusted validation accuracy=0.75763547; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/d13ea8008911442a8aa3b90d585c086f"
+  },
+  {
+    "candidate_id": "4a96e433c5ba4f958442b7133c50cfa6",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 547.034389081,
+    "diagnostics": "RuntimeError: Candidate train exited 152:\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:653: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/4a96e433c5ba4f958442b7133c50cfa6"
+  },
+  {
+    "candidate_id": "5906b637b40d4bd5949236942c91d221",
+    "status": "valid",
+    "metric": 0.774384236453202,
+    "elapsed_seconds": 10.890417208000144,
+    "diagnostics": "Trusted validation accuracy=0.77438424; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/5906b637b40d4bd5949236942c91d221"
+  },
+  {
+    "candidate_id": "2fe746c6b92f49ffb69d6f410fe43066",
+    "status": "valid",
+    "metric": 0.7591133004926108,
+    "elapsed_seconds": 33.27367916500043,
+    "diagnostics": "Trusted validation accuracy=0.75911330; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/2fe746c6b92f49ffb69d6f410fe43066"
+  },
+  {
+    "candidate_id": "23d5221909de4704abf933f497a4a7e4",
+    "status": "valid",
+    "metric": 0.776847290640394,
+    "elapsed_seconds": 10.541392311000891,
+    "diagnostics": "Trusted validation accuracy=0.77684729; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/23d5221909de4704abf933f497a4a7e4"
+  },
+  {
+    "candidate_id": "88c8dd0a47c24d0cbca2c63ea0879bbc",
+    "status": "valid",
+    "metric": 0.7566502463054188,
+    "elapsed_seconds": 12.519887661999746,
+    "diagnostics": "Trusted validation accuracy=0.75665025; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/88c8dd0a47c24d0cbca2c63ea0879bbc"
+  },
+  {
+    "candidate_id": "87cefbe9f79d4572a66aeaedda58db42",
+    "status": "valid",
+    "metric": 0.774384236453202,
+    "elapsed_seconds": 37.498455069000556,
+    "diagnostics": "Trusted validation accuracy=0.77438424; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/87cefbe9f79d4572a66aeaedda58db42"
+  },
+  {
+    "candidate_id": "bd429622b9154ffcae2464ffee07df3c",
+    "status": "valid",
+    "metric": 0.7571428571428571,
+    "elapsed_seconds": 26.88569539400123,
+    "diagnostics": "Trusted validation accuracy=0.75714286; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/bd429622b9154ffcae2464ffee07df3c"
+  },
+  {
+    "candidate_id": "ff59378771214fccbdf18da23543333f",
+    "status": "valid",
+    "metric": 0.7620689655172413,
+    "elapsed_seconds": 17.074598526000045,
+    "diagnostics": "Trusted validation accuracy=0.76206897; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/ff59378771214fccbdf18da23543333f"
+  },
+  {
+    "candidate_id": "cb4b8293516f4dc7b72a7f1c468b3b33",
+    "status": "valid",
+    "metric": 0.7635467980295566,
+    "elapsed_seconds": 167.21192804400016,
+    "diagnostics": "Trusted validation accuracy=0.76354680; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/cb4b8293516f4dc7b72a7f1c468b3b33"
+  },
+  {
+    "candidate_id": "4f5579cee78e4907afe1dda2d362344e",
+    "status": "valid",
+    "metric": 0.774384236453202,
+    "elapsed_seconds": 197.79747557700102,
+    "diagnostics": "Trusted validation accuracy=0.77438424; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/4f5579cee78e4907afe1dda2d362344e"
+  },
+  {
+    "candidate_id": "f0f7c9f4ceaf40998cd93f4c198af2e9",
+    "status": "valid",
+    "metric": 0.7610837438423645,
+    "elapsed_seconds": 18.354966358001548,
+    "diagnostics": "Trusted validation accuracy=0.76108374; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/f0f7c9f4ceaf40998cd93f4c198af2e9"
+  },
+  {
+    "candidate_id": "287fcf9f668843fc83118e65ee043d64",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.013436287001240999,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 170)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/287fcf9f668843fc83118e65ee043d64"
+  },
+  {
+    "candidate_id": "c5bba2870ddf43488fcdb607eb5ec649",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.020391736001329264,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 170)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/c5bba2870ddf43488fcdb607eb5ec649"
+  },
+  {
+    "candidate_id": "7d950748883a4deda8ba5b3d98b9ea40",
+    "status": "valid",
+    "metric": 0.774384236453202,
+    "elapsed_seconds": 307.43773003599927,
+    "diagnostics": "Trusted validation accuracy=0.77438424; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/7d950748883a4deda8ba5b3d98b9ea40"
+  },
+  {
+    "candidate_id": "659854b08416409c9a07fe59f0b97b4a",
+    "status": "valid",
+    "metric": 0.7556650246305419,
+    "elapsed_seconds": 149.30456745899937,
+    "diagnostics": "Trusted validation accuracy=0.75566502; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/659854b08416409c9a07fe59f0b97b4a"
+  },
+  {
+    "candidate_id": "2f2c59297dea4bfdb3f1e8692dca1f4d",
+    "status": "valid",
+    "metric": 0.7714285714285715,
+    "elapsed_seconds": 201.02477187899785,
+    "diagnostics": "Trusted validation accuracy=0.77142857; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/2f2c59297dea4bfdb3f1e8692dca1f4d"
+  },
+  {
+    "candidate_id": "80b1efb4bdc04125896d822bf2c80bc7",
+    "status": "valid",
+    "metric": 0.7669950738916256,
+    "elapsed_seconds": 12.793738944001234,
+    "diagnostics": "Trusted validation accuracy=0.76699507; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/80b1efb4bdc04125896d822bf2c80bc7"
+  },
+  {
+    "candidate_id": "51d9c959c7384f368b7bb27bbda2bb35",
+    "status": "valid",
+    "metric": 0.7576354679802956,
+    "elapsed_seconds": 17.456435407002573,
+    "diagnostics": "Trusted validation accuracy=0.75763547; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/51d9c959c7384f368b7bb27bbda2bb35"
+  },
+  {
+    "candidate_id": "29744da0a18c44388dd41834ef4b24d4",
+    "status": "valid",
+    "metric": 0.7669950738916256,
+    "elapsed_seconds": 14.39659506800308,
+    "diagnostics": "Trusted validation accuracy=0.76699507; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/29744da0a18c44388dd41834ef4b24d4"
+  },
+  {
+    "candidate_id": "51b542d771034ca696f7e9c617de1493",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.017984229998546652,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 72)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/51b542d771034ca696f7e9c617de1493"
+  },
+  {
+    "candidate_id": "a61bbe6ea6b14f158f916dd65dba768f",
+    "status": "valid",
+    "metric": 0.7793103448275862,
+    "elapsed_seconds": 13.251431592001609,
+    "diagnostics": "Trusted validation accuracy=0.77931034; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/a61bbe6ea6b14f158f916dd65dba768f"
+  },
+  {
+    "candidate_id": "d0c122a8f1ab4235af9d3fe1f11bb4ab",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.012761144000251079,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 86)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/d0c122a8f1ab4235af9d3fe1f11bb4ab"
+  },
+  {
+    "candidate_id": "a37cf5a5abd245b49fe4b6f4c136209f",
+    "status": "valid",
+    "metric": 0.761576354679803,
+    "elapsed_seconds": 31.057418938999035,
+    "diagnostics": "Trusted validation accuracy=0.76157635; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/a37cf5a5abd245b49fe4b6f4c136209f"
+  },
+  {
+    "candidate_id": "f5a5628bf6e94789aba07f3dc9a7cd5b",
+    "status": "valid",
+    "metric": 0.7738916256157635,
+    "elapsed_seconds": 513.5237922449996,
+    "diagnostics": "Trusted validation accuracy=0.77389163; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/f5a5628bf6e94789aba07f3dc9a7cd5b"
+  },
+  {
+    "candidate_id": "5d7afcc32a504891b0d41a60e4c74ecd",
+    "status": "valid",
+    "metric": 0.7748768472906404,
+    "elapsed_seconds": 142.93176367600245,
+    "diagnostics": "Trusted validation accuracy=0.77487685; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/5d7afcc32a504891b0d41a60e4c74ecd"
+  },
+  {
+    "candidate_id": "2a24ddda340844f98646e05d26511db1",
+    "status": "valid",
+    "metric": 0.7665024630541872,
+    "elapsed_seconds": 102.90433992199905,
+    "diagnostics": "Trusted validation accuracy=0.76650246; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/2a24ddda340844f98646e05d26511db1"
+  },
+  {
+    "candidate_id": "f88a981ad4654576b9ab2287f8800a57",
+    "status": "valid",
+    "metric": 0.770935960591133,
+    "elapsed_seconds": 132.8720703709987,
+    "diagnostics": "Trusted validation accuracy=0.77093596; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/f88a981ad4654576b9ab2287f8800a57"
+  },
+  {
+    "candidate_id": "6ac82ae4f5dd4701af97328c99ff7067",
+    "status": "valid",
+    "metric": 0.7610837438423645,
+    "elapsed_seconds": 123.87421503199948,
+    "diagnostics": "Trusted validation accuracy=0.76108374; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/6ac82ae4f5dd4701af97328c99ff7067"
+  },
+  {
+    "candidate_id": "159f06c6543c4aa49cb55c9be38b3cc1",
+    "status": "valid",
+    "metric": 0.774384236453202,
+    "elapsed_seconds": 12.238731844998256,
+    "diagnostics": "Trusted validation accuracy=0.77438424; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/159f06c6543c4aa49cb55c9be38b3cc1"
+  },
+  {
+    "candidate_id": "5c470450034349fc804c098e293f2f26",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.023895780999737326,
+    "diagnostics": "IndentationError: expected an indented block after function definition on line 305 (solution.py, line 306)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/5c470450034349fc804c098e293f2f26"
+  },
+  {
+    "candidate_id": "948b2cb56ec748458fa73b01c0b4465e",
+    "status": "valid",
+    "metric": 0.7729064039408867,
+    "elapsed_seconds": 95.64267404100246,
+    "diagnostics": "Trusted validation accuracy=0.77290640; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/948b2cb56ec748458fa73b01c0b4465e"
+  },
+  {
+    "candidate_id": "79ee38c425e045848baf9b8e2c93a295",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.016474838001158787,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 304)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/79ee38c425e045848baf9b8e2c93a295"
+  },
+  {
+    "candidate_id": "70a2855c509e4584825bbded61a3a279",
+    "status": "valid",
+    "metric": 0.770935960591133,
+    "elapsed_seconds": 15.800313079998887,
+    "diagnostics": "Trusted validation accuracy=0.77093596; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/70a2855c509e4584825bbded61a3a279"
+  },
+  {
+    "candidate_id": "19fdc49158cb48738352ef72d989e087",
+    "status": "valid",
+    "metric": 0.7753694581280788,
+    "elapsed_seconds": 67.36013901700062,
+    "diagnostics": "Trusted validation accuracy=0.77536946; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/19fdc49158cb48738352ef72d989e087"
+  },
+  {
+    "candidate_id": "3dfa175c6e0e4b8dadf142b5453c8f30",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 223.19669412800067,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n/solution.py:596: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\n  self.encoder = nn.TransformerEncoder(enc_layer, num_layers=n_layers)\nOpenBLAS error: Memory allocation still failed after 10 retries, giving up.\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/3dfa175c6e0e4b8dadf142b5453c8f30"
+  },
+  {
+    "candidate_id": "9b009b3332734a4290efb53c981407d8",
+    "status": "valid",
+    "metric": 0.7738916256157635,
+    "elapsed_seconds": 33.70285017899732,
+    "diagnostics": "Trusted validation accuracy=0.77389163; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/9b009b3332734a4290efb53c981407d8"
+  },
+  {
+    "candidate_id": "4c11920d0f194b2a90ff5ea1526db523",
+    "status": "valid",
+    "metric": 0.776847290640394,
+    "elapsed_seconds": 13.561956956000358,
+    "diagnostics": "Trusted validation accuracy=0.77684729; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/4c11920d0f194b2a90ff5ea1526db523"
+  },
+  {
+    "candidate_id": "50a9aa0b253d4ce5850a6b8483bf77c1",
+    "status": "valid",
+    "metric": 0.7714285714285715,
+    "elapsed_seconds": 81.75361758600047,
+    "diagnostics": "Trusted validation accuracy=0.77142857; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/50a9aa0b253d4ce5850a6b8483bf77c1"
+  },
+  {
+    "candidate_id": "6b775f54a6cd47e7aced7ebcc4d9c14c",
+    "status": "valid",
+    "metric": 0.776847290640394,
+    "elapsed_seconds": 67.70572448100211,
+    "diagnostics": "Trusted validation accuracy=0.77684729; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/6b775f54a6cd47e7aced7ebcc4d9c14c"
+  }
+]

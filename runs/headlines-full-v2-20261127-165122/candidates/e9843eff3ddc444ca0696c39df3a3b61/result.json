@@ -1,0 +1,8 @@
+{
+  "candidate_id": "e9843eff3ddc444ca0696c39df3a3b61",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 90.3617191279991,
+  "diagnostics": "RuntimeError: Candidate train exited 1:\n[train] rows=8301 classes=[0, 1]\n[cv] fold 0: OOF seedbag(K=5)+multiC(|C|=3) collected (best_iter=16)\n[cv] fold 1: OOF seedbag(K=5)+multiC(|C|=3) collected (best_iter=16)\n[cv] alpha=0.00 oof_acc=0.6486\n[cv] alpha=0.25 oof_acc=0.6576\n[cv] alpha=0.50 oof_acc=0.6691\n[cv] alpha=0.75 oof_acc=0.6757\n[cv] alpha=1.00 oof_acc=0.6856\n[train] selected alpha=1.00 OOF accuracy=0.6856\nTraceback (most recent call last):\n  File \"/solution.py\", line 1960, in <module>\n    main()\n  File \"/solution.py\", line 1954, in main\n    run_train(args.data, args.model)\n  File \"/solution.py\", line 1891, in run_train\n    f\"(best_iter={getattr(ranker.model_, 'best_iteration', -1)})\"\n                          ^^^^^^^^^^^^^\nAttributeError: 'SeedBaggedGBMRanker' object has no attribute 'model_'. Did you mean: 'models_'?\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/e9843eff3ddc444ca0696c39df3a3b61"
+}

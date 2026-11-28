@@ -1,0 +1,74 @@
+[
+  {
+    "candidate_id": "c30d21be816449dcb6d159b692f8ff5d",
+    "status": "valid",
+    "metric": 0.7477832512315271,
+    "elapsed_seconds": 41.653569974000675,
+    "diagnostics": "Trusted validation accuracy=0.74778325; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/c30d21be816449dcb6d159b692f8ff5d"
+  },
+  {
+    "candidate_id": "e5ec3571dd30424ebac229288093dc45",
+    "status": "valid",
+    "metric": 0.7596059113300493,
+    "elapsed_seconds": 40.02586105499995,
+    "diagnostics": "Trusted validation accuracy=0.75960591; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/e5ec3571dd30424ebac229288093dc45"
+  },
+  {
+    "candidate_id": "1125d1f1914441c89812e0d9862bce62",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 59.375699367999914,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/1125d1f1914441c89812e0d9862bce62"
+  },
+  {
+    "candidate_id": "d061b61a6cb042de88fd0685e39b5e29",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 31.579655430000457,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/d061b61a6cb042de88fd0685e39b5e29"
+  },
+  {
+    "candidate_id": "2e6ba54769c249af95dea7a2e8cbe345",
+    "status": "valid",
+    "metric": 0.7512315270935961,
+    "elapsed_seconds": 14.123361282000587,
+    "diagnostics": "Trusted validation accuracy=0.75123153; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/2e6ba54769c249af95dea7a2e8cbe345"
+  },
+  {
+    "candidate_id": "563ca822fc5b458ab5af1472434bc9be",
+    "status": "valid",
+    "metric": 0.7463054187192119,
+    "elapsed_seconds": 38.189029127999675,
+    "diagnostics": "Trusted validation accuracy=0.74630542; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/563ca822fc5b458ab5af1472434bc9be"
+  },
+  {
+    "candidate_id": "fd55ae959b8c4bdba626f347fb70b90c",
+    "status": "valid",
+    "metric": 0.7655172413793103,
+    "elapsed_seconds": 42.6481941359998,
+    "diagnostics": "Trusted validation accuracy=0.76551724; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/fd55ae959b8c4bdba626f347fb70b90c"
+  },
+  {
+    "candidate_id": "05d2bfdf59b140918ea684c0de398402",
+    "status": "valid",
+    "metric": 0.7487684729064039,
+    "elapsed_seconds": 98.53328844800035,
+    "diagnostics": "Trusted validation accuracy=0.74876847; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/05d2bfdf59b140918ea684c0de398402"
+  },
+  {
+    "candidate_id": "93b78d9245ca47268deff2b6c953a5ff",
+    "status": "valid",
+    "metric": 0.7477832512315271,
+    "elapsed_seconds": 27.038722327999494,
+    "diagnostics": "Trusted validation accuracy=0.74778325; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/93b78d9245ca47268deff2b6c953a5ff"
+  }
+]

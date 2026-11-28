@@ -1,0 +1,90 @@
+[
+  {
+    "candidate_id": "45e56e9d8ff44afb9e54c1cfce48e6b2",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 25.953651656000147,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/45e56e9d8ff44afb9e54c1cfce48e6b2"
+  },
+  {
+    "candidate_id": "aba01029911a4de5bdae907a5936fbf8",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 29.694741453999995,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/aba01029911a4de5bdae907a5936fbf8"
+  },
+  {
+    "candidate_id": "117441c8975840a8945806e6d44db11d",
+    "status": "valid",
+    "metric": 0.7305418719211823,
+    "elapsed_seconds": 73.52408509900033,
+    "diagnostics": "Trusted validation accuracy=0.73054187; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/117441c8975840a8945806e6d44db11d"
+  },
+  {
+    "candidate_id": "20bd828e86c344329635f7c07cb70734",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 28.313435629000196,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/20bd828e86c344329635f7c07cb70734"
+  },
+  {
+    "candidate_id": "696aae4215254173949505ad66002295",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 1.7116974390000905,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\njoblib.externals.loky.process_executor._RemoteTraceback: \n\"\"\"\nTraceback (most recent call last):\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/_utils.py\", line 109, in __call__\n    return self.func(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 607, in __call__\n    return [func(*args, **kwargs) for func, args, kwargs in self.items]\n            ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 184, in __call__\n    return self.function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py\", line 82, in _find_binning_thresholds\n    bin_thresholds = sliding_window_view(distinct_values, 2).mean(axis=1)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/numpy/lib/_stride_tricks_impl.py\", line 439, in sliding_window_view\n    raise ValueError(\nValueError: window shape cannot be larger than input array shape\n\"\"\"\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/solution.py\", line 144, in <module>\n    main()\n  File \"/solution.py\", line 138, in main\n    train(args.data, args.model)\n  File \"/solution.py\", line 76, in train\n    model.fit(X_enc.to_numpy(dtype=float), y)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\", line 603, in fit\n    X_binned_train = self._bin_data(\n                     ^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\", line 1122, in _bin_data\n    X_binned = self._bin_mapper.fit_transform(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/_set_output.py\", line 327, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/base.py\", line 969, in fit_transform\n    return self.fit(X, **fit_params).transform(X)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py\", line 287, in fit\n    non_cat_thresholds = Parallel(n_jobs=self.n_threads, backend=\"threading\")(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 2098, in __call__\n    return output if self.return_generator else list(output)\n                                                ^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1704, in _get_outputs\n    yield from self._retrieve()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1806, in _retrieve\n    self._raise_error_fast()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 1885, in _raise_error_fast\n    error_job.get_result(self.timeout)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 780, in get_result\n    return self._return_or_raise()\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/joblib/parallel.py\", line 795, in _return_or_raise\n    raise self._result\nValueError: window shape cannot be larger than input array shape\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/696aae4215254173949505ad66002295"
+  },
+  {
+    "candidate_id": "a5c7ea9655014943bc2848b2caa48d2d",
+    "status": "valid",
+    "metric": 0.5881773399014778,
+    "elapsed_seconds": 4.3308750729993335,
+    "diagnostics": "Trusted validation accuracy=0.58817734; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/a5c7ea9655014943bc2848b2caa48d2d"
+  },
+  {
+    "candidate_id": "3e6b3fe0457f42c4ae8d0aa12347187f",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 21.679537798000638,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/3e6b3fe0457f42c4ae8d0aa12347187f"
+  },
+  {
+    "candidate_id": "1809d82ba92b41a0816cdf124debd505",
+    "status": "valid",
+    "metric": 0.7443349753694581,
+    "elapsed_seconds": 16.56034587999966,
+    "diagnostics": "Trusted validation accuracy=0.74433498; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/1809d82ba92b41a0816cdf124debd505"
+  },
+  {
+    "candidate_id": "dcb37d933bd3446a97c3bafce446d904",
+    "status": "valid",
+    "metric": 0.738423645320197,
+    "elapsed_seconds": 6.439743626000563,
+    "diagnostics": "Trusted validation accuracy=0.73842365; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/dcb37d933bd3446a97c3bafce446d904"
+  },
+  {
+    "candidate_id": "25218d4f375a44b4908a38380da6f160",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.01734846399995149,
+    "diagnostics": "SyntaxError: unterminated string literal (detected at line 5) (solution.py, line 5)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/25218d4f375a44b4908a38380da6f160"
+  },
+  {
+    "candidate_id": "6b34d96f6bd44dd8af7e3b40454248c6",
+    "status": "valid",
+    "metric": 0.7463054187192119,
+    "elapsed_seconds": 15.133587528000135,
+    "diagnostics": "Trusted validation accuracy=0.74630542; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/6b34d96f6bd44dd8af7e3b40454248c6"
+  }
+]

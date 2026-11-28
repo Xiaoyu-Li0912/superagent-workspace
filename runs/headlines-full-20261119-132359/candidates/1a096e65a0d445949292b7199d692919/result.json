@@ -1,0 +1,8 @@
+{
+  "candidate_id": "1a096e65a0d445949292b7199d692919",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 34.237943868,
+  "diagnostics": "RuntimeError: Candidate train exited 1:\nTraceback (most recent call last):\n  File \"/solution.py\", line 939, in <module>\n    _cli()\n  File \"/solution.py\", line 930, in _cli\n    train_pipeline(args.data, args.model)\n  File \"/solution.py\", line 850, in train_pipeline\n    pair_model.fit(\n  File \"/solution.py\", line 730, in fit\n    Xi = self._X_for(name, X)\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 693, in _X_for\n    return X[:, diff_slice]\n           ~^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_index.py\", line 30, in __getitem__\n    index, new_shape, _, _ = _validate_indices(key, self.shape, self.format)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_index.py\", line 407, in _validate_indices\n    idx = _asindices(idx, N, self_format)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/scipy/sparse/_index.py\", line 458, in _asindices\n    raise IndexError(f'index ({max_indx}) out of range')\nIndexError: index (112901) out of range\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261119-132359/candidates/1a096e65a0d445949292b7199d692919"
+}

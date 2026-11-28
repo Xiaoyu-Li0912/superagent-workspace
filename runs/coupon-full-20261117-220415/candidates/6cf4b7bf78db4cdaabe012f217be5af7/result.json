@@ -1,0 +1,8 @@
+{
+  "candidate_id": "6cf4b7bf78db4cdaabe012f217be5af7",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 0.019949368999732542,
+  "diagnostics": "IndentationError: expected an indented block after function definition on line 308 (solution.py, line 309)",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/6cf4b7bf78db4cdaabe012f217be5af7"
+}

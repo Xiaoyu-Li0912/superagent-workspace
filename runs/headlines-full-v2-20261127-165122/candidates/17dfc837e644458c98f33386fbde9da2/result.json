@@ -1,0 +1,8 @@
+{
+  "candidate_id": "17dfc837e644458c98f33386fbde9da2",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 0.1280482820002362,
+  "diagnostics": "ValueError: Training did not save a model",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/17dfc837e644458c98f33386fbde9da2"
+}

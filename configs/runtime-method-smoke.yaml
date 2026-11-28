@@ -1,0 +1,34 @@
+# 2026-11-27 method-research smoke validation.
+# Purpose: confirm that a REAL run lets the model actually issue `RESEARCH METHOD:`
+# and that the supervisor's retrieval + rewrite path fires end to end.
+#
+# Only scale knobs are reduced (steps / window / budget / dispatch cap). Every
+# policy value is copied unchanged from configs/runtime.yaml — the pending full
+# run config stays untouched.
+steps: 3
+# 2026-11-27: raised from 2400s. MLEvolve defers sandbox execution to the later
+# part of the window, and 3 branches x 3 stepwise steps + family proposal filled
+# 2400s before anything executed (candidates: 0, stop_reason: time_limit).
+time_limit_seconds: 5400
+candidate_timeout_seconds: 300
+candidate_memory_mb: 4096
+candidate_cpus: 2
+request_timeout_seconds: 1200
+max_output_tokens: 32768
+max_calls: 60
+budget_rmb: 8
+max_unknown_calls: 1000000
+unknown_call_estimate_rmb: 0.18
+network_retry_attempts: 2
+network_retry_backoff_seconds: 30
+network_cooldown_seconds: 120
+# Retrieval: exactly two moments, both in cold start (see configs/runtime.yaml).
+method_research_enabled: true
+method_research_max_searches: 40
+web_research_timeout_seconds: 20
+web_research_max_results: 3
+seed: 42
+model: DeepSeek-V4.1-Flash
+upstream_environment:
+  agent.search.num_gpus: 0
+  agent.memory_embedding_device: cpu

@@ -1,0 +1,69 @@
+{
+  "status": "failed",
+  "stop_reason": "budget_limit",
+  "candidates": 0,
+  "valid_candidates": 0,
+  "cost": {
+    "cap_rmb": 2.0,
+    "charged_or_reserved_rmb": 0.9,
+    "settled_rmb": 0.0,
+    "unknown_reserved_rmb": 0.9,
+    "inflight_reserved_rmb": 0.0,
+    "max_unknown_calls": 1000000,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "unresolved_calls": 5,
+    "calls": [
+      {
+        "id": "146c0917f1134e45ac293ccc404ab38e",
+        "created": 1795757973.5149255,
+        "state": "unknown",
+        "reserve": 1179648000,
+        "charged": 180000000,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage": null
+      },
+      {
+        "id": "f2bb81adb37a468590438e6382ab143d",
+        "created": 1795758095.731174,
+        "state": "unknown",
+        "reserve": 1179648000,
+        "charged": 180000000,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage": null
+      },
+      {
+        "id": "ea2d02bcf49f454ca97eacf577aefe92",
+        "created": 1795758219.036534,
+        "state": "unknown",
+        "reserve": 1179648000,
+        "charged": 180000000,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage": null
+      },
+      {
+        "id": "f1270970faa14e458107f3251dc92c1d",
+        "created": 1795758342.4743197,
+        "state": "unknown",
+        "reserve": 1179648000,
+        "charged": 180000000,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage": null
+      },
+      {
+        "id": "f11d3a7f7e2f4e4da907f414b0c28d3d",
+        "created": 1795758464.9624557,
+        "state": "unknown",
+        "reserve": 1179648000,
+        "charged": 180000000,
+        "input_tokens": null,
+        "output_tokens": null,
+        "usage": null
+      }
+    ]
+  }
+}

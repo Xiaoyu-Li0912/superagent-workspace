@@ -251,6 +251,35 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(ledger.summary()["output_tokens"], 100)
             self.assertEqual(ledger.summary()["unresolved_calls"], 0)
 
+    def test_empty_output_retries_with_variation_then_serves_from_cache(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 10000}
+        empty = {"model": policy["model"], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+                 "choices": [{"finish_reason": "stop", "message": {"content": ""}}]}
+        good = {"model": policy["model"], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+                "choices": [{"finish_reason": "stop", "message": {"content": "recovered answer"}}]}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 1, 1, 4)
+            gateway = Gateway(policy, ledger, Audit(root), content_retry_attempts=2)
+            with patch("urllib.request.urlopen",
+                       side_effect=[BytesIO(json.dumps(empty).encode()), BytesIO(json.dumps(good).encode())]) as transport:
+                self.assertEqual(gateway.call([{"role": "user", "content": "test"}]), "recovered answer")
+                self.assertEqual(transport.call_count, 2)
+                first = json.loads(transport.call_args_list[0].args[0].data)
+                second = json.loads(transport.call_args_list[1].args[0].data)
+                self.assertEqual(first["messages"], second["messages"][:-1])
+                self.assertTrue(second["messages"][-1]["content"].startswith("Your previous response"))
+                self.assertNotEqual(first["temperature"], second["temperature"])
+            # identical re-dispatch after the varied success is served from the local cache
+            with patch("urllib.request.urlopen", side_effect=AssertionError("cache hit expected")) as transport:
+                self.assertEqual(gateway.call([{"role": "user", "content": "test"}]), "recovered answer")
+                transport.assert_not_called()
+            summary = ledger.summary()
+            self.assertEqual(len(summary["calls"]), 2)
+            self.assertEqual(summary["unresolved_calls"], 0)
+
     def test_configured_timeout_and_output_cap_are_sent_to_provider(self):
         policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
                   "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
@@ -273,6 +302,37 @@ class GatewayTests(unittest.TestCase):
                 gateway.call([], max_tokens=32768)
                 self.assertEqual(json.loads(transport.call_args.args[0].data)["max_tokens"], 16384)
 
+    def test_unknown_calls_booked_at_team_estimate(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 200000}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 20, 1, 4, max_unknown_calls=1000000)
+            gateway = Gateway(policy, ledger, Audit(root), unknown_estimate_rmb=0.18)
+            with patch("urllib.request.urlopen", side_effect=TimeoutError):
+                with self.assertRaises(TransientLLMError):
+                    gateway.call([])
+            cost = ledger.summary()
+            self.assertEqual(cost["unresolved_calls"], 1)
+            self.assertAlmostEqual(cost["unknown_reserved_rmb"], 0.18, places=6)
+            # budget accounting keeps the estimate, not the worst-case reservation
+            self.assertAlmostEqual(cost["charged_or_reserved_rmb"], 0.18, places=6)
+
+    def test_unknown_estimate_never_exceeds_worst_case_reservation(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 10000}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 20, 1, 4, max_unknown_calls=1000000)
+            gateway = Gateway(policy, ledger, Audit(root), unknown_estimate_rmb=0.18)
+            with patch("urllib.request.urlopen", side_effect=TimeoutError):
+                with self.assertRaises(TransientLLMError):
+                    gateway.call([])
+            # reservation (0.042768) < estimate (0.18): never book more than worst case
+            self.assertAlmostEqual(ledger.summary()["unknown_reserved_rmb"], 0.042768, places=6)
+
     def test_timeout_retains_reservation_and_never_retries(self):
         policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
                   "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
@@ -290,6 +350,157 @@ class GatewayTests(unittest.TestCase):
                 self.assertEqual(transport.call_args.kwargs["timeout"], 900)
             self.assertEqual(ledger.summary()["unresolved_calls"], 1)
             self.assertAlmostEqual(ledger.summary()["charged_or_reserved_rmb"], 0.075536)
+
+
+class WebToolsTests(unittest.TestCase):
+    """Offline tests for supervisor-side error research (network patched out)."""
+
+    def test_docs_research_survives_unreachable_page(self):
+        from superagent import web_tools
+        with patch.object(web_tools, "_fetch", side_effect=OSError("network down")):
+            self.assertEqual(web_tools.docs_research(["sklearn"], ["lightgbm"]), [])
+
+    def test_relevant_paragraphs_keeps_only_on_topic_text(self):
+        from superagent import web_tools
+        raw = ("<html><body><p>" + "Filler sentence about unrelated matters entirely here. " * 3 + "</p>"
+               "<p>LightGBM handles categorical features natively through the categorical_feature "
+               "argument and is a strong baseline for tabular classification tasks.</p>"
+               "<p>Another unrelated paragraph about shipping logistics and warehouse inventory "
+               "management systems that has nothing to do with the keywords.</p></body></html>")
+        paras = web_tools.relevant_paragraphs(raw, ["lightgbm", "tabular", "categorical"])
+        self.assertEqual(len(paras), 1)
+        self.assertIn("LightGBM", paras[0])
+
+
+class MethodResearchTests(unittest.TestCase):
+    """Retrieval at exactly two cold-start moments (2026-11-27 scope decision).
+
+    1. proposing the method families to explore;
+    2. a branch turning its family into concrete code.
+    Nowhere else: no error-driven lookup, no in-loop refresh. Distinct from the
+    removed knowledge base — nothing is pre-supplied by the code author, and
+    queries may not carry task/dataset identity.
+    """
+
+    TASK = ("Predict acceptance of a coupon from categorical customer and trip "
+            "features. tabular coupon expiration temperature direction")
+
+    def _researcher(self, **kw):
+        from superagent.web_tools import MethodResearcher
+        return MethodResearcher(self.TASK, **kw)
+
+    @staticmethod
+    def _repo(title="someone/LightGBM (★9)", snippet="gradient boosting implementation"):
+        return {"site": "github", "title": title, "url": "https://x",
+                "score": 9, "snippet": snippet, "topics": []}
+
+    def test_accepts_generic_search_terms(self):
+        r = self._researcher()
+        cases = (
+            ("gradient boosting", "someone/LightGBM (★9)", "gradient boosting implementation"),
+            ("learning to rank pairwise", "a/LambdaMART (★225)", "pairwise learning to rank"),
+            ("siamese network sentence similarity", "b/siamese-triplet (★300)",
+             "siamese network for sentence similarity"),
+        )
+        for terms, title, snippet in cases:
+            with patch("superagent.web_tools._gh_repo_search",
+                       return_value=[self._repo(title, snippet)]):
+                self.assertTrue(r.research_family("Some family", "tabular", terms),
+                                f"{terms} returned nothing")
+
+    def test_refuses_dataset_identity_in_query(self):
+        r = self._researcher()
+        self.assertEqual(r.research_family("coupon acceptance model", "tabular", "coupon"), "")
+        self.assertTrue(r.rejected)
+        self.assertIn("coupon", r.rejected[0]["reason"])
+
+    def test_refuses_column_names(self):
+        r = self._researcher()
+        self.assertEqual(r.research_family("something", "tabular", "expiration temperature"), "")
+
+    def test_generic_ml_words_are_not_blocked(self):
+        """v1 over-rejected: 'Antisymmetric Sparse Difference Linear Model' died
+        because linear/model/difference also appear in the task description."""
+        r = self._researcher()
+        with patch("superagent.web_tools._gh_repo_search", return_value=[self._repo()]):
+            self.assertTrue(r.research_family(
+                "Antisymmetric Sparse Difference Linear Model", "tabular",
+                "linear model difference"))
+        self.assertEqual(r.rejected, [])
+
+    def test_strips_digits_and_paths(self):
+        r = self._researcher()
+        with patch("superagent.web_tools._gh_repo_search", return_value=[self._repo()]):
+            block = r.research_family("fam", "tabular", "gradient boosting 2024 /tmp/x.csv")
+        self.assertIn("UNVERIFIED", block)
+        self.assertNotIn("2024", block.splitlines()[2] if len(block.splitlines()) > 2 else block)
+
+    def test_block_is_labelled_unverified(self):
+        r = self._researcher()
+        with patch("superagent.web_tools._gh_repo_search", return_value=[self._repo()]):
+            block = r.research_family("fam", "tabular", "gradient boosting")
+        self.assertIn("UNVERIFIED", block)
+
+    def test_degrades_to_empty_when_network_down(self):
+        from superagent import web_tools
+        r = self._researcher()
+        with patch.object(web_tools, "_gh_repo_search", side_effect=OSError("down")), \
+             patch.object(web_tools, "_se_search", side_effect=OSError("down")):
+            self.assertEqual(r.research_family("fam", "tabular", "gradient boosting"), "")
+
+    def test_result_is_cached(self):
+        from superagent import web_tools
+        r = self._researcher()
+        with patch.object(web_tools, "_gh_repo_search",
+                          return_value=[self._repo()]) as gh:
+            first = r.research_family("fam", "tabular", "gradient boosting")
+            second = r.research_family("fam", "tabular", "gradient boosting")
+        self.assertEqual(first, second)
+        self.assertEqual(gh.call_count, 1)
+
+    def test_max_searches_is_enforced(self):
+        from superagent import web_tools
+        r = self._researcher(max_searches=1)
+        with patch.object(web_tools, "_gh_repo_search", return_value=[self._repo()]):
+            self.assertTrue(r.research_family("a", "tabular", "gradient boosting"))
+            self.assertEqual(r.research_family("b", "tabular", "logistic regression"), "")
+
+    def test_integration_is_inert_without_researcher(self):
+        from superagent.mlevolve_adapter import CourseIntegration
+        runtime = {"candidate_cpus": 2, "candidate_memory_mb": 4096,
+                   "candidate_timeout_seconds": 600}
+        self.assertEqual(CourseIntegration(None, None, runtime).method_research_family("x"), "")
+
+    def test_integration_swallows_provider_errors(self):
+        from superagent.mlevolve_adapter import CourseIntegration
+        runtime = {"candidate_cpus": 2, "candidate_memory_mb": 4096,
+                   "candidate_timeout_seconds": 600}
+
+        class Broken:
+            @staticmethod
+            def research_family(*a, **k):
+                raise RuntimeError("provider exploded")
+
+        integration = CourseIntegration(None, None, runtime, method_researcher=Broken())
+        self.assertEqual(integration.method_research_family("x", "y"), "")
+
+    def test_integration_exposes_modality(self):
+        from superagent.mlevolve_adapter import CourseIntegration
+        runtime = {"candidate_cpus": 2, "candidate_memory_mb": 4096,
+                   "candidate_timeout_seconds": 600}
+        self.assertEqual(CourseIntegration({"modality": "text_pair"}, None, runtime).modality,
+                         "text_pair")
+
+    def test_error_research_interface_is_gone(self):
+        """Retrieval no longer happens on crashes (2026-11-27 scope decision)."""
+        from superagent.mlevolve_adapter import CourseIntegration
+        runtime = {"candidate_cpus": 2, "candidate_memory_mb": 4096,
+                   "candidate_timeout_seconds": 600}
+        self.assertFalse(hasattr(CourseIntegration(None, None, runtime), "error_research"))
+
+    def test_error_researcher_class_is_gone(self):
+        from superagent import web_tools
+        self.assertFalse(hasattr(web_tools, "ErrorResearcher"))
 
 
 class BudgetTests(unittest.TestCase):

@@ -1,0 +1,22 @@
+steps: 3
+time_limit_seconds: 1800
+candidate_timeout_seconds: 300
+candidate_memory_mb: 4096
+candidate_cpus: 2
+request_timeout_seconds: 900
+max_output_tokens: 16384
+max_calls: 40
+budget_rmb: 2
+max_unknown_calls: 2
+network_retry_attempts: 2
+network_retry_backoff_seconds: 30
+network_cooldown_seconds: 120
+seed: 42
+model: DeepSeek-V4.1-Flash
+upstream_environment:
+  agent.search.num_gpus: 0
+  agent.memory_embedding_device: cpu
+  agent.memory_embedding_model_path: /home/qli867/.cache/huggingface/hub/models--BAAI--bge-base-en-v1.5/snapshots/a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+# Smoke validation runtime: tiny steps/budget/window to verify the full
+# API -> generation -> sandbox -> trusted scoring -> freeze pipeline.
+# The pending full-run config remains configs/runtime.yaml untouched.

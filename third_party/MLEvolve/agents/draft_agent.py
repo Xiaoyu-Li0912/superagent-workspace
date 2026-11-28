@@ -6,9 +6,15 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
-from llm import compile_prompt_to_md
+from llm import compile_prompt_to_md, generate
 from engine.search_node import SearchNode
 from agents.coder import plan_and_code_query, stepwise_plan_and_code_query
+from agents.coldstart_families import (
+    family_directive,
+    _current_branch_index,
+    _parallel_draft_count,
+)
+from agents import coldstart_families
 from agents.triggers import register_node
 from agents.prompts import (
     ROBUSTNESS_GENERALIZATION_STRATEGY,
@@ -20,6 +26,96 @@ from agents.prompts import (
 from agents.planner import build_chat_prompt_for_model
 
 logger = logging.getLogger("MLEvolve")
+
+
+def _implementation_references(agent, family):
+    """Retrieval moment #2 of exactly two: first concrete algorithm per branch.
+
+    Moment #1 (in `_families_for_run`) looks up each family at the CONCEPT level,
+    while the run is still deciding what to explore. This one happens only when a
+    branch is about to turn its assigned family into actual code, so the query is
+    implementation-oriented ("how is this built in sklearn/torch") rather than
+    conceptual. It runs once per branch and never again — no in-loop refresh, no
+    per-step re-query.
+
+    Returns a prompt-ready block or "".
+    """
+    if not family:
+        return ""
+    integration = getattr(agent, "integration", None)
+    lookup = getattr(integration, "method_research_family", None) if integration else None
+    if lookup is None:
+        return ""
+    terms = family.get("search_terms") or ""
+    try:
+        return lookup(family["name"], f"{terms} python implementation") or ""
+    except TypeError:
+        try:
+            return lookup(family["name"]) or ""
+        except Exception:
+            return ""
+    except Exception:
+        return ""
+
+
+def _families_for_run(agent, parallel, branch_index):
+    """Propose families ONCE per run, then hand each branch its own.
+
+    Retrieval happens here (moment #1 of exactly two): once per run the model
+    proposes the method families, and every proposed family is looked up
+    unconditionally. The result is cached on the agent, so the second and third
+    parallel drafts reuse it instead of searching again — retrieval must not
+    become a per-branch cost.
+
+    Family assignment uses a claim table, not just the branch counter: parallel
+    drafts are generated before any of them registers, so several can observe the
+    same branch count. Without claiming, every branch got family #0 (observed in
+    the 2026-11-27 16:12 smoke).
+    """
+    if parallel <= 1:
+        return [], None
+
+    cached = getattr(agent, "_coldstart_families", None)
+    if cached is None:
+        def generate_fn(prompt):
+            return generate(
+                prompt=prompt,
+                temperature=agent.acfg.code.temp,
+                cfg=agent.cfg,
+            )
+
+        integration = getattr(agent, "integration", None)
+        research_fn = None
+        if integration is not None and hasattr(integration, "method_research_family"):
+            research_fn = integration.method_research_family
+
+        cached = coldstart_families.propose_families(
+            agent, parallel, generate_fn, research_fn)
+        agent._coldstart_families = cached
+        agent._coldstart_claimed = set()
+        logger.info(
+            f"[coldstart] families for this run: {[f['name'] for f in cached]}"
+        )
+
+    if not cached:
+        return [], None
+
+    claimed = getattr(agent, "_coldstart_claimed", None)
+    if claimed is None:
+        claimed = set()
+        agent._coldstart_claimed = claimed
+
+    # Claim the first family nobody has taken yet; if every family is already
+    # owned (more branches than families), fall back to the branch position.
+    index = None
+    for candidate in range(len(cached)):
+        if candidate not in claimed:
+            index = candidate
+            break
+    if index is None:
+        index = branch_index % len(cached)
+    claimed.add(index)
+    return cached, cached[index]
 
 
 def run(agent, init_solution_path: Optional[str] = None) -> SearchNode:
@@ -61,6 +157,21 @@ def run(agent, init_solution_path: Optional[str] = None) -> SearchNode:
         "and then implement this solution in Python with the quality expected of a Kaggle Grandmaster. "
         "We will now provide a description of the task."
     )
+    # Cold-start family assignment (2026-11-27 v2): the MODEL proposes the method
+    # families for this task (web research runs unconditionally while it decides),
+    # and each parallel branch then owns one of them. This is deliberately not a
+    # fixed table: the two course tasks are unrelated, so a hard-coded list would
+    # smuggle a human judgement about "which methods matter" into every run.
+    branch_index = _current_branch_index(agent)
+    parallel = _parallel_draft_count(agent)
+    families, assigned = _families_for_run(agent, parallel, branch_index)
+    directive = family_directive(assigned, branch_index, parallel, families) if families else ""
+    if directive:
+        introduction = professional_identity + directive + (
+            "\nNow design a competitive solution within the family assigned above "
+            "and implement it in Python with the quality expected of a Kaggle Grandmaster. "
+            "We will now provide a description of the task."
+        )
     prompt: Any = {
         "Introduction": introduction,
         "Task description": agent.task_desc,
@@ -68,6 +179,24 @@ def run(agent, init_solution_path: Optional[str] = None) -> SearchNode:
         "Instructions": {},
     }
     prompt["Instructions"] |= prompt_resp_fmt()
+    if assigned and parallel > 1:
+        block = [f"This branch: `{assigned['name']}`."]
+        if assigned.get("why"):
+            block.append(f"Task fit: {assigned['why']}")
+        block.append(
+            "Your plan and implementation must be recognisably this family, so the "
+            "branches of this run stay comparable alternatives rather than copies."
+        )
+        prompt["Instructions"]["Assigned method family"] = block
+        # Retrieval moment #2: implementation-level references for this branch's
+        # family, fetched once when the algorithm is about to be written.
+        impl_refs = _implementation_references(agent, assigned)
+        if impl_refs:
+            prompt["Instructions"]["Implementation references for this family"] = [
+                impl_refs,
+                "Use these to get the mechanics right (APIs, data shapes, pitfalls). "
+                "Adapt them to this task; do not transplant code wholesale.",
+            ]
 
     prompt["Instructions"] |= {
         "🔬 Critical: Scientific Approach to Design": [

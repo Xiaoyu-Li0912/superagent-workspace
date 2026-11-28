@@ -1,0 +1,23 @@
+{
+  "candidate": {
+    "candidate_id": "7a76f81e52e34511ab7f0af0f2b11ed4",
+    "status": "valid",
+    "metric": 0.7085106382978723,
+    "elapsed_seconds": 77.114225274001,
+    "diagnostics": "Trusted validation accuracy=0.70851064; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261119-132359/candidates/7a76f81e52e34511ab7f0af0f2b11ed4"
+  },
+  "files": {
+    "model/dense_pair_spec.json": "626f29829ed51d1e37f0010e0952c0e37bbf9e80d6d531dfbe6c85bf0ae1c6e5",
+    "model/hgb.pkl": "71ff65555321016e13ee8361137c442f19fa097775092a07c977477aacb022c4",
+    "model/linear.pkl": "7eb75547890292709e7d584ebc20769bb44a865a93e7cd59993ee26832e9b1b7",
+    "model/meta.json": "c87c118a88508d846da075df4f288ac89b9c9d5ee68ca267f853825a6427b657",
+    "model/semantic.pkl": "a4316d6da5adbc30cd3c3fd4d4bee7cf20a50593446775a42080564aca40c766",
+    "model/siamese.pt": "26fccf1962e072d2c0d1b5e3b109235885ad2a8971a992104efb940b56af2eb7",
+    "model/transformer.pt": "1880eeaf81b83fb9ea423521ae9bc9452c5d10fb98551daaf34b311a28904d99",
+    "model/transformer_cfg.json": "e9ea348bfbe93d954368dc0754a0ccaea4e5bc26c0f37fa34dea5f66ad86d93d",
+    "model/transformer_vocab.json": "686474774f2f46884848fddc62809227752bd51ace7341947554e080aeac2b7f",
+    "solution.py": "90b703d9ef468c83c9631f87d295466ee9656c526b91ac2679ded4dff319135c"
+  },
+  "locked": true
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "candidate_id": "f853822d60824577b39b5f987a4b0699",
+    "status": "valid",
+    "metric": 0.6542553191489362,
+    "elapsed_seconds": 16.890671127000132,
+    "diagnostics": "Trusted validation accuracy=0.65425532; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coldstart-v2-smoke-20261127-161252/candidates/f853822d60824577b39b5f987a4b0699"
+  },
+  {
+    "candidate_id": "94a3d25924fc421cbd6f6edbc26ed061",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 14.118941766999797,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n/solution.py:376: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)\n  tensor = torch.sparse_coo_tensor(\nTraceback (most recent call last):\n  File \"/solution.py\", line 723, in <module>\n    main()\n  File \"/solution.py\", line 716, in main\n    score = train(args.data, args.model)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 592, in train\n    loss.backward()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/_tensor.py\", line 623, in backward\n    torch.autograd.backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 395, in backward\n    _engine_run_backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/graph.py\", line 1113, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 3612160 bytes. Error code 12 (Cannot allocate memory)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coldstart-v2-smoke-20261127-161252/candidates/94a3d25924fc421cbd6f6edbc26ed061"
+  },
+  {
+    "candidate_id": "fecb9592c0ef47ceb1dc1914479e2209",
+    "status": "valid",
+    "metric": 0.6042553191489362,
+    "elapsed_seconds": 43.92280551099975,
+    "diagnostics": "Trusted validation accuracy=0.60425532; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coldstart-v2-smoke-20261127-161252/candidates/fecb9592c0ef47ceb1dc1914479e2209"
+  }
+]

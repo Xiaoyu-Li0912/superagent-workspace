@@ -1,0 +1,8 @@
+{
+  "candidate_id": "874240750a004927803808d1775008c1",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 0.014784865999899921,
+  "diagnostics": "SyntaxError: invalid syntax (solution.py, line 718)",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261119-131902/candidates/874240750a004927803808d1775008c1"
+}

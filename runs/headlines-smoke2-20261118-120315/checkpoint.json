@@ -1,0 +1,103 @@
+{
+  "status": "frozen",
+  "stop_reason": "step_limit",
+  "candidates": 1,
+  "valid_candidates": 1,
+  "failed_candidates": 0,
+  "completed_steps": 1,
+  "best_candidate": "2f6065c11a9b4500898dbfbbfb375e93",
+  "validation_accuracy": 0.6936170212765957,
+  "cost": {
+    "cap_rmb": 2.0,
+    "charged_or_reserved_rmb": 0.175687,
+    "settled_rmb": 0.175687,
+    "unknown_reserved_rmb": 0.0,
+    "inflight_reserved_rmb": 0.0,
+    "max_unknown_calls": 2,
+    "input_tokens": 55591,
+    "output_tokens": 30024,
+    "unresolved_calls": 0,
+    "calls": [
+      {
+        "id": "208dab6540d74952b4dc9dfe4a2c4284",
+        "created": 1794974616.547946,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 1116000,
+        "input_tokens": 680,
+        "output_tokens": 109,
+        "usage": "{\"completion_tokens\": 109, \"prompt_tokens\": 680, \"total_tokens\": 789, \"completion_tokens_details\": {\"reasoning_tokens\": 84}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "d71f91b4d32841d6808e0fce4b0b7476",
+        "created": 1794974620.8098836,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 2104000,
+        "input_tokens": 1504,
+        "output_tokens": 150,
+        "usage": "{\"completion_tokens\": 150, \"prompt_tokens\": 1504, \"total_tokens\": 1654, \"completion_tokens_details\": {\"reasoning_tokens\": 83}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "730cc8ece3c441c0b1c3c1a0bc4f83bd",
+        "created": 1794974625.4418762,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 29148000,
+        "input_tokens": 4808,
+        "output_tokens": 6085,
+        "usage": "{\"completion_tokens\": 6085, \"prompt_tokens\": 4808, \"total_tokens\": 10893, \"completion_tokens_details\": {\"reasoning_tokens\": 2556}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "eba0c7170f7d4e46b04ddf15f31448c9",
+        "created": 1794974778.2150729,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 33746000,
+        "input_tokens": 8294,
+        "output_tokens": 6363,
+        "usage": "{\"completion_tokens\": 6363, \"prompt_tokens\": 8294, \"total_tokens\": 14657, \"completion_tokens_details\": {\"reasoning_tokens\": 3879}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "3db5015a84a14f1595496bfc76e4399f",
+        "created": 1794974968.79577,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 47046000,
+        "input_tokens": 11250,
+        "output_tokens": 8949,
+        "usage": "{\"completion_tokens\": 8949, \"prompt_tokens\": 11250, \"total_tokens\": 20199, \"completion_tokens_details\": {\"reasoning_tokens\": 6859}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "6c8ce3c09a194877a1044b98eb3d1929",
+        "created": 1794975176.798207,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 41867000,
+        "input_tokens": 12775,
+        "output_tokens": 7273,
+        "usage": "{\"completion_tokens\": 7273, \"prompt_tokens\": 12775, \"total_tokens\": 20048, \"completion_tokens_details\": {\"reasoning_tokens\": 1516}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "3f4408ad4b7646d895617d11157c6277",
+        "created": 1794975296.6990013,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 12717000,
+        "input_tokens": 9605,
+        "output_tokens": 778,
+        "usage": "{\"completion_tokens\": 778, \"prompt_tokens\": 9605, \"total_tokens\": 10383, \"completion_tokens_details\": {\"reasoning_tokens\": 666}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "6b79dd4128b64c25a2709e341b961334",
+        "created": 1794975433.8243725,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 7943000,
+        "input_tokens": 6675,
+        "output_tokens": 317,
+        "usage": "{\"completion_tokens\": 317, \"prompt_tokens\": 6675, \"total_tokens\": 6992, \"completion_tokens_details\": {\"reasoning_tokens\": 29}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      }
+    ]
+  }
+}

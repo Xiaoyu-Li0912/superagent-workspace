@@ -66,9 +66,48 @@ def run_search(root, task, data_root, run, runtime, policy):
     try:
         gateway = Gateway(policy, ledger, audit, runtime["max_output_tokens"], runtime.get("request_timeout_seconds", 240),
                           runtime.get("network_retry_attempts", 0), runtime.get("network_retry_backoff_seconds", 0),
-                          runtime.get("network_cooldown_seconds", 0))
+                          runtime.get("network_cooldown_seconds", 0),
+                          content_retry_attempts=runtime.get("content_retry_attempts", 2),
+                          unknown_estimate_rmb=runtime.get("unknown_call_estimate_rmb"))
         gateway.deadline = time.monotonic() + runtime["time_limit_seconds"]
-        search = create_search(root / "third_party/MLEvolve", run, runtime, profile, task["description"], gateway, results, audit)
+        n_val = None
+        try:
+            n_val = int(len(np.load(run / "private/validation_labels.npy", allow_pickle=False)))
+        except Exception:
+            n_val = None
+        error_researcher = None
+        method_researcher = None
+        # Retrieval happens at exactly TWO moments (2026-11-27 scope decision):
+        #   1. proposing the cold-start method families
+        #   2. the first time each family is turned into a concrete algorithm
+        # Nothing else searches: no error-driven lookup, no in-loop refresh, no
+        # per-step re-query. This is the same shape as the paper's retrospective
+        # memory — retrieve before a planning decision, not continuously.
+        if runtime.get("method_research_enabled", True):
+            try:
+                from .web_tools import MethodResearcher
+                task_words = " ".join([
+                    str(task.get("description", "")),
+                    str(task.get("modality", "")),
+                    " ".join(str(c) for c in task.get("feature_columns", []) or []),
+                ])
+                method_researcher = MethodResearcher(
+                    task_words,
+                    max_searches=int(runtime.get("method_research_max_searches", 40)),
+                    max_results=int(runtime.get("web_research_max_results", 3)),
+                    timeout=int(runtime.get("web_research_timeout_seconds", 20)),
+                )
+                audit.event("method_research_initialized",
+                            max_searches=method_researcher.max_searches)
+            except Exception as error:
+                audit.event("method_research_init_failed", error=str(error)[:200])
+                method_researcher = None
+        else:
+            audit.event("method_research_skipped")
+
+        search = create_search(root / "third_party/MLEvolve", run, runtime, profile, task["description"], gateway, results, audit,
+                               n_val=n_val, error_researcher=error_researcher,
+                               method_researcher=method_researcher)
     except BaseException as error:
         cost = ledger.summary()
         reason = getattr(gateway, "stop_reason", None) or "initialization_error"
@@ -157,10 +196,17 @@ def run_search(root, task, data_root, run, runtime, policy):
     best = results[search.best_node.id]
     freeze(Path(best.artifact_dir), run, best.to_dict())
     verify_frozen(run)
+    research_stats = error_researcher.stats() if error_researcher is not None else None
+    if research_stats is not None:
+        write_json(run / "error_research.json", research_stats)
+    method_stats = method_researcher.stats() if method_researcher is not None else None
+    if method_stats is not None:
+        write_json(run / "method_research.json", method_stats)
     summary = {"status": "frozen", "stop_reason": stop, "candidates": len(results), "valid_candidates": len(valid),
                "failed_candidates": sum(r.status != "valid" for r in results.values()),
                "completed_steps": len(search.journal) - 1,
-               "best_candidate": best.candidate_id, "validation_accuracy": best.metric, "cost": ledger.summary()}
+               "best_candidate": best.candidate_id, "validation_accuracy": best.metric, "cost": ledger.summary(),
+               "error_research": research_stats, "method_research": method_stats}
     write_json(run / "summary.json", summary)
     write_json(run / "checkpoint.json", summary)
     audit.event("run_frozen", candidate_id=best.candidate_id, stop_reason=stop)

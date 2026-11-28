@@ -2,7 +2,7 @@
 
 **组员从这一份开始。** 这是基于 MLEvolve 的课程 SuperAgent：自主生成 ML 方案和代码，在隔离环境训练、验证、修复与改进，自动冻结最佳有效模型。课程要求、论文资料、文件职责及分工建议见本文后半部分。
 
-小组公开仓库：[Xiaoyu-Li0912/superagent-workspace](https://github.com/Xiaoyu-Li0912/superagent-workspace)。查看和克隆无需登录；提交代码仍需用获授权的 GitHub 账号完成身份验证。`print-666`、`LiQingfeng111` 已接受协作者邀请，具有写入权限。
+小组私有仓库：[Xiaoyu-Li0912/superagent-workspace](https://github.com/Xiaoyu-Li0912/superagent-workspace)。组员先登录自己的 GitHub 账号并接受协作者邀请，再查看或克隆；私有仓库链接本身不授予访问权。
 
 算法在 `third_party/MLEvolve/`，课程运行基础设施在 `src/superagent/`，完整实验记录在 `runs/`。当前保留了 MLEvolve 的主要原始机制，但不是严格论文复现；标题、图像、多分类和全部高级搜索分支尚未完成真实验收。详细集成说明、网络恢复和历史实验见给 AI 按需查阅的 [运行参考](docs/agent-runtime.md)，不要求组员先读工作日志。
 
@@ -34,7 +34,7 @@ wsl -d Ubuntu-24.04 --cd "$PWD"
 source /opt/superagent-env/bin/activate
 ```
 
-新机器可直接在 Ubuntu 24.04 / WSL 中克隆并安装，无需 GitHub 登录；推送修改时才需协作者身份验证。MLEvolve 已包含在源码中，不需要子模块命令：
+新机器先用已获准访问仓库的 GitHub 账号完成 Git 身份验证，再在 Ubuntu 24.04 / WSL 中克隆并安装。MLEvolve 已包含在源码中，不需要子模块命令：
 
 ```bash
 git clone https://github.com/Xiaoyu-Li0912/superagent-workspace.git
@@ -134,8 +134,10 @@ label_column: churn
 | 上游 journal 步数 / 搜索时间窗口 | 100 / 28800 秒（8 小时） |
 | 全部 Agent 与重试共享调用上限 / 本轮预算 | 400 / 20 元 |
 | 单次请求超时 / 最大输出 token | 1200 秒 / 32768 |
-| 候选训练与预测各自时间上限 | 各 600 秒 |
-| 候选 CPU / 地址空间 | 2 / 4096 MB |
+| 候选训练与预测各自时间上限 | 各 2700 秒 |
+| 候选 CPU / 地址空间 | 2 / 6144 MB |
+
+2026-11-28 起候选沙箱额外**只读**挂载本机 HuggingFace 缓存到 `/hf-cache`（`HF_HOME=/hf-cache`、`HF_HUB_OFFLINE=1`、`TRANSFORMERS_OFFLINE=1`）；网络仍由 `--unshare-all` 完全断开，候选对挂载内容无写权限。`/hf-cache` 里没有的模型一律加载失败，候选须先列目录再命名。时间/内存上限据此从 600 秒/4096 MB 提到 2700 秒/6144 MB：实测加载 bge-base-en-v1.5 需 ≥5120 MB 地址空间（4096 MB 时 `unable to mmap ... Cannot allocate memory`），一次性编码约 251 秒，而重编码或微调会超时。可用 `DSH_HF_CACHE` 指向别的缓存目录；目录不存在时该挂载自动跳过，沙箱行为与之前一致。方法选择仍由 Agent 自主，提示词不含历史实验分数或指定方案，逐条证据见 [方法卡](docs/method-card-2026-11-28.md)。
 
 算法开关、搜索策略、记忆和融合阈值在 `third_party/MLEvolve/config/config.yaml`，不是外层 runtime 的隐藏开关。CLI 只有 `--steps`、`--budget-rmb` 可以覆盖这些对应默认值；其余限制改 runtime 文件，或用 `--runtime` 指向自己的配置副本。`--policy` 指定模型合规/价格策略，不要仅更换 API 模型名而不核对发布日期、单价和来源。
 
@@ -218,9 +220,9 @@ superagent evaluate --run-dir "$RUN_DIR" --data-root "$DATA_ROOT"
 
 历史 run 混有早期简化适配与后来的机制恢复版，不能把旧成绩当成当前实现成绩。逐次配置、失败原因和费用见 [实验历程](docs/agent-runtime.md#本次实际运行)；输出逐文件归属见下方[文件结构](#文件结构)。保留原始字节和已有评测锁，分析时不要手改历史记录，也不要加载不可信来源的 pickle/joblib 模型。
 
-这些完整记录包含课程数据、训练样例、验证标签和先前最终测试产物。**仓库于 2026-11-17 按用户要求由私有改为公开，任何人都能下载；公开可见不等于课程材料和数据具有自由转载许可。** 分析优化只能用允许的开发数据与验证反馈，不能以历史 test 成绩/标签指导新搜索。真实 `.env`、HF 权重缓存、虚拟环境及仓库外原始数据不上传。
+这些完整记录包含课程数据、训练样例、验证标签和先前最终测试产物。**建议只在获准成员可访问的私有仓库分享，发布前确认课程材料与数据的转载权限；private 本身不是授权。** 分析优化只能用允许的开发数据与验证反馈，不能以历史 test 成绩/标签指导新搜索。真实 `.env`、HF 权重缓存、虚拟环境及仓库外原始数据不上传。
 
-共享目标为上述小组公开仓库，完整 `runs/` 随 Git 提交交付，不另外裁剪或改写历史实验。公开读取不授予写入权限；后续新增日志和数据前仍须检查凭据、隐私及分享权限。
+共享目标为上述小组私有仓库，完整 `runs/` 随 Git 提交交付，不另外裁剪或改写历史实验。协作者需接受邀请后访问；不要对外公开仓库或转发其中的课程数据。
 
 ## 课程要做什么
 
@@ -328,7 +330,9 @@ superagent evaluate --run-dir "$RUN_DIR" --data-root "$DATA_ROOT"
 ### 当前状态与下一步
 
 - 已修正外层简化，算法默认值与主要机制回归 third_party；真实记忆模型已缓存并完成组件验证，恢复版已完成一次冻结。各次配置、指标和费用统一见 [AI 运行参考](docs/agent-runtime.md)，旧简化版成绩不代表当前版本。
-- 当前新配置为 100 步、8 小时、400 次派发、20 元，并加入有界网络重试、冷却、累计 unknown 阈值、检查点与受控收尾；45 项离线测试通过，尚未用新配置收费运行。不修改历史账本，不把预留当扣款，不自动汇总跨 run 预算，也不自动启动新实验。
+- 2026-11-28：候选沙箱改为可**只读**读取本机预训练权重（`/hf-cache`，仍完全断网），候选阶段上限提到 2700 秒 / 6144 MB。原因是历史候选想用句编码器却卡在 `[Errno -3] Temporary failure in name resolution` 重试到超时，退化后用全零向量顶着跑。改动后一次干净运行里自主产出的候选在标题对任务上得到 supervisor 复核的 **val 0.7372**，高于此前最好的 0.7085（+2.87pp）；该 run 被 WSL 重启中断，没有 `freeze.json`/`best/`，不算正式冻结结果，复现性也未验证。方法与提示词逐条见 [方法卡](docs/method-card-2026-11-28.md)。
+- 当前新配置为 100 步、8 小时、400 次派发、20 元，并加入有界网络重试、冷却、累计 unknown 阈值、检查点与受控收尾；93 项离线测试通过。不修改历史账本，不把预留当扣款，不自动汇总跨 run 预算，也不自动启动新实验。
+- 已知待修：提示词里"从零训练"的容量上限（`params <= tokens/20`）不适用于冻结特征之上的小头，那次 0.7372 的候选按该口径超限 34 倍却仍然有效，说明规则需要补一条针对冻结骨干的口径；预训练相关提示词目前写死文本措辞，做图像任务需按 modality 改写。
 - 三人最终选型、认领和可投入工时尚未确认。优先接手现有实现、约定接口；数据/预测和运行控制可并行，完成后集成验证。
 - 待开发/复核：上游分析 schema 的 number/null 矛盾、生成的语法错误、空正文/截断和资源失败，以及新可靠性策略的真实长运行效果；跨进程自动续跑仍未实现。正式模型 build 和课程价格口径待确认，未知用量不得清零。
 - 待验收：标题任务自主运行、获准开发样例上的图像/多分类、关键改进对照和另一位组员复跑。验收以可信指标、可重载模型、可重算费用及运行证据为准。
@@ -385,9 +389,9 @@ superagent evaluate --run-dir "$RUN_DIR" --data-root "$DATA_ROOT"
 | `engine/executor.py` | 上游原生解释器和 `ExecutionResult`。课程入口复用结果类型，但实际候选执行交给外层沙箱，不直接使用其原生解释器执行候选 |
 | `engine/validation/format_client.py`、`format_server.py` | 上游 Kaggle/基准提交格式校验的客户端/服务端。课程入口改用显式课程校验，不要求启动该服务 |
 | `engine/validation/quality_check.py` | 上游提交内容与格式检查、LLM 修复辅助；课程格式有效性由适配接口及可信评分器处理，不等于原基准评分服务仍在使用 |
-| `engine/coldstart/knowledge.py` | 加载任务标签、模型建议和可选初始解路径；课程通用 ID 无匹配时无指导，不按优惠券名字塞特解 |
-| `engine/coldstart/competition_tag_classified.json` | 上游已有任务到类别的映射，知识库输入，不是我们的实验输出 |
-| `engine/coldstart/models_guidance_classified.json` | 上游类别到方法建议的知识库，输入资料，不是本次生成的模型 |
+| `engine/coldstart/knowledge.py` | 加载任务标签、模型建议和可选初始解路径；2026-11-19 教师裁决不使用知识库，课程 `exp_id` 固定为无匹配值，机制保持原实现并始终返回无指导 |
+| `engine/coldstart/competition_tag_classified.json` | 上游任务到类别的映射，**已是上游原版内容**；课程侧曾加的映射已全部撤回 |
+| `engine/coldstart/models_guidance_classified.json` | 上游类别到方法建议，**已是上游原版内容**；课程侧曾加的指引已全部撤回 |
 | `engine/coldstart/classify_tasks.py` | 离线构建任务分类映射的上游脚本，可能调用模型；不是每轮搜索必跑步骤，不要当免费检查随手执行 |
 
 | Agent 与代码生成文件 | 作用与修改场景 |
@@ -458,6 +462,7 @@ superagent evaluate --run-dir "$RUN_DIR" --data-root "$DATA_ROOT"
 | `contracts.py` | 生成代码必须遵守的 train/predict 协议、预测格式，以及 `CandidateResult` 结果结构；改变交付协议才需要改 |
 | `data.py` | 读课程 NPY/CSV/图像路径数据，导出统一输入，生成训练概况，单独保管 val 标签；开发准备不读 test |
 | `mlevolve_adapter.py` | 装配上游配置、检查依赖、注册 API transport，提供环境/I/O/可信指标的显式接口；不再 monkey patch 算法，不在此隐藏关机制 |
+| `web_tools.py` | 监督器侧**按需**联网检索：候选崩溃时用真实 traceback 在 Stack Exchange 检索同类报错的解法，只注入该次 debug 调用（实测按报错检索 4/5 命中，按任务描述 0 命中）。带签名提取、噪声清洗、分层相关性门槛与缓存；候选沙箱仍禁网；失败降级为空。可用 `web_research_enabled: false` 关闭 |
 | `orchestrator.py` | 管理一次 run 生命周期，给上游提供候选执行回调、检查点与停止条件；根据上游 `best_node` 冻结，提供预测与一次性最终评测流程，不另写搜索策略 |
 | `runner.py` | 通过 bubblewrap 禁网/最小挂载，配合资源和时间限制，在独立进程执行候选训练/预测 |
 | `evaluator.py` | 检查预测行 ID、数量、标签范围，可信计算 accuracy；生成代码和 LLM 不决定这个分数 |
@@ -530,7 +535,7 @@ cli.py -> orchestrator.py -> mlevolve_adapter.py -> MLEvolve AgentSearch
 - **环境覆盖的范围：** `runtime.upstream_environment` 只允许嵌入模型设备/路径、GPU 数量、预训练缓存路径等白名单项；试图通过它覆盖其他算法设置会报错。搜索/记忆/触发策略及超参数应在 `third_party/MLEvolve/` 修改。
 - **`preflight()`：** 全局记忆启用时检查 `torch`、`sentence_transformers`、`faiss`、`rank_bm25` 等依赖。缺失就失败，不偷偷关掉记忆；依赖可导入也不代表嵌入权重已成功下载或加载。
 - **`CourseIntegration`：** `instructions()` 提供课程协议和真实资源；`environment()` 报告可用软件与当前 CPU/禁网环境；`data_preview()` 提供训练概况；`validate()` 把真实执行状态交给上游；`authoritative_review()` 保留 LLM 的总结和错误判断，但用监督器真实分数替换 LLM 自报指标，并强制标记执行失败。
-- **`create_search()`：** 注册统一 API transport、设置随机种子、按上游配置准备 coldstart，创建原 `AgentSearch` 和 `Journal`，由上游初始化记忆；返回搜索对象供调度器使用。
+- **`create_search()`：** 注册统一 API transport、设置随机种子、按上游配置准备 coldstart（教师裁决后不使用知识库，始终无指导），创建原 `AgentSearch` 和 `Journal`，由上游初始化记忆；返回搜索对象供调度器使用。
 - **直接输出：** `mlevolve-effective.yaml` 是本轮实际生效的上游配置；`integration.json` 记录接入方式和记忆初始化情况。后者在搜索对象成功创建后才写出，初始化失败时不保证存在。
 - **必要差异：** 关闭的是上游原生 grading server，因为课程改用沙箱执行和可信验证评分；不是取消所有验证。课程协议还替代了原 benchmark 的输入/交付约定。当前没有在此 monkey patch 搜索方法，也没有在此重新实现节点选择。
 - **什么时候改：** 上游接入接口、宿主环境描述、配置映射发生变化时改；不是日常改进搜索算法的入口。
@@ -621,7 +626,7 @@ cli.py -> orchestrator.py -> mlevolve_adapter.py -> MLEvolve AgentSearch
 
 | 路径 | 用途；什么时候需要操作 |
 |---|---|
-| `configs/runtime.yaml` | 100 步、28800 秒、400 调用、20 元、1200 秒请求超时、32768 输出 token、候选资源和有界网络恢复策略；CLI 能覆盖部分项目。不是算法开关总表 |
+| `configs/runtime.yaml` | 100 步、28800 秒、400 调用、20 元、1200 秒请求超时、32768 输出 token、2700 秒候选阶段、6144 MB 地址空间和有界网络恢复策略；CLI 能覆盖部分项目。不是算法开关总表 |
 | `configs/tasks/coupon.yaml` | 优惠券文件布局、字段/标签和任务描述，属于数据格式适配，不是固定 CatBoost 解法 |
 | `configs/tasks/headlines.yaml` | 新闻标题文本对的 CSV 字段、标签和描述，不是人工指定的算法方案 |
 | `configs/model_policy.json` | 模型标识、发布日期、token 单价、来源和证明限制；影响合规检查与账本 |
@@ -640,6 +645,7 @@ cli.py -> orchestrator.py -> mlevolve_adapter.py -> MLEvolve AgentSearch
 | `.github/pull_request_template.md` | 可选的代码审查交接格式，运行系统不读取它 |
 | `.gitignore`、`.gitattributes` | 排除真实密钥、缓存等，明确收录完整 runs；runs 禁止 Git 文本换行转换，以保留原始证据字节 |
 | `docs/agent-runtime.md` | 给 AI 按需查阅的算法集成边界、长运行/网络恢复细节、历史实验与完整 run 索引 |
+| `docs/method-card-2026-11-28.md` | 2026-11-28 那次运行的候选方法拆解、候选实际看到的提示词、泄漏审计与跨任务/图像迁移评估 |
 | `third_party/MLEvolve/LOCAL_CHANGES.md` | 上游固定提交、版权和本地修改文件清单；不是另一套算法配置 |
 | `docs/course/AIAA3102 - Final Project - Full Assignment Requirements.md` | 正式要求英文原件；`assignment.zh-CN.md` 是非官方中文对照 |
 | `docs/course/AIAA3102_Final_Project_Preview.md`、`preview.zh-CN.md` | 历史预告及中文对照，不覆盖正式要求 |
@@ -711,7 +717,7 @@ cli.py -> orchestrator.py -> mlevolve_adapter.py -> MLEvolve AgentSearch
 
 算法优化后补对应测试、更新本地修改声明，并通过本仓库 Git 历史记录实际源码变更；如另导出补丁，应标明基线与覆盖范围。保留许可证、版权和论文引用，不手改 `runs/` 历史候选/分数来“优化结果”。
 
-GitHub 协作目标为本文开头的小组公开仓库，默认分支为 `main`；没有配置 Slack、GitHub Pages 或强制分支保护。组员不需要额外的网页或管理工具；课程资料、应用测试与完整 runs 保留，AI 规则和历史运行细节按需查阅。
+GitHub 协作目标为本文开头的小组私有仓库，默认分支为 `main`；没有配置 Slack、公开网页或强制分支保护。组员不需要额外的网页或管理工具；课程资料、应用测试与完整 runs 保留，AI 规则和历史运行细节按需查阅。
 
 <details>
 <summary>开始开发时：数据、检查与交接</summary>

@@ -1,0 +1,8 @@
+{
+  "candidate_id": "25218d4f375a44b4908a38380da6f160",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 0.01734846399995149,
+  "diagnostics": "SyntaxError: unterminated string literal (detected at line 5) (solution.py, line 5)",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/25218d4f375a44b4908a38380da6f160"
+}

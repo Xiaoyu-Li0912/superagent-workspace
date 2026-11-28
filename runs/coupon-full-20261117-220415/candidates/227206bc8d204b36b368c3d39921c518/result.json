@@ -1,0 +1,8 @@
+{
+  "candidate_id": "227206bc8d204b36b368c3d39921c518",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 8.168817754999964,
+  "diagnostics": "RuntimeError: Candidate train exited 1:\ntrain rows: 8117  |  classes: [0, 1]\nTraceback (most recent call last):\n  File \"/solution.py\", line 799, in <module>\n    train(args.data, args.model)\n  File \"/solution.py\", line 662, in train\n    model, vacc, be = _train_one_fold(\n                      ^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 599, in _train_one_fold\n    loss.backward()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/_tensor.py\", line 623, in backward\n    torch.autograd.backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 395, in backward\n    _engine_run_backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/graph.py\", line 1113, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.LongTensor [128]] is at version 14; expected version 13 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True, check_nan=False).\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/227206bc8d204b36b368c3d39921c518"
+}

@@ -1,0 +1,8 @@
+{
+  "candidate_id": "c47711a056b94cecb0aa598c70d0c772",
+  "status": "valid",
+  "metric": 0.6531914893617021,
+  "elapsed_seconds": 150.4183188119996,
+  "diagnostics": "Trusted validation accuracy=0.65319149; fresh-process reload passed.",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-v2-20261127-165122/candidates/c47711a056b94cecb0aa598c70d0c772"
+}

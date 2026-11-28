@@ -91,9 +91,17 @@ class Ledger:
         if amount > row[0]:
             raise BudgetStop("Provider exceeded reserved usage; halt and reconcile", "reservation_exceeded")
 
-    def unknown(self, call_id):
+    def unknown(self, call_id, charged_estimate=None):
+        """Mark a call's usage unknown; optionally write the charged amount down to a
+        team-approved estimate (never upward — an unknown call cannot have cost more
+        than its worst-case reservation)."""
         with self.connect() as db:
-            db.execute("UPDATE calls SET state='unknown' WHERE id=? AND state='reserved'", (call_id,))
+            if charged_estimate is None:
+                db.execute("UPDATE calls SET state='unknown' WHERE id=? AND state='reserved'", (call_id,))
+            else:
+                est = int(Decimal(str(charged_estimate)) * 1_000_000_000)
+                db.execute("UPDATE calls SET state='unknown', charged=CASE WHEN charged < ? THEN charged ELSE ? END "
+                           "WHERE id=? AND state='reserved'", (est, est, call_id))
 
     def summary(self):
         with self.connect() as db:

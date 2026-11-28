@@ -1,0 +1,8 @@
+{
+  "candidate_id": "aba01029911a4de5bdae907a5936fbf8",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 29.694741453999995,
+  "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/aba01029911a4de5bdae907a5936fbf8"
+}

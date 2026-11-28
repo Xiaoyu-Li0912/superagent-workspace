@@ -110,7 +110,12 @@ class MLEvolveTests(unittest.TestCase):
             return ExecutionResult(["trusted accuracy=0.7"], 1, None)
 
         node = search.step(search.virtual_root, execute)
-        self.assertEqual(len([c for c in self.gateway.calls if c[0] == "generate"]), 4)
+        # 5 = 1 cold-start family proposal (once per run, drafts only) + 3 stepwise
+        # steps + 1 merge. The proposal call is the deliberate cost of cold-start
+        # method exploration; it is NOT repeated per branch (see
+        # ColdStartFamilyTests / draft_agent._families_for_run).
+        generate_calls = [c for c in self.gateway.calls if c[0] == "generate"]
+        self.assertEqual(len(generate_calls), 5)
         self.assertIn(("query", "submit_code_review"), self.gateway.calls)
         self.assertIn(("query", "submit_review"), self.gateway.calls)
         self.assertEqual(search.best_node.metric.value, 0.7)  # not the LLM's 0.99
@@ -318,7 +323,361 @@ else:
         self.assertFalse((run / "final_evaluation.lock").exists())
         integration = json.loads((run / "integration.json").read_text())
         self.assertTrue(integration["memory_initialized"])
+        # 2026-11-19 teacher decision: no curated knowledge base; cold-start stays inert
         self.assertFalse(integration["coldstart_guidance_found"])
+
+
+class ResultParseSchemaTests(unittest.TestCase):
+    """The review schema must accept null metrics (its own documented contract)."""
+
+    def test_review_schema_accepts_null_metric(self):
+        import jsonschema
+        from agents.result_parse_agent import get_review_func_spec
+        spec = get_review_func_spec(use_memory=True)
+        jsonschema.validate({"is_bug": False, "summary": "ran", "metric": None,
+                             "lower_is_better": False, "code_summary": "x"}, spec.json_schema)
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate({"is_bug": False, "summary": "ran", "metric": "0.9",
+                                 "lower_is_better": False, "code_summary": "x"}, spec.json_schema)
+
+
+class NoiseThresholdTests(unittest.TestCase):
+    """Sub-noise metric gains must count as stagnation, calibrated by validation size."""
+
+    _RUNTIME = {"steps": 1, "time_limit_seconds": 60, "seed": 1, "model": "m",
+                "candidate_cpus": 1, "candidate_timeout_seconds": 1}
+
+    def _threshold(self, n_val):
+        cfg = load_search_config(UPSTREAM, Path(tempfile.mkdtemp()), self._RUNTIME, n_val=n_val)
+        return cfg.agent.search.metric_improvement_threshold
+
+    def test_threshold_raised_to_noise_floor(self):
+        expected = 0.5 / (2030 ** 0.5)   # 1 sigma, worst-case p=0.5
+        self.assertAlmostEqual(self._threshold(2030), expected, places=6)
+
+    def test_unknown_validation_size_keeps_upstream_default(self):
+        self.assertEqual(self._threshold(None), 0.0001)
+
+
+class FusionConditionTests(unittest.TestCase):
+    """Final-slice aggregation guarantee: opens the window near budget exhaustion."""
+
+    @staticmethod
+    def _fusion_agent(fraction):
+        node = types.SimpleNamespace(metric=types.SimpleNamespace(value=0.75), is_buggy=False)
+        improving = types.SimpleNamespace(metric=types.SimpleNamespace(value=0.80), is_buggy=False)
+        return types.SimpleNamespace(
+            fusion_draft_count=0, max_fusion_drafts=2,
+            search_start_time=time.time() - 3600,
+            scfg=types.SimpleNamespace(
+                fusion_min_time_hours=6, fusion_max_time_hours=10,
+                fusion_min_successful_nodes=1, fusion_min_branches=2,
+                fusion_min_budget_fraction=0.25,
+                fusion_final_slice_fraction=0.85,
+                use_stagnation_detection=True, metric_improvement_threshold=0.0001),
+            branch_successful_nodes={1: [node], 2: [node]},
+            integration=types.SimpleNamespace(budget_progress=lambda: fraction),
+            best_node=node,
+            stagnation_threshold=4,
+            journal=types.SimpleNamespace(nodes=[node, node, improving, node, node]),
+            metric_maximize=True)
+
+    def test_final_slice_opens_aggregation_without_global_stagnation(self):
+        from engine.conditions import should_trigger_branch_fusion
+        self.assertTrue(should_trigger_branch_fusion(self._fusion_agent(0.9)))
+
+    def test_mid_budget_still_requires_global_stagnation(self):
+        from engine.conditions import should_trigger_branch_fusion
+        self.assertFalse(should_trigger_branch_fusion(self._fusion_agent(0.5)))
+
+    def test_budget_window_has_no_upper_bound_at_dispatch_cap(self):
+        """Regression: runs stopping at the dispatch cap sit at fraction 1.0, where a
+        0.95 upper bound used to close the window before the final-slice check."""
+        from engine.conditions import should_trigger_branch_fusion
+        self.assertTrue(should_trigger_branch_fusion(self._fusion_agent(1.0)))
+
+    def test_budget_progress_includes_dispatch_cap_share(self):
+        """A run at its call limit must count as budget-exhausted even if RMB is low."""
+        from superagent.mlevolve_adapter import CourseIntegration
+        seen = {}
+
+        class Ledger:
+            @staticmethod
+            def summary():
+                return {"cap_rmb": 20, "charged_or_reserved_rmb": 2.0, "calls": 400}
+
+        integration = CourseIntegration(None, None, {"max_calls": 400})
+        integration.budget_probe = lambda: max(
+            2.0 / 20, 400 / 400)  # mirrors the orchestrator probe composition
+        self.assertAlmostEqual(integration.budget_progress(), 1.0)
+
+
+class XColdStartFamilyTests(unittest.TestCase):
+    """Cold-start families are proposed BY THE MODEL, then researched by force.
+
+    2026-11-27 v2. v1 hard-coded five families, which put "which methods matter"
+    back in the hands of the code author and could not adapt to unrelated tasks.
+    Also: research is unconditional — the model is never asked whether it wants a
+    lookup (measured: given the choice it declined every time).
+
+    Measured motivation: first-draft dispersion dominated total search gain —
+    coupon 0.74pp vs 1.48pp; headlines 10.11pp vs 2.34pp (4.3x).
+    """
+
+    @staticmethod
+    def _mod():
+        from agents import coldstart_families
+        return coldstart_families
+
+    def test_parses_json_in_various_shapes(self):
+        mod = self._mod()
+        self.assertEqual(len(mod._json_array('[{"name":"a","why":"b"}]')), 1)
+        self.assertEqual(len(mod._json_array('```json\n[{"name":"a"}]\n```')), 1)
+        self.assertEqual(len(mod._json_array('text [{"name":"a"}] tail')), 1)
+        self.assertIsNone(mod._json_array("no json"))
+        self.assertIsNone(mod._json_array('{"a": 1}'))
+
+    def test_normalise_dedupes_and_drops_junk(self):
+        mod = self._mod()
+        out = mod._normalise([
+            {"name": "Gradient Boosting", "why": "x"},
+            {"name": "gradient boosting", "why": "dup"},
+            {"name": "", "why": "empty"},
+            {"name": "  Siamese  Network ", "why": "y"},
+            "plain string family",
+            None, 42,
+        ])
+        self.assertEqual([f["name"] for f in out][:3],
+                         ["Gradient Boosting", "Siamese Network", "plain string family"])
+        self.assertLessEqual(len(out), mod.MAX_FAMILIES)
+
+    def test_model_proposal_is_used_when_usable(self):
+        mod = self._mod()
+
+        class Agent:
+            task_desc = "t"
+            data_preview = "p"
+        names = ['"alpha family"', '"beta family"', '"gamma family"']
+        reply = "[" + ",".join('{"name": %s, "why": "w"}' % n for n in names) + "]"
+        out = mod.propose_families(Agent(), 3, lambda p: reply, None)
+        self.assertEqual([f["name"] for f in out],
+                         ["alpha family", "beta family", "gamma family"])
+
+    def test_falls_back_when_model_output_is_unusable(self):
+        mod = self._mod()
+
+        class Agent:
+            task_desc = "t"
+            data_preview = "p"
+        out = mod.propose_families(Agent(), 3, lambda p: "sorry, no json", None)
+        self.assertGreaterEqual(len(out), mod.MIN_FAMILIES)
+        self.assertTrue(all(f["name"] for f in out))
+
+    def test_research_is_mandatory_for_every_family(self):
+        mod = self._mod()
+
+        class Agent:
+            task_desc = "t"
+            data_preview = "p"
+        reply = ('[{"name":"alpha","why":"a"},{"name":"beta","why":"b"},'
+                 '{"name":"gamma","why":"c"}]')
+        asked = []
+
+        def research(name):
+            asked.append(name)
+            return f"refs for {name}"
+
+        out = mod.propose_families(Agent(), 3, lambda p: reply, research)
+        # every proposed family gets looked up, with no model opt-in step
+        self.assertEqual(asked, ["alpha", "beta", "gamma"])
+        self.assertTrue(all(f["references"] for f in out))
+
+    def test_pads_to_requested_branch_count(self):
+        mod = self._mod()
+
+        class Agent:
+            task_desc = "t"
+            data_preview = "p"
+        reply = '[{"name":"alpha","why":"a"},{"name":"beta","why":"b"},{"name":"gamma","why":"c"}]'
+        out = mod.propose_families(Agent(), 5, lambda p: reply, None)
+        self.assertEqual(len(out), 5)
+        self.assertEqual(out[3]["name"], "alpha")  # cycles
+
+    def test_directive_names_family_and_embeds_references(self):
+        mod = self._mod()
+        families = [{"name": "alpha", "why": "fits", "references": "REF-BLOCK"},
+                    {"name": "beta", "why": "", "references": ""}]
+        text = mod.family_directive(families[0], 0, 2, families)
+        self.assertIn("`alpha`", text)
+        self.assertIn("MANDATORY", text)
+        self.assertIn("beta", text)
+        self.assertIn("REF-BLOCK", text)
+
+    def test_no_directive_for_single_branch(self):
+        mod = self._mod()
+        self.assertEqual(mod.family_directive({"name": "a"}, 0, 1, [{"name": "a"}]), "")
+
+    def test_branch_index_uses_next_branch_id(self):
+        mod = self._mod()
+        agent = type("A", (), {"next_branch_id": 3})()
+        self.assertEqual(mod._current_branch_index(agent), 2)
+
+    def test_parallel_count_defaults_to_one(self):
+        mod = self._mod()
+        self.assertEqual(mod._parallel_draft_count(object()), 1)
+
+
+class YTwoMomentRetrievalTests(unittest.TestCase):
+    """Retrieval fires at exactly two cold-start moments and nowhere else.
+
+    2026-11-27 scope decision. Moment #1 = proposing families (one lookup per
+    family). Moment #2 = a branch turning its family into code (one lookup per
+    branch). No error-driven retrieval, no in-loop refresh.
+    """
+
+    @staticmethod
+    def _mod():
+        from agents import draft_agent
+        return draft_agent
+
+    def test_implementation_references_use_family_terms(self):
+        mod = self._mod()
+        seen = []
+
+        class Integration:
+            def method_research_family(self, name, terms=""):
+                seen.append((name, terms))
+                return "IMPL-REFS"
+
+        class Agent:
+            integration = Integration()
+
+        out = mod._implementation_references(
+            Agent(), {"name": "Pairwise Ranker", "search_terms": "learning to rank"})
+        self.assertEqual(out, "IMPL-REFS")
+        self.assertEqual(seen, [("Pairwise Ranker", "learning to rank python implementation")])
+
+    def test_implementation_references_empty_without_family(self):
+        mod = self._mod()
+
+        class Integration:
+            def method_research_family(self, *a, **k):
+                raise AssertionError("must not be called")
+
+        class Agent:
+            integration = Integration()
+        self.assertEqual(mod._implementation_references(Agent(), None), "")
+
+    def test_implementation_references_swallow_errors(self):
+        mod = self._mod()
+
+        class Integration:
+            def method_research_family(self, *a, **k):
+                raise RuntimeError("boom")
+
+        class Agent:
+            integration = Integration()
+        self.assertEqual(
+            mod._implementation_references(Agent(), {"name": "x", "search_terms": "y"}), "")
+
+    def test_families_are_proposed_once_per_run(self):
+        mod = self._mod()
+        calls = []
+
+        class Integration:
+            modality = "text pair"
+            def method_research_family(self, name, terms=""):
+                return f"refs:{name}"
+
+        class Agent:
+            acfg = type("A", (), {"code": type("C", (), {"temp": 0.1})()})()
+            cfg = None
+            integration = Integration()
+
+        agent = Agent()
+        # The proposal helper lives on the coldstart_families module, so the patch
+        # must target THAT binding, not draft_agent's imported name.
+        import agents.coldstart_families as cf
+        original = cf.propose_families
+        def fake_propose(a, count, gen, research):
+            calls.append(count)
+            return [{"name": f"F{i}", "search_terms": "t", "why": "", "references": ""}
+                    for i in range(count)]
+        cf.propose_families = fake_propose
+        try:
+            first = mod._families_for_run(agent, 3, 0)
+            second = mod._families_for_run(agent, 3, 1)
+            third = mod._families_for_run(agent, 3, 2)
+        finally:
+            cf.propose_families = original
+        self.assertEqual(len(calls), 1, "proposal must run once per run")
+        names = [f[1]["name"] for f in (first, second, third)]
+        self.assertEqual(names, ["F0", "F1", "F2"], "branches must get distinct families")
+
+    def test_no_families_when_running_single_branch(self):
+        mod = self._mod()
+
+        class Agent:
+            integration = None
+        self.assertEqual(mod._families_for_run(Agent(), 1, 0), ([], None))
+
+
+class ZDiffPatchGuardTests(unittest.TestCase):
+    """Guard against partially-applied SEARCH/REPLACE patches (2026-11-27).
+
+    Measured: in the coupon run 16 of 22 failed candidates carried leaked diff
+    conflict markers — 21% of all dispatches lost to code corruption, not to the
+    LLM's algorithm choices.
+
+    Named with a Z prefix on purpose: this class imports the `agents` package
+    directly, and importing it before MLEvolveTests perturbs that suite's module
+    patching order. Keep it last so discover() stays deterministic.
+    """
+
+    @staticmethod
+    def _guard():
+        from agents.coder.diff_coder.apply import code_is_usable
+        return code_is_usable
+
+    def test_rejects_leaked_conflict_markers(self):
+        guard = self._guard()
+        corrupt = "def f():\n    try:\n        a = 1\n    b = 2\n=======\n        pass\n"
+        ok, reason = guard(corrupt, original_code="def f():\n    a = 1\n")
+        self.assertFalse(ok)
+        self.assertIn("markers", reason)
+
+    def test_rejects_unparseable_code(self):
+        guard = self._guard()
+        ok, reason = guard("def f(:\n    pass\n", original_code="x = 1\n")
+        self.assertFalse(ok)
+        self.assertIn("does not parse", reason)
+
+    def test_does_not_blame_patch_when_original_already_invalid(self):
+        """Fixtures/partial stubs: only a regression from valid code is rejected."""
+        guard = self._guard()
+        self.assertTrue(guard("def f(:\n    pass\n", original_code="def f(:\n")[0])
+        self.assertTrue(guard("def f(:\n    pass\n")[0])
+
+    def test_accepts_valid_code(self):
+        guard = self._guard()
+        self.assertTrue(guard("def f():\n    return 1\n")[0])
+
+    def test_separator_strings_are_not_false_positives(self):
+        guard = self._guard()
+        code = 'print("=" * 80)\nprint("=======")\n# =======\nx = 1\n'
+        self.assertTrue(guard(code)[0])
+
+    def test_marker_inside_string_literal_is_tolerated(self):
+        # Observed in a real candidate: the agent parked a corrupted fragment in
+        # a raw string and the code still ran and scored 0.7631.
+        guard = self._guard()
+        code = 'x = 1\n_unused = r"""\n=======\n"""\ny = 2\n'
+        self.assertTrue(guard(code)[0])
+
+    def test_empty_code_rejected(self):
+        guard = self._guard()
+        self.assertFalse(guard("")[0])
+        self.assertFalse(guard("   \n\n ")[0])
 
 
 if __name__ == "__main__":

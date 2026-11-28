@@ -1,0 +1,8 @@
+{
+  "candidate_id": "5a9782263d60473baf80d2e198ba81ef",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 33.809803726999235,
+  "diagnostics": "RuntimeError: Candidate train exited 1:\nTraceback (most recent call last):\n  File \"/solution.py\", line 1114, in <module>\n    main()\n  File \"/solution.py\", line 1107, in main\n    score = train_main(args.data, args.model)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 927, in train_main\n    ).fit(df_tr, y[tr]),\n      ^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 670, in fit\n    self.model.fit(X_aug, y_aug)\n  File \"/opt/superagent-env/lib/python3.12/site-packages/catboost/core.py\", line 5547, in fit\n    self._fit(X, y, cat_features, text_features, embedding_features, None, graph, sample_weight, None, None, None, None, baseline, use_best_model,\n  File \"/opt/superagent-env/lib/python3.12/site-packages/catboost/core.py\", line 2716, in _fit\n    self._train(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/catboost/core.py\", line 1824, in _train\n    self._object._train(train_pool, test_pool, params, allow_clear_pool, init_model._object if init_model else None)\n  File \"_catboost.pyx\", line 5430, in _catboost._CatBoost._train\n  File \"_catboost.pyx\", line 5479, in _catboost._CatBoost._train\n_catboost.CatBoostError: cxxrt::bad_alloc\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261119-132359/candidates/5a9782263d60473baf80d2e198ba81ef"
+}

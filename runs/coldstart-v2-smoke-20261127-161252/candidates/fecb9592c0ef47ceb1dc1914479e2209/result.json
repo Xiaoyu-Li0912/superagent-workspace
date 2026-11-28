@@ -1,0 +1,8 @@
+{
+  "candidate_id": "fecb9592c0ef47ceb1dc1914479e2209",
+  "status": "valid",
+  "metric": 0.6042553191489362,
+  "elapsed_seconds": 43.92280551099975,
+  "diagnostics": "Trusted validation accuracy=0.60425532; fresh-process reload passed.",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coldstart-v2-smoke-20261127-161252/candidates/fecb9592c0ef47ceb1dc1914479e2209"
+}

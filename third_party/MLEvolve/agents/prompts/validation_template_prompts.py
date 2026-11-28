@@ -73,6 +73,13 @@ def get_code_review_guidelines(integration=None) -> list:
         "**Core Logic: Check for I.I.D. Violation**",
         "❌ **Flag ONLY IF**: The chosen split method mathematically violates the data's dependency structure.",
         "",
+        "### P0.3 Executable Submission 🚨\n",
+        "**The reviewed artifact must be complete, executable Python implementing the required train/predict interface.**",
+        "❌ **MUST FIX (needs_revision=True)**:",
+        "  • The content is a plan, proposal, design description, or pseudo-code instead of runnable Python",
+        "  • The train/predict entry points or core implementation are missing/stubbed (placeholder or TODO bodies)",
+        "✅ **Correct**: Complete runnable code; proposals are NEVER acceptable submissions, even if the plan sounds sound.",
+        "",
         "## 🟡 P1 - Critical Correctness\n",
         "",
         "### P1.1 Metric & Logic Correctness",
@@ -99,11 +106,12 @@ def get_code_review_guidelines(integration=None) -> list:
         "**needs_revision=True** ONLY IF:",
         "  • P0 data leakage found (MUST FIX)",
         "  • OR P1 critical bug found",
+        "  • OR P0.3 executability violated (plan/proposal/pseudo-code instead of complete runnable Python; stubbed train/predict entry points)",
         "",
         "**needs_revision=False** IF:",
-        "  • No P0/P1 bugs found",
+        "  • No P0/P1 bugs found AND the code is a complete executable implementation",
         "",
-        "**Default**: Approve unless concrete logic bugs found"
+        "**Default**: Approve unless concrete logic bugs or executability violations found"
     ]
     if integration is not None:
         start = guidelines.index("  • **Paths**: `./input/`, `./working/`, `./submission/` ALL EXIST. **Don't question the path.**")

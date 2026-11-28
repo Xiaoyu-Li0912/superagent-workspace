@@ -1,0 +1,8 @@
+{
+  "candidate_id": "4313fb9e3062457593060958b1ddf7eb",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 99.27460741100003,
+  "diagnostics": "RuntimeError: Candidate train exited 1:\n[cv] fold 1/5  lgbm=0.7543 catboost=0.7611 hgb=0.7420\n[cv] fold 2/5  lgbm=0.7414 catboost=0.7438 hgb=0.7457\n[cv] fold 3/5  lgbm=0.7554 catboost=0.7529 hgb=0.7505\n[cv] fold 4/5  lgbm=0.7597 catboost=0.7579 hgb=0.7480\n[cv] fold 5/5  lgbm=0.7665 catboost=0.7665 hgb=0.7609\nTraceback (most recent call last):\n  File \"/solution.py\", line 802, in <module>\n    _main()\n  File \"/solution.py\", line 795, in _main\n    score = train_pipeline(args.data, args.model)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 667, in train_pipeline\n    stacker = build_stacker(n_classes=n_classes, n_models=len(MODEL_ORDER), seed=seed)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 511, in build_stacker\n    return LogisticRegression(\n           ^^^^^^^^^^^^^^^^^^^\nTypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/4313fb9e3062457593060958b1ddf7eb"
+}

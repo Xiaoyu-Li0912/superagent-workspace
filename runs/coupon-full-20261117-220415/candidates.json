@@ -1,0 +1,202 @@
+[
+  {
+    "candidate_id": "227206bc8d204b36b368c3d39921c518",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 8.168817754999964,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\ntrain rows: 8117  |  classes: [0, 1]\nTraceback (most recent call last):\n  File \"/solution.py\", line 799, in <module>\n    train(args.data, args.model)\n  File \"/solution.py\", line 662, in train\n    model, vacc, be = _train_one_fold(\n                      ^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 599, in _train_one_fold\n    loss.backward()\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/_tensor.py\", line 623, in backward\n    torch.autograd.backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/__init__.py\", line 395, in backward\n    _engine_run_backward(\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/autograd/graph.py\", line 1113, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [torch.LongTensor [128]] is at version 14; expected version 13 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True, check_nan=False).\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/227206bc8d204b36b368c3d39921c518"
+  },
+  {
+    "candidate_id": "58319177f8114f56aeaf578359a1c20d",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 6.9435755399999834,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\nTraceback (most recent call last):\n  File \"/solution.py\", line 889, in <module>\n    main()\n  File \"/solution.py\", line 881, in main\n    _run_training(args.data, args.model)\n  File \"/solution.py\", line 735, in _run_training\n    tmodel, tacc, _ = _train_transformer(\n                      ^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 582, in _train_transformer\n    logits = model(Xt[idx])\n             ^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 471, in forward\n    h = blk(h)\n        ^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 425, in forward\n    attn_out, _ = self.attn(h, h, h, need_weights=False)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1787, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1798, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/modules/activation.py\", line 1495, in forward\n    attn_output, attn_output_weights = F.multi_head_attention_forward(\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/superagent-env/lib/python3.12/site-packages/torch/nn/functional.py\", line 7151, in multi_head_attention_forward\n    attn_output = scaled_dot_product_attention(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 40960000 bytes. Error code 12 (Cannot allocate memory)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/58319177f8114f56aeaf578359a1c20d"
+  },
+  {
+    "candidate_id": "8e71f77b9c774d7087f9bd8bebb5c1f9",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 50.65055098699986,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/8e71f77b9c774d7087f9bd8bebb5c1f9"
+  },
+  {
+    "candidate_id": "c65ed03957744e34b7250b0d3bdfd4da",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 66.87257154500003,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/c65ed03957744e34b7250b0d3bdfd4da"
+  },
+  {
+    "candidate_id": "2fc76f7433764edb86971fbde0742741",
+    "status": "valid",
+    "metric": 0.7354679802955665,
+    "elapsed_seconds": 63.056074963000356,
+    "diagnostics": "Trusted validation accuracy=0.73546798; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/2fc76f7433764edb86971fbde0742741"
+  },
+  {
+    "candidate_id": "a97a622f2f8a4807a097088759908017",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 64.96270890999949,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/a97a622f2f8a4807a097088759908017"
+  },
+  {
+    "candidate_id": "6c1f4b7295c54064b586f27116131d94",
+    "status": "valid",
+    "metric": 0.7645320197044335,
+    "elapsed_seconds": 123.74480416200004,
+    "diagnostics": "Trusted validation accuracy=0.76453202; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/6c1f4b7295c54064b586f27116131d94"
+  },
+  {
+    "candidate_id": "80198ff8a4bc4acf93c69e8a86d5e2e3",
+    "status": "valid",
+    "metric": 0.7586206896551724,
+    "elapsed_seconds": 65.31205799700001,
+    "diagnostics": "Trusted validation accuracy=0.75862069; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/80198ff8a4bc4acf93c69e8a86d5e2e3"
+  },
+  {
+    "candidate_id": "4313fb9e3062457593060958b1ddf7eb",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 99.27460741100003,
+    "diagnostics": "RuntimeError: Candidate train exited 1:\n[cv] fold 1/5  lgbm=0.7543 catboost=0.7611 hgb=0.7420\n[cv] fold 2/5  lgbm=0.7414 catboost=0.7438 hgb=0.7457\n[cv] fold 3/5  lgbm=0.7554 catboost=0.7529 hgb=0.7505\n[cv] fold 4/5  lgbm=0.7597 catboost=0.7579 hgb=0.7480\n[cv] fold 5/5  lgbm=0.7665 catboost=0.7665 hgb=0.7609\nTraceback (most recent call last):\n  File \"/solution.py\", line 802, in <module>\n    _main()\n  File \"/solution.py\", line 795, in _main\n    score = train_pipeline(args.data, args.model)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 667, in train_pipeline\n    stacker = build_stacker(n_classes=n_classes, n_models=len(MODEL_ORDER), seed=seed)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/solution.py\", line 511, in build_stacker\n    return LogisticRegression(\n           ^^^^^^^^^^^^^^^^^^^\nTypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/4313fb9e3062457593060958b1ddf7eb"
+  },
+  {
+    "candidate_id": "170ca69f657541569c4a1b592faa6825",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 522.880394928,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\nQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(33972) > ResourceQuota(0)\nCatBoost is using more CPU RAM (881MiB) than the limit (512MiB)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(5411) > ResourceQuota(0)\nCatBoost is using more CPU RAM (882MiB) than the limit (512MiB)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2712) > ResourceQuota(0)\nCatBoost is using more CPU RAM (882MiB) than the limit (512MiB)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\nResource CPU RAM: functionWithResourceUsage.ResourceUsage(2706) > ResourceQuota(0)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/170ca69f657541569c4a1b592faa6825"
+  },
+  {
+    "candidate_id": "de47a75ddb8446f285b068b5ef98f315",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 600.0547449449996,
+    "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/de47a75ddb8446f285b068b5ef98f315"
+  },
+  {
+    "candidate_id": "14b51370422b43cb9c3e9a72405b91a7",
+    "status": "valid",
+    "metric": 0.7571428571428571,
+    "elapsed_seconds": 191.40390656699947,
+    "diagnostics": "Trusted validation accuracy=0.75714286; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/14b51370422b43cb9c3e9a72405b91a7"
+  },
+  {
+    "candidate_id": "fb6a30aaf3f24343813f87862276a33a",
+    "status": "valid",
+    "metric": 0.7655172413793103,
+    "elapsed_seconds": 33.607201748999614,
+    "diagnostics": "Trusted validation accuracy=0.76551724; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/fb6a30aaf3f24343813f87862276a33a"
+  },
+  {
+    "candidate_id": "ff1108f651a645d9a2aaae4040fa8740",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 600.1052225550002,
+    "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/ff1108f651a645d9a2aaae4040fa8740"
+  },
+  {
+    "candidate_id": "8c7ba7fcc9164f3a80e89652895a5f7a",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 54.7622755780003,
+    "diagnostics": "RuntimeError: Candidate train exited 134:\n/opt/superagent-env/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.\n  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)\n",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/8c7ba7fcc9164f3a80e89652895a5f7a"
+  },
+  {
+    "candidate_id": "83c0730dd4cd4f1487a412d20a891147",
+    "status": "valid",
+    "metric": 0.765024630541872,
+    "elapsed_seconds": 180.70557858200027,
+    "diagnostics": "Trusted validation accuracy=0.76502463; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/83c0730dd4cd4f1487a412d20a891147"
+  },
+  {
+    "candidate_id": "4e80f6d1fc444322b9958035cff656bf",
+    "status": "valid",
+    "metric": 0.7364532019704434,
+    "elapsed_seconds": 25.351392448000297,
+    "diagnostics": "Trusted validation accuracy=0.73645320; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/4e80f6d1fc444322b9958035cff656bf"
+  },
+  {
+    "candidate_id": "407727cf33ff4af8a20ff860249e3831",
+    "status": "valid",
+    "metric": 0.758128078817734,
+    "elapsed_seconds": 197.442881287001,
+    "diagnostics": "Trusted validation accuracy=0.75812808; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/407727cf33ff4af8a20ff860249e3831"
+  },
+  {
+    "candidate_id": "6b46e2fc22b04850b83124825736c201",
+    "status": "valid",
+    "metric": 0.7399014778325124,
+    "elapsed_seconds": 329.7409632689996,
+    "diagnostics": "Trusted validation accuracy=0.73990148; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/6b46e2fc22b04850b83124825736c201"
+  },
+  {
+    "candidate_id": "e75a44126eab4deeab550d1266caa6be",
+    "status": "valid",
+    "metric": 0.7669950738916256,
+    "elapsed_seconds": 277.37950638800066,
+    "diagnostics": "Trusted validation accuracy=0.76699507; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/e75a44126eab4deeab550d1266caa6be"
+  },
+  {
+    "candidate_id": "5bcd93624e634ed189c60c51ecc045b3",
+    "status": "valid",
+    "metric": 0.761576354679803,
+    "elapsed_seconds": 50.45128374499836,
+    "diagnostics": "Trusted validation accuracy=0.76157635; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/5bcd93624e634ed189c60c51ecc045b3"
+  },
+  {
+    "candidate_id": "6cf4b7bf78db4cdaabe012f217be5af7",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.019949368999732542,
+    "diagnostics": "IndentationError: expected an indented block after function definition on line 308 (solution.py, line 309)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/6cf4b7bf78db4cdaabe012f217be5af7"
+  },
+  {
+    "candidate_id": "e7ff5c02260c4742a65b26870a434be5",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.016558806999455555,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 307)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/e7ff5c02260c4742a65b26870a434be5"
+  },
+  {
+    "candidate_id": "5e0cec94937549fd91ffa57b849a4826",
+    "status": "valid",
+    "metric": 0.7374384236453202,
+    "elapsed_seconds": 37.73526218799998,
+    "diagnostics": "Trusted validation accuracy=0.73743842; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/5e0cec94937549fd91ffa57b849a4826"
+  },
+  {
+    "candidate_id": "e2ff833ef5a34779b75537bb8284cda0",
+    "status": "failed",
+    "metric": null,
+    "elapsed_seconds": 0.020318131000749418,
+    "diagnostics": "SyntaxError: invalid syntax (solution.py, line 8)",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/e2ff833ef5a34779b75537bb8284cda0"
+  }
+]

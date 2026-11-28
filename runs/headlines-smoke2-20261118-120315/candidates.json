@@ -1,0 +1,10 @@
+[
+  {
+    "candidate_id": "2f6065c11a9b4500898dbfbbfb375e93",
+    "status": "valid",
+    "metric": 0.6936170212765957,
+    "elapsed_seconds": 108.41152425700011,
+    "diagnostics": "Trusted validation accuracy=0.69361702; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-smoke2-20261118-120315/candidates/2f6065c11a9b4500898dbfbbfb375e93"
+  }
+]

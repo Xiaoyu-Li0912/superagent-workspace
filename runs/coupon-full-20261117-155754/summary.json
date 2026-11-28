@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "stop_reason": "initialization_error",
+  "candidates": 0,
+  "valid_candidates": 0,
+  "cost": {
+    "cap_rmb": 20.0,
+    "charged_or_reserved_rmb": 0.0,
+    "settled_rmb": 0.0,
+    "unknown_reserved_rmb": 0.0,
+    "inflight_reserved_rmb": 0.0,
+    "max_unknown_calls": 3,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "unresolved_calls": 0,
+    "calls": []
+  }
+}

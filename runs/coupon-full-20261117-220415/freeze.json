@@ -1,0 +1,23 @@
+{
+  "candidate": {
+    "candidate_id": "e75a44126eab4deeab550d1266caa6be",
+    "status": "valid",
+    "metric": 0.7669950738916256,
+    "elapsed_seconds": 277.37950638800066,
+    "diagnostics": "Trusted validation accuracy=0.76699507; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-220415/candidates/e75a44126eab4deeab550d1266caa6be"
+  },
+  "files": {
+    "model/catboost.cbm": "daf97c83dc0d4ba92a76dddb88f319cd76fe5bf7f412006a1a3a2f4ba1747b23",
+    "model/extratrees.joblib": "0fcd9a411101e6e22cbd95ae7523413a947b7cadc7b331c739b6184955a64b49",
+    "model/hgb.joblib": "7164e2a7ab02fd93dde797f7d1f83303b2dfc1ce06cdb4d8541ef2b4de2b81fb",
+    "model/hgb_meta.json": "6b71ba7ffef3d315b7baaf63a7c6eea248a70668d5b3950f0c9354feded94b5d",
+    "model/label_map.json": "67705920cb62b9fad576672a383ec11de9a633d3def7410d44b65aec706a81da",
+    "model/lgbm.txt": "b412966fd82ba5ae20c04a8ae9fdcb3bf225564c383abbf9b7df60732d38077f",
+    "model/meta.json": "03f660599960966dd0c672869d0d7c2b9614d3c16cac3ae89089702a71425cc8",
+    "model/stacker.joblib": "0cca4d8d6875ad14b7c4d092faa690284c21119f8c6092bec7bf8be0ed979146",
+    "model/vocab.json": "d71ddedbe5631562488700763cf6e371e2a87c569d571d97081e5963e13e65ed",
+    "solution.py": "e69795383544223c9e3e0ada82c7715cd8194c8acf17ae043f051a1bdb89db00"
+  },
+  "locked": true
+}

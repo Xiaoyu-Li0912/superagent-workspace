@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "candidate_id": "6b34d96f6bd44dd8af7e3b40454248c6",
+    "status": "valid",
+    "metric": 0.7463054187192119,
+    "elapsed_seconds": 15.133587528000135,
+    "diagnostics": "Trusted validation accuracy=0.74630542; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261117-160229/candidates/6b34d96f6bd44dd8af7e3b40454248c6"
+  },
+  "files": {
+    "model/ensemble_meta.json": "18fa749d5bcb8b7e25c712229957927c7ec0558af25fafed3efa4ca5981a46c8",
+    "model/feature_engineer.pkl": "814f283010c4748fea908c71699edbd64fa191d184d1f02f29ad2b57255cb72f",
+    "model/label_mapping.json": "ef73fe9e1faac298643ff5ace4d1229dd316e5fa63e9ad6804bb955c9924396a",
+    "model/lightgbm.pkl": "f41cb7cf8f00b8df620b2af29c642d15ba4c48bbfac713f4b0f6506085dd38c9",
+    "model/mlp.pkl": "380dbfabe58e4f05192c664cf101078f8c43ccdb54b80641a034084189552b99",
+    "solution.py": "08db610a1ab6718a8d27d53ea1a999e16eedb71de11e6f6d13f1bdffc882b348"
+  },
+  "locked": true
+}

@@ -29,3 +29,6 @@ artifacts/
 .env
 .env.*
 !.env.example
+
+# 本地运行指针，不入库
+.last_run.txt

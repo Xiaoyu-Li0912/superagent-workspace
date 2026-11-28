@@ -1,0 +1,8 @@
+{
+  "candidate_id": "cb799ff34dee4b07a33d89e5d8597ad7",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 600.0537591980001,
+  "diagnostics": "TimeoutError: Candidate train exceeded 600s",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261119-132359/candidates/cb799ff34dee4b07a33d89e5d8597ad7"
+}

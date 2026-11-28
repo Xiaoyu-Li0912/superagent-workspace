@@ -1,0 +1,8 @@
+{
+  "candidate_id": "8b5ab77de81641faa4a8863a4f1c357b",
+  "status": "failed",
+  "metric": null,
+  "elapsed_seconds": 912.5309013980004,
+  "diagnostics": "RuntimeError: Candidate train exited 152:\n[prep] tokenizer: /hf-cache/hub/models--BAAI--bge-base-en-v1.5/snapshots/a5beb1e3e68b9ab74eb54cfd186867f64f240e1a\n[prep] rows=8301 pairs=8301 sequences=16602 L=56 tokens=668948 folds=5\n\rLoading weights:   0%|          | 0/199 [00:00<?, ?it/s]\rLoading weights:  69%|██████▉   | 138/199 [00:00<00:00, 1337.06it/s]\rLoading weights: 100%|██████████| 199/199 [00:00<00:00, 1372.38it/s]\n[train] backbone=a5beb1e3e68b9ab74eb54cfd186867f64f240e1a trainable=14,571,521 (pretrained encoder: rule-2 from-scratch bound does not apply; total_train_tokens=668,948) seq=16602 train_seq=13280 L=56 device=cpu\n[probe] encoder_lr=5e-05 steps=20 val_acc=0.4900 elapsed=104s\n[probe] encoder_lr=0.0001 steps=20 val_acc=0.4800 elapsed=196s\n[probe] encoder_lr=0.00025 steps=20 val_acc=0.5150 elapsed=287s\n[train] encoder_lr=0.00025 planned_steps=153 (epochs<= 1, steps/epoch=415, ~4.66s/step)\n",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-bge-20261128-114827/candidates/8b5ab77de81641faa4a8863a4f1c357b"
+}

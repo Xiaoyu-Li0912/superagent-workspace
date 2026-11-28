@@ -1,0 +1,8 @@
+{
+  "candidate_id": "563ca822fc5b458ab5af1472434bc9be",
+  "status": "valid",
+  "metric": 0.7463054187192119,
+  "elapsed_seconds": 38.189029127999675,
+  "diagnostics": "Trusted validation accuracy=0.74630542; fresh-process reload passed.",
+  "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/coupon-full-20261118-154412/candidates/563ca822fc5b458ab5af1472434bc9be"
+}

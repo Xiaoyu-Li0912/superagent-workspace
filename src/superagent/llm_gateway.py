@@ -1,3 +1,4 @@
+import hashlib
 import http.client
 import json
 import math
@@ -21,7 +22,7 @@ class TransientLLMError(RuntimeError):
 class Gateway:
     def __init__(self, policy, ledger, audit, max_output_tokens=8192, request_timeout_seconds=240,
                  network_retry_attempts=0, network_retry_backoff_seconds=0,
-                 network_cooldown_seconds=0):
+                 network_cooldown_seconds=0, content_retry_attempts=0, unknown_estimate_rmb=None):
         self.policy, self.ledger, self.audit = policy, ledger, audit
         self.max_output_tokens = max_output_tokens
         if type(self.max_output_tokens) is not int or self.max_output_tokens <= 0:
@@ -38,10 +39,23 @@ class Gateway:
             raise ValueError("network_retry_backoff_seconds must be non-negative and finite")
         self.network_retry_attempts = network_retry_attempts
         self.network_retry_backoff_seconds = network_retry_backoff_seconds
-        if (type(network_cooldown_seconds) not in (int, float)
-                or not math.isfinite(network_cooldown_seconds) or network_cooldown_seconds < 0):
+        if (type(network_cooldown_seconds) not in (int, float) or not math.isfinite(network_cooldown_seconds)
+                or network_cooldown_seconds < 0):
             raise ValueError("network_cooldown_seconds must be non-negative and finite")
         self.network_cooldown_seconds = network_cooldown_seconds
+        if type(content_retry_attempts) is not int or content_retry_attempts < 0:
+            raise ValueError("content_retry_attempts must be a non-negative integer")
+        self.content_retry_attempts = content_retry_attempts
+        if unknown_estimate_rmb is not None and (type(unknown_estimate_rmb) not in (int, float)
+                or not math.isfinite(unknown_estimate_rmb) or unknown_estimate_rmb < 0):
+            raise ValueError("unknown_estimate_rmb must be a non-negative number or None")
+        self.unknown_estimate_rmb = unknown_estimate_rmb
+        # Memory for wasted re-dispatches: identical prompts that already failed are
+        # retried with variation instead of byte-identically, and identical successful
+        # payloads are served from a local cache instead of being billed twice.
+        self._memo_lock = threading.Lock()
+        self._fail_counts = {}     # base payload hash -> content-failure count
+        self._response_cache = {}  # exact payload hash -> validated return value
         self.stopped = threading.Event()
         self.stop_reason = None
         self.deadline = None
@@ -133,21 +147,50 @@ class Gateway:
         if max_tokens is not None and (type(max_tokens) is not int or max_tokens <= 0):
             raise ValueError("max_tokens must be a positive integer")
         output_limit = min(max_tokens or self.max_output_tokens, self.max_output_tokens)
-        payload = {"model": self.policy["model"], "messages": messages, "max_tokens": output_limit,
-                   "temperature": 1 if temperature is None else temperature, "stream": False}
         if {"model", "messages", "max_tokens", "stream"}.intersection(provider_options or {}):
             raise ValueError("Provider options cannot override audited request fields")
-        payload.update(provider_options or {})
-        if stop_tokens:
-            payload["stop"] = stop_tokens
-        request = urllib.request.Request(self.url, data=json.dumps(payload).encode(),
-                                         headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
+        base_temperature = 1 if temperature is None else temperature
+        base_messages = messages
+
+        def build_payload(variation):
+            if variation > 0:
+                varied = base_messages + [{"role": "user", "content": (
+                    "Your previous response to this exact request was empty or did not satisfy the required "
+                    "format. Respond again with the complete, valid content in the required format. "
+                    "Never return empty text and never use null for required fields.")}]
+                temp = min(1.4, base_temperature + 0.15 * variation)
+            else:
+                varied, temp = base_messages, base_temperature
+            payload = {"model": self.policy["model"], "messages": varied, "max_tokens": output_limit,
+                       "temperature": temp, "stream": False}
+            if stop_tokens:
+                payload["stop"] = stop_tokens
+            payload.update(provider_options or {})
+            key = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            return payload, key
+
+        base_payload, base_key = build_payload(0)
+        with self._memo_lock:
+            variation = min(self._fail_counts.get(base_key, 0), self.content_retry_attempts)
         logical_id = uuid.uuid4().hex
         previous_call = None
-        # Full context reservation is deliberately conservative and independent of tokenizer guesses.
-        for attempt in range(self.network_retry_attempts + 1):
+        transport_retries = 0
+        last_content_error = None
+        while True:
+            payload, request_key = build_payload(variation)
+            self._check_running()
+            with self._memo_lock:
+                cached = self._response_cache.get(request_key)
+            if cached is not None:
+                # Byte-identical payload already answered in this run: serve locally
+                # instead of paying for a provably duplicate dispatch.
+                self.audit.event("llm_dedup_hit", logical_id=logical_id, payload_key=request_key[:16],
+                                 variation=variation)
+                return cached
             self._check_budget(output_limit)
             probe, epoch = self._admit()
+            request = urllib.request.Request(self.url, data=json.dumps(payload).encode(),
+                                             headers={"Authorization": "Bearer " + self.key, "Content-Type": "application/json"})
             try:
                 self._check_running()
                 call_id = self.ledger.reserve(self.policy["context_tokens_upper_bound"], output_limit)
@@ -155,19 +198,18 @@ class Gateway:
                 self._halt(error.reason, str(error))
             try:
                 self.audit.event("llm_reserved", call_id=call_id, model=payload["model"],
-                                 logical_id=logical_id, attempt=attempt + 1, retry_of=previous_call)
+                                 logical_id=logical_id, attempt=transport_retries + variation + 1,
+                                 retry_of=previous_call, variation=variation)
                 write_json(self.audit.root / "calls" / f"{call_id}.request.json", payload)
             except OSError:
-                self.ledger.unknown(call_id)
+                self.ledger.unknown(call_id, self.unknown_estimate_rmb)
                 self._halt("audit_error", "Cannot persist request audit; dispatch refused")
-            # Only transport/envelope decoding belongs in the uncertain-usage handler.
-            # Parsing an already settled model's content must never relabel its cost.
             try:
                 with urllib.request.urlopen(request, timeout=self.request_timeout_seconds) as response:
                     result = json.load(response)
             except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException,
                     json.JSONDecodeError, UnicodeDecodeError) as error:
-                self.ledger.unknown(call_id)
+                self.ledger.unknown(call_id, self.unknown_estimate_rmb)
                 status = error.code if isinstance(error, urllib.error.HTTPError) else None
                 certificate_error = (isinstance(error, ssl.SSLCertVerificationError)
                                      or isinstance(getattr(error, "reason", None), ssl.SSLCertVerificationError))
@@ -176,25 +218,26 @@ class Gateway:
                     error.close()
                 self.audit.event("llm_uncertain", call_id=call_id, error_type=type(error).__name__,
                                  http_status=status, retryable=retryable, logical_id=logical_id,
-                                 attempt=attempt + 1)
+                                 attempt=transport_retries + variation + 1)
                 if not retryable:
                     self._halt("provider_error", "Non-retryable provider or certificate error; reservation retained")
                 if self.ledger.max_unknown_calls == 0:
                     self._halt("uncertain_usage", "Strict mode: request failed; reservation retained")
                 self._unhealthy(probe)
                 self._check_budget(output_limit)
-                if attempt >= self.network_retry_attempts:
+                if transport_retries >= self.network_retry_attempts:
                     raise TransientLLMError("Request failed; reservation retained after bounded recovery") from None
                 previous_call = call_id
+                transport_retries += 1
                 self.audit.event("llm_retry_scheduled", logical_id=logical_id, retry_of=call_id,
-                                 next_attempt=attempt + 2,
-                                 backoff_seconds=self.network_retry_backoff_seconds * (2 ** attempt))
-                self._backoff(attempt)
+                                 next_attempt=transport_retries + variation + 1,
+                                 backoff_seconds=self.network_retry_backoff_seconds * (2 ** (transport_retries - 1)))
+                self._backoff(transport_retries - 1)
                 continue
             try:
                 write_json(self.audit.root / "calls" / f"{call_id}.response.json", result)
             except OSError:
-                self.ledger.unknown(call_id)
+                self.ledger.unknown(call_id, self.unknown_estimate_rmb)
                 self._halt("audit_error", "Cannot persist provider response; reservation retained")
             usage = result.get("usage") if isinstance(result, dict) else None
             if (not isinstance(usage, dict) or type(usage.get("prompt_tokens")) is not int
@@ -202,7 +245,7 @@ class Gateway:
                     or type(usage.get("total_tokens")) is not int
                     or min(usage["prompt_tokens"], usage["completion_tokens"]) < 0
                     or usage["total_tokens"] != usage["prompt_tokens"] + usage["completion_tokens"]):
-                self.ledger.unknown(call_id)
+                self.ledger.unknown(call_id, self.unknown_estimate_rmb)
                 self._halt("invalid_usage", "Missing/inconsistent usage; reservation retained")
             try:
                 self.ledger.settle(call_id, usage["prompt_tokens"], usage["completion_tokens"], usage)
@@ -219,16 +262,40 @@ class Gateway:
             if choice.get("finish_reason") == "length":
                 raise RuntimeError("Model output truncated; charged and recorded")
             content = choice["message"].get("content") or ""
+            parsed = None
+            failure = None
             if not content:
-                raise RuntimeError("Empty model output; charged and recorded")
-            if schema:
-                import jsonschema
-                if content.lstrip().startswith("```"):
-                    content = content.strip().split("\n", 1)[1].rsplit("```", 1)[0]
-                parsed = json.loads(content)
-                jsonschema.validate(parsed, schema)
-                return parsed if function else json.dumps(parsed)
-            return content
+                failure = "empty_content"
+            elif schema:
+                try:
+                    text = content
+                    if text.lstrip().startswith("```"):
+                        text = text.strip().split("\n", 1)[1].rsplit("```", 1)[0]
+                    parsed = json.loads(text)
+                    import jsonschema
+                    jsonschema.validate(parsed, schema)
+                except Exception as error:
+                    last_content_error = error
+                    failure = f"invalid_content: {type(error).__name__}"
+            if failure is None:
+                value = parsed if function else (json.dumps(parsed) if schema else content)
+                with self._memo_lock:
+                    self._response_cache[request_key] = value
+                    if len(self._response_cache) > 256:
+                        self._response_cache.pop(next(iter(self._response_cache)))
+                return value
+            self.audit.event("llm_content_rejected", call_id=call_id, reason=failure, variation=variation)
+            if variation >= self.content_retry_attempts:
+                if failure == "empty_content":
+                    raise RuntimeError("Empty model output; charged and recorded")
+                raise last_content_error
+            variation += 1
+            with self._memo_lock:
+                self._fail_counts[base_key] = variation
+            previous_call = call_id
+            self.audit.event("llm_content_retry_scheduled", logical_id=logical_id, retry_of=call_id,
+                             variation=variation)
+            continue
 
     def generate(self, prompt, cfg=None, **kwargs):
         return self.call(normalize_prompt(prompt), temperature=kwargs.get("temperature"),

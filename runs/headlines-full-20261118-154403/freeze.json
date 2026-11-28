@@ -1,0 +1,15 @@
+{
+  "candidate": {
+    "candidate_id": "3fa0597004234b68ac064fde130bd606",
+    "status": "valid",
+    "metric": 0.7117021276595744,
+    "elapsed_seconds": 55.14546706300098,
+    "diagnostics": "Trusted validation accuracy=0.71170213; fresh-process reload passed.",
+    "artifact_dir": "/mnt/e/桌面/Programming with AI/Final project/superagent-workspace/superagent-workspace-main/runs/headlines-full-20261118-154403/candidates/3fa0597004234b68ac064fde130bd606"
+  },
+  "files": {
+    "model/pipeline.pkl": "3f229a26cae2ef6772549dc6bfa7af70d357e380773c10408db30a40a96d392e",
+    "solution.py": "f2832b26c1c75c84a0685d6a987c7fc4bc5e6629a40ef6f154399e6d873ee896"
+  },
+  "locked": true
+}

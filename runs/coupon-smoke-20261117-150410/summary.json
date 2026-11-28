@@ -1,0 +1,110 @@
+{
+  "status": "failed",
+  "stop_reason": "time_limit",
+  "candidates": 0,
+  "valid_candidates": 0,
+  "completed_steps": 0,
+  "cost": {
+    "cap_rmb": 2.0,
+    "charged_or_reserved_rmb": 0.367478,
+    "settled_rmb": 0.367478,
+    "unknown_reserved_rmb": 0.0,
+    "inflight_reserved_rmb": 0.0,
+    "max_unknown_calls": 2,
+    "input_tokens": 61210,
+    "output_tokens": 76567,
+    "unresolved_calls": 0,
+    "calls": [
+      {
+        "id": "9c2c4c9e145b4ebf978c7bc3e2cf807e",
+        "created": 1794899071.9188838,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 981000,
+        "input_tokens": 669,
+        "output_tokens": 78,
+        "usage": "{\"completion_tokens\": 78, \"prompt_tokens\": 669, \"total_tokens\": 747, \"completion_tokens_details\": {\"reasoning_tokens\": 64}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "fc6e38f8277d4ed3a4211657476a8893",
+        "created": 1794899074.6087918,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 2101000,
+        "input_tokens": 1493,
+        "output_tokens": 152,
+        "usage": "{\"completion_tokens\": 152, \"prompt_tokens\": 1493, \"total_tokens\": 1645, \"completion_tokens_details\": {\"reasoning_tokens\": 94}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "a3e3b42c7edc406ab65177fb96cd7fdd",
+        "created": 1794899081.8272786,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 46894000,
+        "input_tokens": 4546,
+        "output_tokens": 10587,
+        "usage": "{\"completion_tokens\": 10587, \"prompt_tokens\": 4546, \"total_tokens\": 15133, \"completion_tokens_details\": {\"reasoning_tokens\": 7388}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "eda8eb30555e4f8b9472214a22842524",
+        "created": 1794899342.7971451,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 32567000,
+        "input_tokens": 7759,
+        "output_tokens": 6202,
+        "usage": "{\"completion_tokens\": 6202, \"prompt_tokens\": 7759, \"total_tokens\": 13961, \"completion_tokens_details\": {\"reasoning_tokens\": 3562}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "4c5fd3d25ebd4500b8f628ea87b6b389",
+        "created": 1794899507.0510426,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 68210000,
+        "input_tokens": 10938,
+        "output_tokens": 14318,
+        "usage": "{\"completion_tokens\": 14318, \"prompt_tokens\": 10938, \"total_tokens\": 25256, \"completion_tokens_details\": {\"reasoning_tokens\": 9714}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "94717eae73114ee5843e141cf5071402",
+        "created": 1794899896.5953152,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 72889000,
+        "input_tokens": 15045,
+        "output_tokens": 14461,
+        "usage": "{\"completion_tokens\": 14461, \"prompt_tokens\": 15045, \"total_tokens\": 29506, \"completion_tokens_details\": {\"reasoning_tokens\": 7007}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "328a7055cfb948e3824e1915962c2aa9",
+        "created": 1794900194.8493674,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 18692000,
+        "input_tokens": 11164,
+        "output_tokens": 1882,
+        "usage": "{\"completion_tokens\": 1882, \"prompt_tokens\": 11164, \"total_tokens\": 13046, \"completion_tokens_details\": {\"reasoning_tokens\": 1761}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "e626f3e927254bdf8e02cc895eeeba16",
+        "created": 1794900248.8633747,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 70334000,
+        "input_tokens": 4798,
+        "output_tokens": 16384,
+        "usage": "{\"completion_tokens\": 16384, \"prompt_tokens\": 4798, \"total_tokens\": 21182, \"completion_tokens_details\": {\"reasoning_tokens\": 11679}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      },
+      {
+        "id": "2ee3e808a76e40c3ac11092b16ef327b",
+        "created": 1794900609.3324971,
+        "state": "settled",
+        "reserve": 1114112000,
+        "charged": 54810000,
+        "input_tokens": 4798,
+        "output_tokens": 12503,
+        "usage": "{\"completion_tokens\": 12503, \"prompt_tokens\": 4798, \"total_tokens\": 17301, \"completion_tokens_details\": {\"reasoning_tokens\": 7594}, \"prompt_tokens_details\": {\"cached_tokens\": 0}}"
+      }
+    ]
+  }
+}
