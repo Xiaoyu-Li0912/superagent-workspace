@@ -4,13 +4,15 @@ AIAA3102 Final Project
 
 Team: Xiaoyu Li, Qingfeng Li, Jun Yan
 
-> **Complete submission:** [Download the full submission ZIP](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/download/final-submission-20261202/superagent-submission-final.zip)
+> **Complete submission:** download both [submission and experiment records](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/download/final-submission-20261202/superagent-submission-final.zip)
+> and [pretrained encoders](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/download/final-submission-20261202/pretrained-encoders.zip),
 > or open the [release page](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/tag/final-submission-20261202).
-> The ZIP includes this submission's source, report, both complete selected runs,
-> frozen models, HPC logs, pretrained encoders, and result files. Extract it to
-> obtain the complete `superagent-submission-final/` directory. Git clone and
-> GitHub's automatic source archives contain the source snapshot only; use the
-> named release attachment for the complete experiment and model artifacts.
+> Extract both ZIP files into the same parent directory to obtain the complete
+> `superagent-submission-final/` folder. Together they include all source, the
+> report, both complete selected runs, frozen models, HPC logs, pretrained
+> encoders, and result files. Two attachments are used because GitHub limits
+> individual release assets to 2 GiB. Git clone and GitHub's automatic source
+> archives contain the source snapshot only, not these large artifacts.
 
 This system develops classification programs autonomously from a task description and training/validation data. It generates, executes, debugs and improves candidates, selects a model using validation results, freezes the selected solution, and performs an independent final test.
 
