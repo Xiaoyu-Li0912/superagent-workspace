@@ -4,12 +4,13 @@ AIAA3102 Final Project
 
 Team: Xiaoyu Li, Qingfeng Li, Jun Yan
 
-> GitHub distribution: this branch contains the final source, configurations,
-> English documentation and report, and small result/check files. The complete
-> course submission additionally includes `runs/`, `logs/` and `pretrained/`;
-> those large artifacts are not tracked here. Archived-run reproduction commands
-> require that complete submission. For a new experiment from this repository,
-> download the required encoders using Section 3 before starting search.
+> **Complete submission:** [Download the full submission ZIP](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/download/final-submission-20261202/superagent-submission-final.zip)
+> or open the [release page](https://github.com/Xiaoyu-Li0912/superagent-workspace/releases/tag/final-submission-20261202).
+> The ZIP includes this submission's source, report, both complete selected runs,
+> frozen models, HPC logs, pretrained encoders, and result files. Extract it to
+> obtain the complete `superagent-submission-final/` directory. Git clone and
+> GitHub's automatic source archives contain the source snapshot only; use the
+> named release attachment for the complete experiment and model artifacts.
 
 This system develops classification programs autonomously from a task description and training/validation data. It generates, executes, debugs and improves candidates, selects a model using validation results, freezes the selected solution, and performs an independent final test.
 
