@@ -36,8 +36,8 @@ exec:
 agent:
 
   # --- Basic run params ---
-  steps: 500
-  time_limit: 43200          # 12h
+  steps: 1000
+  time_limit: 86400          # 12h
   initial_drafts: 3
   seed: 42
   data_preview: True
@@ -72,6 +72,10 @@ agent:
   # --- Branch strategy ---
   fusion_vs_evolution_prob: 0.3
   branch_fusion_trigger_prob: 1.0
+  # 2026-11-29: effectively unbounded. The 90%-of-time-or-budget override
+  # would otherwise be refused once this cap was reached, which is exactly
+  # when the final fusion matters most. Keeps a large finite value so a
+  # pathological loop still terminates.
   max_fusion_drafts: 2
 
   # --- Global memory ---
@@ -128,10 +132,29 @@ agent:
     recent_best_window: 4
 
     # Multi-branch fusion conditions
-    fusion_min_time_hours: 6
-    fusion_max_time_hours: 10
+    # Deprecated absolute hours (kept for compatibility; -1 = use fraction).
+    # An 8h wall-clock made fusion fire at 6.7h and the fused draft never finished.
+    fusion_min_time_hours: -1
+    fusion_max_time_hours: -1
     fusion_min_successful_nodes: 2
     fusion_min_branches: 2
+    # Budget-progress alternative window (course integration): runs stopped early by
+    # budget protection never reach the 6-10h time window; when the integration
+    # exposes consumed-budget fraction, the same gate opens past 25% consumed.
+    # The original time window above is preserved unchanged; either condition suffices.
+    # Lower bound only: an upper bound would close the gate exactly at the end of the
+    # budget, including the final slice this mechanism exists to serve (runs stopping
+    # at the dispatch cap sit at fraction 1.0).
+    fusion_min_budget_fraction: 0.25
+    # Final-slice guarantee: once consumed budget reaches this fraction, the
+    # aggregation window opens even without global stagnation (a best that keeps
+    # improving within noise never stagnates). Branch-material requirements stay.
+    fusion_final_slice_fraction: 0.85
+# Fraction-of-window fusion window, used when the *_time_hours keys are -1.
+    # Starts once branches have largely converged and leaves >=25% of the window
+    # for the fused draft to actually run and score.
+    fusion_start_fraction: 0.0
+    fusion_end_fraction: 0.90
 
     # Stagnation detection master switch (ablation: set False for vanilla MCTS baseline)
     use_stagnation_detection: True

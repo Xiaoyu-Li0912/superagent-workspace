@@ -1,0 +1,253 @@
+test_budget_progress_includes_dispatch_cap_share (test_mlevolve.FusionConditionTests.test_budget_progress_includes_dispatch_cap_share)
+A run at its call limit must count as budget-exhausted even if RMB is low. ... ok
+test_budget_window_has_no_upper_bound_at_dispatch_cap (test_mlevolve.FusionConditionTests.test_budget_window_has_no_upper_bound_at_dispatch_cap)
+Regression: runs stopping at the dispatch cap sit at fraction 1.0, where a ... ok
+test_final_slice_opens_aggregation_without_global_stagnation (test_mlevolve.FusionConditionTests.test_final_slice_opens_aggregation_without_global_stagnation) ... ok
+test_mid_budget_still_requires_global_stagnation (test_mlevolve.FusionConditionTests.test_mid_budget_still_requires_global_stagnation) ... ok
+test_actual_stepwise_draft_review_parse_memory_and_best (test_mlevolve.MLEvolveTests.test_actual_stepwise_draft_review_parse_memory_and_best) ... [coldstart] model proposed 0 usable families (need 3); falling back to generic pool
+ok
+test_algorithm_defaults_are_not_overridden (test_mlevolve.MLEvolveTests.test_algorithm_defaults_are_not_overridden) ... ok
+test_budget_stop_bypasses_agent_retries (test_mlevolve.MLEvolveTests.test_budget_stop_bypasses_agent_retries) ... ok
+test_enabled_memory_initialization_failure_is_fatal (test_mlevolve.MLEvolveTests.test_enabled_memory_initialization_failure_is_fatal) ... ok
+test_host_cannot_hide_algorithm_overrides (test_mlevolve.MLEvolveTests.test_host_cannot_hide_algorithm_overrides) ... ok
+test_host_prompts_change_io_without_removing_agent_roles (test_mlevolve.MLEvolveTests.test_host_prompts_change_io_without_removing_agent_roles) ... ok
+test_missing_memory_fails_without_paid_calls (test_mlevolve.MLEvolveTests.test_missing_memory_fails_without_paid_calls) ... ok
+test_native_aggregation_time_window_is_not_shortened (test_mlevolve.MLEvolveTests.test_native_aggregation_time_window_is_not_shortened) ... ok
+test_native_diff_generation_applies_patch (test_mlevolve.MLEvolveTests.test_native_diff_generation_applies_patch) ... ok
+test_review_keeps_search_replace_schema (test_mlevolve.MLEvolveTests.test_review_keeps_search_replace_schema) ... ok
+test_scheduler_drains_running_workers_before_final_checkpoint (test_mlevolve.MLEvolveTests.test_scheduler_drains_running_workers_before_final_checkpoint) ... ok
+test_scheduler_retries_failed_task_and_counts_journal_nodes (test_mlevolve.MLEvolveTests.test_scheduler_retries_failed_task_and_counts_journal_nodes) ... ok
+test_stagnation_routes_to_evolution_and_fusion (test_mlevolve.MLEvolveTests.test_stagnation_routes_to_evolution_and_fusion) ... ok
+test_synthetic_pipeline_uses_native_parallel_search_and_freezes (test_mlevolve.MLEvolveTests.test_synthetic_pipeline_uses_native_parallel_search_and_freezes) ... INFO:MLEvolve:[AgentSearch] Global memory enabled and initialized at /tmp/tmp7howh5i2/pipeline/mlevolve/global_memory
+INFO:MLEvolve:Task description cleaned for code review
+INFO:MLEvolve:Generating Task desc: 
+  Task: classification. Evaluation metric: accuracy, maximize.
+
+============================================================
+**TASK AND METRIC ALIGNMENT REQUIREMENT**
+============================================================
+Your solution must stay aligned with the official competition task and official evaluation metric.
+- Local validation must evaluate the same core task as the final submission.
+- The reported `Final Validation Score` must use the official metric definition, or a task-faithful implementation of that same metric.
+- Do NOT simplify the task into an easier proxy objective just to obtain a higher local score.
+- Do NOT use a proxy metric as the main score for comparing solutions, ranking candidates, or selecting the best solution.
+- The prediction target, output semantics, and post-processing used in validation must remain aligned with the required submission format.
+- In short: task goal and metric must match the official specification; lazy task redefinition is forbidden.
+============================================================ 
+
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Starting pre-determination of metric optimization direction...
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Attempt 1/3 to determine metric direction...
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Pre-determination completed successfully:
+INFO:MLEvolve:  - lower_is_better = False
+INFO:MLEvolve:  - maximize = True
+INFO:MLEvolve:  - Reasoning: accuracy
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:All subsequent nodes MUST use maximize=True, otherwise they will be marked as buggy
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:📊 Exploration mode (weight=100.00%, time=0.0%)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=0, in_flight=0, limit=5
+INFO:MLEvolve:[select] → node 6b5a6e68a340408ca0c4cfd80adca182 (method=expand)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=0, in_flight=0, limit=5
+WARNING:MLEvolve:[coldstart] model proposed 0 usable families (need 3); falling back to generic pool
+INFO:MLEvolve:[coldstart] families for this run: ['gradient-boosted trees', 'linear or sparse models', 'neural network']
+INFO:MLEvolve:fetch_child_memory
+INFO:MLEvolve:current 6b5a6e68a340408ca0c4cfd80adca182 expected_child_count is 1.
+INFO:MLEvolve:Using stepwise generation route.
+INFO:MLEvolve:Step 1/3: data_processing_and_feature_engineering
+INFO:MLEvolve:Step 2/3: model_design
+INFO:MLEvolve:Step 3/3: training_evaluation
+INFO:MLEvolve:Merging all steps...
+INFO:MLEvolve:Stepwise generation completed.
+INFO:MLEvolve:[draft] → node 5c0ce53395264df98e60efbfdd75ea7b (branch=1)
+INFO:MLEvolve:[_run_single_step] Draft node 5c0ce53395264df98e60efbfdd75ea7b is locked.
+INFO:MLEvolve:Code review for node 5c0ce53395264df98e60efbfdd75ea7b: needs_revision=False
+INFO:MLEvolve:Reasoning: Approved
+INFO:MLEvolve:Code approved, using original code
+INFO:MLEvolve:Node 5c0ce53395264df98e60efbfdd75ea7b passed code review without changes
+INFO:MLEvolve:Node 5c0ce53395264df98e60efbfdd75ea7b code generated and reviewed, execution deferred
+INFO:MLEvolve:[step] 6b5a6e68a340408ca0c4cfd80adca182 → 5c0ce53395264df98e60efbfdd75ea7b: metric=None, best=None
+INFO:MLEvolve:[stats] step=1, nodes=1, branches=1, best=None
+INFO:MLEvolve:📊 Exploration mode (weight=100.00%, time=0.8%)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=1, in_flight=0, limit=5
+INFO:MLEvolve:[select] → node 6b5a6e68a340408ca0c4cfd80adca182 (method=expand)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=1, in_flight=0, limit=5
+INFO:MLEvolve:fetch_child_memory
+INFO:MLEvolve:current 6b5a6e68a340408ca0c4cfd80adca182 expected_child_count is 2.
+INFO:MLEvolve:Using stepwise generation route.
+INFO:MLEvolve:Step 1/3: data_processing_and_feature_engineering
+INFO:MLEvolve:Step 2/3: model_design
+INFO:MLEvolve:Step 3/3: training_evaluation
+INFO:MLEvolve:Merging all steps...
+INFO:MLEvolve:Stepwise generation completed.
+INFO:MLEvolve:[draft] → node 40a7238af40243beb73338d62109fdf7 (branch=2)
+INFO:MLEvolve:[_run_single_step] Draft node 40a7238af40243beb73338d62109fdf7 is locked.
+INFO:MLEvolve:Code review for node 40a7238af40243beb73338d62109fdf7: needs_revision=False
+INFO:MLEvolve:Reasoning: Approved
+INFO:MLEvolve:Code approved, using original code
+INFO:MLEvolve:Node 40a7238af40243beb73338d62109fdf7 passed code review without changes
+INFO:MLEvolve:Node 40a7238af40243beb73338d62109fdf7 code generated and reviewed, execution deferred
+INFO:MLEvolve:[step] 6b5a6e68a340408ca0c4cfd80adca182 → 40a7238af40243beb73338d62109fdf7: metric=None, best=None
+INFO:MLEvolve:[stats] step=1, nodes=1, branches=2, best=None
+INFO:MLEvolve:📊 Exploration mode (weight=100.00%, time=1.6%)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=2, in_flight=0, limit=5
+INFO:MLEvolve:[select] → node 6b5a6e68a340408ca0c4cfd80adca182 (method=expand)
+INFO:MLEvolve:[reached_child_limit] node 6b5a6e68a340408ca0c4cfd80adca182 regular_draft_count=2, in_flight=0, limit=5
+INFO:MLEvolve:fetch_child_memory
+INFO:MLEvolve:current 6b5a6e68a340408ca0c4cfd80adca182 expected_child_count is 3.
+INFO:MLEvolve:Using stepwise generation route.
+INFO:MLEvolve:Step 1/3: data_processing_and_feature_engineering
+INFO:MLEvolve:Step 2/3: model_design
+INFO:MLEvolve:Step 3/3: training_evaluation
+INFO:MLEvolve:Merging all steps...
+INFO:MLEvolve:Stepwise generation completed.
+INFO:MLEvolve:[draft] → node b90c73c7044c4a6a9be8557de986f0a4 (branch=3)
+INFO:MLEvolve:[_run_single_step] Draft node b90c73c7044c4a6a9be8557de986f0a4 is locked.
+INFO:MLEvolve:Code review for node b90c73c7044c4a6a9be8557de986f0a4: needs_revision=False
+INFO:MLEvolve:Reasoning: Approved
+INFO:MLEvolve:Code approved, using original code
+INFO:MLEvolve:Node b90c73c7044c4a6a9be8557de986f0a4 passed code review without changes
+INFO:MLEvolve:Node b90c73c7044c4a6a9be8557de986f0a4 code generated and reviewed, execution deferred
+INFO:MLEvolve:[step] 6b5a6e68a340408ca0c4cfd80adca182 → b90c73c7044c4a6a9be8557de986f0a4: metric=None, best=None
+INFO:MLEvolve:[stats] step=1, nodes=1, branches=3, best=None
+INFO:MLEvolve:Executing deferred node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:Agent is parsing execution results for node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:Saved code summary for node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:Node 5c0ce53395264df98e60efbfdd75ea7b metric direction validated: maximize=True
+INFO:MLEvolve:[parse] node 5c0ce53395264df98e60efbfdd75ea7b: PASS | metric=0.5
+INFO:MLEvolve:Node 5c0ce53395264df98e60efbfdd75ea7b execution completed: metric=0.5, is_buggy=False
+INFO:MLEvolve:[eval] node 5c0ce53395264df98e60efbfdd75ea7b: improvement=N/A, action=continue
+INFO:MLEvolve:Node 5c0ce53395264df98e60efbfdd75ea7b added to journal
+INFO:MLEvolve:Saved top1 submission for node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:[best] updated: node 5c0ce53395264df98e60efbfdd75ea7b, metric=0.5
+INFO:MLEvolve:Executing deferred node 40a7238af40243beb73338d62109fdf7
+INFO:MLEvolve:Agent is parsing execution results for node 40a7238af40243beb73338d62109fdf7
+INFO:MLEvolve:Saved code summary for node 40a7238af40243beb73338d62109fdf7
+INFO:MLEvolve:Node 40a7238af40243beb73338d62109fdf7 metric direction validated: maximize=True
+INFO:MLEvolve:[parse] node 40a7238af40243beb73338d62109fdf7: PASS | metric=0.5
+INFO:MLEvolve:Node 40a7238af40243beb73338d62109fdf7 execution completed: metric=0.5, is_buggy=False
+INFO:MLEvolve:[eval] node 40a7238af40243beb73338d62109fdf7: improvement=N/A, action=continue
+INFO:MLEvolve:Node 40a7238af40243beb73338d62109fdf7 added to journal
+INFO:MLEvolve:Saved top1 submission for node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:Saved top2 submission for node 40a7238af40243beb73338d62109fdf7
+INFO:MLEvolve:Executing deferred node b90c73c7044c4a6a9be8557de986f0a4
+INFO:MLEvolve:Agent is parsing execution results for node b90c73c7044c4a6a9be8557de986f0a4
+INFO:MLEvolve:Saved code summary for node b90c73c7044c4a6a9be8557de986f0a4
+INFO:MLEvolve:Node b90c73c7044c4a6a9be8557de986f0a4 metric direction validated: maximize=True
+INFO:MLEvolve:[parse] node b90c73c7044c4a6a9be8557de986f0a4: PASS | metric=0.5
+INFO:MLEvolve:Node b90c73c7044c4a6a9be8557de986f0a4 execution completed: metric=0.5, is_buggy=False
+INFO:MLEvolve:[eval] node b90c73c7044c4a6a9be8557de986f0a4: improvement=N/A, action=continue
+INFO:MLEvolve:Node b90c73c7044c4a6a9be8557de986f0a4 added to journal
+INFO:MLEvolve:Saved top1 submission for node 5c0ce53395264df98e60efbfdd75ea7b
+INFO:MLEvolve:Saved top2 submission for node 40a7238af40243beb73338d62109fdf7
+INFO:MLEvolve:Saved top3 submission for node b90c73c7044c4a6a9be8557de986f0a4
+ok
+test_transport_keeps_native_deepseek_reasoning_profile (test_mlevolve.MLEvolveTests.test_transport_keeps_native_deepseek_reasoning_profile) ... INFO:MLEvolve:[AgentSearch] Global memory enabled and initialized at /tmp/tmps_1d9a81/mlevolve/global_memory
+INFO:MLEvolve:Task description cleaned for code review
+INFO:MLEvolve:Generating Task desc: 
+  Task: classification. Evaluation metric: accuracy, maximize.
+
+============================================================
+**TASK AND METRIC ALIGNMENT REQUIREMENT**
+============================================================
+Your solution must stay aligned with the official competition task and official evaluation metric.
+- Local validation must evaluate the same core task as the final submission.
+- The reported `Final Validation Score` must use the official metric definition, or a task-faithful implementation of that same metric.
+- Do NOT simplify the task into an easier proxy objective just to obtain a higher local score.
+- Do NOT use a proxy metric as the main score for comparing solutions, ranking candidates, or selecting the best solution.
+- The prediction target, output semantics, and post-processing used in validation must remain aligned with the required submission format.
+- In short: task goal and metric must match the official specification; lazy task redefinition is forbidden.
+============================================================ 
+
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Starting pre-determination of metric optimization direction...
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Attempt 1/3 to determine metric direction...
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:Pre-determination completed successfully:
+INFO:MLEvolve:  - lower_is_better = False
+INFO:MLEvolve:  - maximize = True
+INFO:MLEvolve:  - Reasoning: accuracy
+INFO:MLEvolve:================================================================================
+INFO:MLEvolve:All subsequent nodes MUST use maximize=True, otherwise they will be marked as buggy
+INFO:MLEvolve:================================================================================
+ok
+test_two_phase_parallel_scheduler (test_mlevolve.MLEvolveTests.test_two_phase_parallel_scheduler)
+Drafts are generated first, then execution and search interleave. ... ok
+test_threshold_raised_to_noise_floor (test_mlevolve.NoiseThresholdTests.test_threshold_raised_to_noise_floor) ... ok
+test_unknown_validation_size_keeps_upstream_default (test_mlevolve.NoiseThresholdTests.test_unknown_validation_size_keeps_upstream_default) ... ok
+test_config_only_models_are_not_offered (test_mlevolve.PretrainedInventoryTests.test_config_only_models_are_not_offered) ... ok
+test_text_models_are_discovered_without_a_hardcoded_shortlist (test_mlevolve.PretrainedInventoryTests.test_text_models_are_discovered_without_a_hardcoded_shortlist) ... ok
+test_review_schema_accepts_null_metric (test_mlevolve.ResultParseSchemaTests.test_review_schema_accepts_null_metric) ... ok
+test_all_steps_are_produced (test_mlevolve.SchedulerSeparationTests.test_all_steps_are_produced) ... ok
+test_execution_never_runs_inside_generation_worker (test_mlevolve.SchedulerSeparationTests.test_execution_never_runs_inside_generation_worker) ... ok
+test_generation_stays_free_while_sandbox_is_busy (test_mlevolve.SchedulerSeparationTests.test_generation_stays_free_while_sandbox_is_busy) ... ok
+test_sandbox_execution_runs_serially (test_mlevolve.SchedulerSeparationTests.test_sandbox_execution_runs_serially) ... ok
+test_branch_index_uses_next_branch_id (test_mlevolve.XColdStartFamilyTests.test_branch_index_uses_next_branch_id) ... ok
+test_directive_names_family_and_embeds_references (test_mlevolve.XColdStartFamilyTests.test_directive_names_family_and_embeds_references) ... ok
+test_falls_back_when_model_output_is_unusable (test_mlevolve.XColdStartFamilyTests.test_falls_back_when_model_output_is_unusable) ... WARNING:MLEvolve:[coldstart] model proposed 0 usable families (need 3); falling back to generic pool
+ok
+test_model_proposal_is_used_when_usable (test_mlevolve.XColdStartFamilyTests.test_model_proposal_is_used_when_usable) ... INFO:MLEvolve:[coldstart] model proposed 3 families: ['alpha family', 'beta family', 'gamma family']
+ok
+test_no_directive_for_single_branch (test_mlevolve.XColdStartFamilyTests.test_no_directive_for_single_branch) ... ok
+test_normalise_dedupes_and_drops_junk (test_mlevolve.XColdStartFamilyTests.test_normalise_dedupes_and_drops_junk) ... ok
+test_pads_to_requested_branch_count (test_mlevolve.XColdStartFamilyTests.test_pads_to_requested_branch_count) ... INFO:MLEvolve:[coldstart] model proposed 3 families: ['alpha', 'beta', 'gamma']
+ok
+test_parallel_count_defaults_to_one (test_mlevolve.XColdStartFamilyTests.test_parallel_count_defaults_to_one) ... ok
+test_parses_json_in_various_shapes (test_mlevolve.XColdStartFamilyTests.test_parses_json_in_various_shapes) ... ok
+test_research_is_mandatory_for_every_family (test_mlevolve.XColdStartFamilyTests.test_research_is_mandatory_for_every_family) ... INFO:MLEvolve:[coldstart] model proposed 3 families: ['alpha', 'beta', 'gamma']
+ok
+test_families_are_proposed_once_per_run (test_mlevolve.YTwoMomentRetrievalTests.test_families_are_proposed_once_per_run) ... INFO:MLEvolve:[coldstart] families for this run: ['F0', 'F1', 'F2']
+ok
+test_no_families_when_running_single_branch (test_mlevolve.YTwoMomentRetrievalTests.test_no_families_when_running_single_branch) ... ok
+test_accepts_valid_code (test_mlevolve.ZDiffPatchGuardTests.test_accepts_valid_code) ... ok
+test_does_not_blame_patch_when_original_already_invalid (test_mlevolve.ZDiffPatchGuardTests.test_does_not_blame_patch_when_original_already_invalid)
+Fixtures/partial stubs: only a regression from valid code is rejected. ... ok
+test_empty_code_rejected (test_mlevolve.ZDiffPatchGuardTests.test_empty_code_rejected) ... ok
+test_marker_inside_string_literal_is_tolerated (test_mlevolve.ZDiffPatchGuardTests.test_marker_inside_string_literal_is_tolerated) ... ok
+test_rejects_leaked_conflict_markers (test_mlevolve.ZDiffPatchGuardTests.test_rejects_leaked_conflict_markers) ... ok
+test_rejects_unparseable_code (test_mlevolve.ZDiffPatchGuardTests.test_rejects_unparseable_code) ... ok
+test_separator_strings_are_not_false_positives (test_mlevolve.ZDiffPatchGuardTests.test_separator_strings_are_not_false_positives) ... ok
+test_default_backend_preserves_bubblewrap (test_runner.SandboxCommandTests.test_default_backend_preserves_bubblewrap) ... ok
+test_singularity_mounts_and_limits (test_runner.SandboxCommandTests.test_singularity_mounts_and_limits) ... ok
+test_singularity_requires_explicit_configuration (test_runner.SandboxCommandTests.test_singularity_requires_explicit_configuration) ... ok
+test_unknown_backend_rejected (test_runner.SandboxCommandTests.test_unknown_backend_rejected) ... ok
+test_chat_normalization (test_runtime.ArtifactTests.test_chat_normalization) ... ok
+test_frozen_hashes_detect_changes (test_runtime.ArtifactTests.test_frozen_hashes_detect_changes) ... ok
+test_prediction_uses_frozen_run_resources_with_legacy_defaults (test_runtime.ArtifactTests.test_prediction_uses_frozen_run_resources_with_legacy_defaults) ... ok
+test_search_initialization_failure_preserves_cost_and_failure_summary (test_runtime.ArtifactTests.test_search_initialization_failure_preserves_cost_and_failure_summary) ... ok
+test_concurrent_reservations_and_settlement (test_runtime.BudgetTests.test_concurrent_reservations_and_settlement) ... ok
+test_concurrent_reservations_count_unknown_and_inflight_against_cap (test_runtime.BudgetTests.test_concurrent_reservations_count_unknown_and_inflight_against_cap) ... ok
+test_policy_immutable_and_rounding (test_runtime.BudgetTests.test_policy_immutable_and_rounding) ... ok
+test_unknown_persists_and_halts (test_runtime.BudgetTests.test_unknown_persists_and_halts) ... ok
+test_unknown_recovery_policy_is_persistent_and_immutable (test_runtime.BudgetTests.test_unknown_recovery_policy_is_persistent_and_immutable) ... ok
+test_dev_never_needs_test_and_labels_not_exported_to_val (test_runtime.DataTests.test_dev_never_needs_test_and_labels_not_exported_to_val) ... ok
+test_predictions_order_domain_and_zero (test_runtime.DataTests.test_predictions_order_domain_and_zero) ... ok
+test_authentication_error_is_fatal_and_http_status_is_sanitized (test_runtime.GatewayTests.test_authentication_error_is_fatal_and_http_status_is_sanitized) ... ok
+test_certificate_errors_are_fatal_whether_wrapped_or_direct (test_runtime.GatewayTests.test_certificate_errors_are_fatal_whether_wrapped_or_direct) ... ok
+test_circuit_allows_only_one_probe_and_stale_success_cannot_close_it (test_runtime.GatewayTests.test_circuit_allows_only_one_probe_and_stale_success_cannot_close_it) ... ok
+test_configured_timeout_and_output_cap_are_sent_to_provider (test_runtime.GatewayTests.test_configured_timeout_and_output_cap_are_sent_to_provider) ... ok
+test_content_json_error_keeps_settled_usage_and_does_not_retry_transport (test_runtime.GatewayTests.test_content_json_error_keeps_settled_usage_and_does_not_retry_transport) ... ok
+test_deadline_prevents_retry_after_first_failed_dispatch (test_runtime.GatewayTests.test_deadline_prevents_retry_after_first_failed_dispatch) ... ok
+test_empty_output_retries_with_variation_then_serves_from_cache (test_runtime.GatewayTests.test_empty_output_retries_with_variation_then_serves_from_cache) ... ok
+test_exhausted_request_does_not_poison_other_search_branches (test_runtime.GatewayTests.test_exhausted_request_does_not_poison_other_search_branches) ... ok
+test_generation_preserves_temperature_schema_and_stops_on_unknown_usage (test_runtime.GatewayTests.test_generation_preserves_temperature_schema_and_stops_on_unknown_usage) ... ok
+test_http_504_can_recover_without_claiming_failed_request_was_free (test_runtime.GatewayTests.test_http_504_can_recover_without_claiming_failed_request_was_free) ... ok
+test_invalid_response_envelope_is_unknown_but_recoverable (test_runtime.GatewayTests.test_invalid_response_envelope_is_unknown_but_recoverable) ... ok
+test_missing_usage_and_wrong_model_are_not_retried (test_runtime.GatewayTests.test_missing_usage_and_wrong_model_are_not_retried) ... ok
+test_provider_options_cannot_override_reserved_output_limit (test_runtime.GatewayTests.test_provider_options_cannot_override_reserved_output_limit) ... ok
+test_recovery_cannot_exceed_budget_or_dispatch_limit (test_runtime.GatewayTests.test_recovery_cannot_exceed_budget_or_dispatch_limit) ... ok
+test_timeout_recovers_with_independent_reservations_and_audit_links (test_runtime.GatewayTests.test_timeout_recovers_with_independent_reservations_and_audit_links) ... ok
+test_timeout_retains_reservation_and_never_retries (test_runtime.GatewayTests.test_timeout_retains_reservation_and_never_retries) ... ok
+test_transport_usage_and_no_reasoning_execution (test_runtime.GatewayTests.test_transport_usage_and_no_reasoning_execution) ... ok
+test_unknown_calls_booked_at_team_estimate (test_runtime.GatewayTests.test_unknown_calls_booked_at_team_estimate) ... ok
+test_unknown_estimate_never_exceeds_worst_case_reservation (test_runtime.GatewayTests.test_unknown_estimate_never_exceeds_worst_case_reservation) ... ok
+test_unknown_limit_stops_repeated_failures_without_fourth_dispatch (test_runtime.GatewayTests.test_unknown_limit_stops_repeated_failures_without_fourth_dispatch) ... ok
+test_filesystem_network_secrets_and_reload (test_runtime.SandboxTests.test_filesystem_network_secrets_and_reload) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 51.669s
+
+OK

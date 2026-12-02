@@ -48,12 +48,6 @@ def run_search(root, task, data_root, run, runtime, policy):
     write_json(run / "runtime.json", runtime)
     write_json(run / "task.json", task)
     write_json(run / "model_policy.json", policy)
-    write_json(run / "source_hashes.json", file_manifest(root / "src"))
-    write_json(run / "upstream_source_hashes.json", {
-        name: digest for name, digest in file_manifest(root / "third_party/MLEvolve").items()
-        if ".git" not in Path(name).parts and "__pycache__" not in Path(name).parts
-        and not name.endswith(".pyc")
-    })
     (run / "environment.txt").write_text(subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True), encoding="utf-8")
     audit.event("run_started", formal_cap_rmb=20, authorized_experiment_cap_rmb=runtime["budget_rmb"])
     sandbox = Sandbox(runtime["candidate_timeout_seconds"], runtime["candidate_memory_mb"], runtime["candidate_cpus"])
@@ -66,9 +60,24 @@ def run_search(root, task, data_root, run, runtime, policy):
     try:
         gateway = Gateway(policy, ledger, audit, runtime["max_output_tokens"], runtime.get("request_timeout_seconds", 240),
                           runtime.get("network_retry_attempts", 0), runtime.get("network_retry_backoff_seconds", 0),
-                          runtime.get("network_cooldown_seconds", 0))
+                          runtime.get("network_cooldown_seconds", 0),
+                          content_retry_attempts=runtime.get("content_retry_attempts", 2),
+                          unknown_estimate_rmb=runtime.get("unknown_call_estimate_rmb"))
         gateway.deadline = time.monotonic() + runtime["time_limit_seconds"]
-        search = create_search(root / "third_party/MLEvolve", run, runtime, profile, task["description"], gateway, results, audit)
+        n_val = None
+        try:
+            n_val = int(len(np.load(run / "private/validation_labels.npy", allow_pickle=False)))
+        except Exception:
+            n_val = None
+        error_researcher = None
+        # Web retrieval removed 2026-11-29. It hit 100% on its own scoreboard but
+        # 5 of 8 returned repos had zero stars and nothing to do with the task, and
+        # no candidate solution.py referenced any of them. Cold-start method-family
+        # proposal stays: three distinct families were assigned to three branches
+        # and that part did work.
+
+        search = create_search(root / "third_party/MLEvolve", run, runtime, profile, task["description"], gateway, results, audit,
+                               n_val=n_val, error_researcher=error_researcher)
     except BaseException as error:
         cost = ledger.summary()
         reason = getattr(gateway, "stop_reason", None) or "initialization_error"
@@ -157,10 +166,14 @@ def run_search(root, task, data_root, run, runtime, policy):
     best = results[search.best_node.id]
     freeze(Path(best.artifact_dir), run, best.to_dict())
     verify_frozen(run)
+    research_stats = error_researcher.stats() if error_researcher is not None else None
+    if research_stats is not None:
+        write_json(run / "error_research.json", research_stats)
     summary = {"status": "frozen", "stop_reason": stop, "candidates": len(results), "valid_candidates": len(valid),
                "failed_candidates": sum(r.status != "valid" for r in results.values()),
                "completed_steps": len(search.journal) - 1,
-               "best_candidate": best.candidate_id, "validation_accuracy": best.metric, "cost": ledger.summary()}
+               "best_candidate": best.candidate_id, "validation_accuracy": best.metric, "cost": ledger.summary(),
+               "error_research": research_stats}
     write_json(run / "summary.json", summary)
     write_json(run / "checkpoint.json", summary)
     audit.event("run_frozen", candidate_id=best.candidate_id, stop_reason=stop)

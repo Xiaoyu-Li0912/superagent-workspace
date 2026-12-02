@@ -1,0 +1,24 @@
+[predict] data=/data model=/model out=/output/predictions.csv
+[predict] classes=[0, 1] positive_index=1
+[embed-cache] loaded 14428 vectors from /model/embedding_cache.pkl
+[encoder] transformers BAAI/bge-base-en-v1.5 (pool=cls, views=['last_mean', 'last4_mean', 'cls_last'], dim=2304)
+[embed-cache] loaded 14428 vectors from /model/embedding_cache_2.pkl
+[encoder] transformers mixedbread-ai/mxbai-embed-large-v1 (pool=cls, views=['last_mean', 'last4_mean', 'cls_last'], dim=3072)
+[data] predict rows=3232 cols=['headline_A', 'headline_B']
+[embed-cache] WARNING could not save /model/embedding_cache.pkl: OSError: [Errno 30] Read-only file system: '/model/embedding_cache.pkl.tmp'
+[encoder] encoded 3177 new texts (cache size 17605)
+[embed-cache] WARNING could not save /model/embedding_cache.pkl: OSError: [Errno 30] Read-only file system: '/model/embedding_cache.pkl.tmp'
+[encoder] encoded 3053 new texts (cache size 20658)
+[embed-cache] WARNING could not save /model/embedding_cache_2.pkl: OSError: [Errno 30] Read-only file system: '/model/embedding_cache_2.pkl.tmp'
+[encoder] encoded 3177 new texts (cache size 17605)
+[embed-cache] WARNING could not save /model/embedding_cache_2.pkl: OSError: [Errno 30] Read-only file system: '/model/embedding_cache_2.pkl.tmp'
+[encoder] encoded 3053 new texts (cache size 20658)
+[predict] X shape=(3232, 10776)
+[model] SymmetricEmbeddingDifferenceClassifier feat_dim=10776 hidden=(144,) dropout=0.6 params=1,552,032
+[model] loaded feat_dim=10776 from /model/seed_0
+[model] SymmetricEmbeddingDifferenceClassifier feat_dim=10776 hidden=(144,) dropout=0.6 params=1,552,032
+[model] loaded feat_dim=10776 from /model/seed_1
+[model] SymmetricEmbeddingDifferenceClassifier feat_dim=10776 hidden=(144,) dropout=0.6 params=1,552,032
+[model] loaded feat_dim=10776 from /model/seed_2
+[predict] averaged logits over 3 model(s)
+[predict] wrote 3232 rows to /output/predictions.csv (positive rate=0.499)

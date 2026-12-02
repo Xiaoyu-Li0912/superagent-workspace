@@ -77,6 +77,10 @@ class SearchConfig:
     fusion_min_successful_nodes: int
     fusion_min_branches: int
     use_stagnation_detection: bool = True
+    # Fraction-of-window fusion gate (2026-11-29). Used when the hour keys are
+    # negative, so the trigger scales with whatever search window is configured.
+    fusion_start_fraction: float = 0.40
+    fusion_end_fraction: float = 0.75
 
 @dataclass
 class AgentConfig:

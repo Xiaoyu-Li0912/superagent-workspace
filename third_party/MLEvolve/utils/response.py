@@ -61,6 +61,31 @@ def trim_long_string(string, threshold=5100, k=2500):
     return f"{first_k_chars}\n ... [{truncated_len} characters truncated] ... \n{last_k_chars}"
 
 
+_FENCE_LINE = re.compile(r"^\s*```[A-Za-z0-9_+-]*\s*$", re.MULTILINE)
+
+
+def strip_code_fences(code: str) -> str:
+    """Remove Markdown fence lines that survived extraction.
+
+    A model answer usually wraps code in ```python ... ```. The paired regex in
+    extract_code requires both fences; when the answer is truncated and the
+    closing fence is gone, the fallback path keeps the opening fence as content
+    and the script starts with '```python' — a SyntaxError on line 1 that
+    discards the whole candidate (observed: 2 of 4 candidates in one run).
+
+    Stripping every line that consists only of a fence marker is safe for real
+    Python: a bare ``` line is never valid code, while triple-quoted strings
+    always carry content or are indented inside a statement.
+    """
+    if "```" not in code:
+        return code
+    cleaned = _FENCE_LINE.sub("", code)
+    # An opening fence may share its line with the first statement.
+    cleaned = re.sub(r"^\s*```(?:python|py)?\s*", "", cleaned, count=1)
+    cleaned = re.sub(r"\s*```\s*$", "", cleaned)
+    return cleaned
+
+
 def extract_code(text):
     parsed_codes = []
 
@@ -78,7 +103,11 @@ def extract_code(text):
     valid_code_blocks = [
         format_code(c) for c in parsed_codes if is_valid_python_script(c)
     ]
-    return format_code("\n\n".join(valid_code_blocks))
+    merged = format_code("\n\n".join(valid_code_blocks))
+    # Fences can survive the fallback path above; strip them so the merged
+    # script is at least syntactically loadable.
+    merged = strip_code_fences(merged)
+    return format_code(merged) if merged else merged
 
 
 def extract_text_up_to_code(s):

@@ -1,0 +1,2 @@
+[    2.8s] predict rows=2537
+[    3.1s] wrote /output/predictions.csv  members=['hgb', 'et']  weights=[0.678, 0.322]  thr=0.500

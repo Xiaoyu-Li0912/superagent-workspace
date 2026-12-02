@@ -21,7 +21,7 @@ from agents import (
     result_parse_agent,
 )
 from engine import node_selection, evaluation, execution, solution_manager
-from engine.conditions import is_branch_stagnant
+from engine.conditions import is_branch_stagnant, budget_fraction
 from utils.data_preview import clean_task_desc
 
 logger = logging.getLogger("MLEvolve")
@@ -176,6 +176,13 @@ class AgentSearch:
                     if self.search_start_time:
                         elapsed_time = time.time() - self.search_start_time
                         if elapsed_time >= self.acfg.time_limit / 2:
+                            can_use_fusion = True
+                    if not can_use_fusion:
+                        # Budget-progress alternative for short-budget runs that can
+                        # never reach the original half-of-time-limit gate.
+                        fraction = budget_fraction(self)
+                        min_fraction = float(getattr(self.scfg, "fusion_min_budget_fraction", 0.25))
+                        if fraction is not None and fraction >= min_fraction:
                             can_use_fusion = True
                     is_from_topk = getattr(parent_node, '_topk_triggered', False)
                     stagnation_threshold = self.scfg.topk_stagnation_threshold if is_from_topk else self.scfg.branch_stagnation_threshold

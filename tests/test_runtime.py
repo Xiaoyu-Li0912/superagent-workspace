@@ -251,6 +251,35 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(ledger.summary()["output_tokens"], 100)
             self.assertEqual(ledger.summary()["unresolved_calls"], 0)
 
+    def test_empty_output_retries_with_variation_then_serves_from_cache(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 10000}
+        empty = {"model": policy["model"], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+                 "choices": [{"finish_reason": "stop", "message": {"content": ""}}]}
+        good = {"model": policy["model"], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+                "choices": [{"finish_reason": "stop", "message": {"content": "recovered answer"}}]}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 1, 1, 4)
+            gateway = Gateway(policy, ledger, Audit(root), content_retry_attempts=2)
+            with patch("urllib.request.urlopen",
+                       side_effect=[BytesIO(json.dumps(empty).encode()), BytesIO(json.dumps(good).encode())]) as transport:
+                self.assertEqual(gateway.call([{"role": "user", "content": "test"}]), "recovered answer")
+                self.assertEqual(transport.call_count, 2)
+                first = json.loads(transport.call_args_list[0].args[0].data)
+                second = json.loads(transport.call_args_list[1].args[0].data)
+                self.assertEqual(first["messages"], second["messages"][:-1])
+                self.assertTrue(second["messages"][-1]["content"].startswith("Your previous response"))
+                self.assertNotEqual(first["temperature"], second["temperature"])
+            # identical re-dispatch after the varied success is served from the local cache
+            with patch("urllib.request.urlopen", side_effect=AssertionError("cache hit expected")) as transport:
+                self.assertEqual(gateway.call([{"role": "user", "content": "test"}]), "recovered answer")
+                transport.assert_not_called()
+            summary = ledger.summary()
+            self.assertEqual(len(summary["calls"]), 2)
+            self.assertEqual(summary["unresolved_calls"], 0)
+
     def test_configured_timeout_and_output_cap_are_sent_to_provider(self):
         policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
                   "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
@@ -273,6 +302,37 @@ class GatewayTests(unittest.TestCase):
                 gateway.call([], max_tokens=32768)
                 self.assertEqual(json.loads(transport.call_args.args[0].data)["max_tokens"], 16384)
 
+    def test_unknown_calls_booked_at_team_estimate(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 200000}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 20, 1, 4, max_unknown_calls=1000000)
+            gateway = Gateway(policy, ledger, Audit(root), unknown_estimate_rmb=0.18)
+            with patch("urllib.request.urlopen", side_effect=TimeoutError):
+                with self.assertRaises(TransientLLMError):
+                    gateway.call([])
+            cost = ledger.summary()
+            self.assertEqual(cost["unresolved_calls"], 1)
+            self.assertAlmostEqual(cost["unknown_reserved_rmb"], 0.18, places=6)
+            # budget accounting keeps the estimate, not the worst-case reservation
+            self.assertAlmostEqual(cost["charged_or_reserved_rmb"], 0.18, places=6)
+
+    def test_unknown_estimate_never_exceeds_worst_case_reservation(self):
+        policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
+                  "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
+                  "context_tokens_upper_bound": 10000}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"SUPERAGENT_API_KEY": "offline-test"}):
+            root = Path(directory)
+            ledger = Ledger(root / "cost.sqlite", 20, 1, 4, max_unknown_calls=1000000)
+            gateway = Gateway(policy, ledger, Audit(root), unknown_estimate_rmb=0.18)
+            with patch("urllib.request.urlopen", side_effect=TimeoutError):
+                with self.assertRaises(TransientLLMError):
+                    gateway.call([])
+            # reservation (0.042768) < estimate (0.18): never book more than worst case
+            self.assertAlmostEqual(ledger.summary()["unknown_reserved_rmb"], 0.042768, places=6)
+
     def test_timeout_retains_reservation_and_never_retries(self):
         policy = {"verified": True, "release_date": "2026-10-17", "cutoff_date": "2026-10-21",
                   "official_family": "DeepSeek", "model": "DeepSeek-V4.1-Flash",
@@ -291,6 +351,9 @@ class GatewayTests(unittest.TestCase):
             self.assertEqual(ledger.summary()["unresolved_calls"], 1)
             self.assertAlmostEqual(ledger.summary()["charged_or_reserved_rmb"], 0.075536)
 
+
+class WebToolsTests(unittest.TestCase):
+    """Offline tests for supervisor-side error research (network patched out)."""
 
 class BudgetTests(unittest.TestCase):
     def test_unknown_recovery_policy_is_persistent_and_immutable(self):
@@ -407,6 +470,8 @@ class ArtifactTests(unittest.TestCase):
             self.assertEqual(summary["stop_reason"], "initialization_error")
             self.assertEqual(summary["cost"]["calls"], [])
             self.assertTrue((run / "cost_summary.json").exists())
+            self.assertFalse((run / "source_hashes.json").exists())
+            self.assertFalse((run / "upstream_source_hashes.json").exists())
 
     def test_prediction_uses_frozen_run_resources_with_legacy_defaults(self):
         from superagent.orchestrator import predict
@@ -444,7 +509,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual([v["role"] for v in value], ["system", "user", "assistant"])
 
 
-@unittest.skipUnless(sys.platform == "linux", "Requires Linux bubblewrap")
+@unittest.skipUnless(sys.platform == "linux", "Requires Linux candidate sandbox")
 class SandboxTests(unittest.TestCase):
     def test_filesystem_network_secrets_and_reload(self):
         from superagent.runner import Sandbox
@@ -453,9 +518,16 @@ from pathlib import Path
 import pandas as pd
 p=argparse.ArgumentParser(); p.add_argument('mode'); p.add_argument('--data'); p.add_argument('--model'); p.add_argument('--output'); a=p.parse_args()
 assert 'SUPERAGENT_API_KEY' not in os.environ
-assert not Path('/mnt').exists() and not Path('/home').exists()
+assert os.environ['HOME'] == '/tmp'
+for directory in ('/mnt', '/home'):
+    assert not Path(directory).exists() or not any(Path(directory).iterdir())
 assert not Path('/data/validation_labels.npy').exists()
 assert not Path('/data/y_test.npy').exists()
+assert {name for _, name in socket.if_nameindex()} <= {'lo'}
+try:
+    (Path(a.data)/'forbidden-write').write_text('must fail')
+except OSError: pass
+else: raise RuntimeError('Input data is writable')
 try:
     socket.create_connection(('1.1.1.1',443),timeout=1)
 except OSError: pass
@@ -464,6 +536,10 @@ if a.mode=='train':
     y=pd.read_csv(Path(a.data)/'labels.csv'); (Path(a.model)/'label.json').write_text(json.dumps(int(y.label.mode()[0])))
 else:
     assert not (Path(a.data)/'labels.csv').exists()
+    try:
+        (Path(a.model)/'forbidden-write').write_text('must fail')
+    except OSError: pass
+    else: raise RuntimeError('Prediction model is writable')
     label=json.loads((Path(a.model)/'label.json').read_text())
     x=pd.read_csv(Path(a.data)/'features.csv'); pd.DataFrame({'row_id':range(len(x)), 'prediction':[label]*len(x)}).to_csv(a.output,index=False)
 '''

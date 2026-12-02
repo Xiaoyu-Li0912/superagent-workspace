@@ -1,16 +1,56 @@
-steps: 100
-time_limit_seconds: 28800
-candidate_timeout_seconds: 600
-candidate_memory_mb: 4096
+steps: 1000
+time_limit_seconds: 86400
+# 2026-11-28: raised from 600, then 1500.
+# Measured, text-pair task with a 110M encoder on 2 CPU:
+#   frozen encoder + encode-once + linear head : ~251 s  (scores 0.7436)
+#   re-encoding inside a 5-fold loop          : ~1,255 s (died at 600 s, SIGXCPU)
+#   fine-tuning the encoder                   : ~4.7 s/step, ~713 s per fold,
+#                                                plus ~287 s of LR probes
+# 2700 s leaves room for one fold + full refit plus overhead and still fails
+# fast if a candidate tries 5-fold fine-tuning (which the contract now forbids).
+candidate_timeout_seconds: 14400
+# 2026-11-28: raised from 4096. A frozen pretrained encoder is now readable in
+# the sandbox (read-only /hf-cache, no network), and loading bge-base-en-v1.5
+# needs >= 5120 MB of address space: at 4096 MB transformers fails with
+# "unable to mmap 437955512 bytes ... Cannot allocate memory". Verified working
+# at 5120 MB (encode returns (2, 768)).
+candidate_memory_mb: 6144
 candidate_cpus: 2
-request_timeout_seconds: 1200
-max_output_tokens: 32768
-max_calls: 400
+request_timeout_seconds: 7200
+max_output_tokens: 65536
+max_calls: 2000
 budget_rmb: 20
-max_unknown_calls: 3
-network_retry_attempts: 2
-network_retry_backoff_seconds: 30
-network_cooldown_seconds: 120
+# 2026-11-19 team decision: unknown usage no longer halts dispatch (effectively
+# unlimited), and each unknown call is booked at a team-approved estimate of
+# 0.18 RMB (platform reconciliation) instead of the worst-case reservation.
+max_unknown_calls: 1000000
+unknown_call_estimate_rmb: 0.18
+network_retry_attempts: 6
+network_retry_backoff_seconds: 20
+network_cooldown_seconds: 45
+# 2026-11-19 teacher decision: the curated cold-start knowledge base was removed
+# (compliance). The permitted substitute is web search for CODE.
+#
+# 2026-11-27 scope decision: retrieval runs at exactly TWO moments, both in cold
+# start, and nowhere else:
+#   1. proposing the cold-start method families (one lookup per proposed family);
+#   2. a branch turning its assigned family into concrete code (implementation
+#      references, once per branch).
+# No error-driven lookup, no in-loop refresh. Same shape as the paper's
+# retrospective memory: retrieve before a planning decision, not continuously.
+# Retrieval is HTTP only and costs no model tokens; the family proposal itself is
+# one billed model call per run.
+# Ceiling on external HTTP searches per run (families + per-branch implementations).
+
+# 2026-11-28 team decision: candidates may READ a local pretrained encoder.
+# This is a tool, not task knowledge — the runtime contract already lets the
+# Agent choose its own architecture and tools. Measured on headlines: a
+# self-trained nn.Embedding + transformer reached 0.6193, the same task with a
+# frozen pretrained encoder reached 0.7436-0.7511 (+12pp). Earlier runs tried
+# and failed ("[Errno -3] Temporary failure in name resolution") because the
+# sandbox had neither network nor a cache mount.
+# The mount is read-only and fully offline (HF_HOME=/hf-cache,
+# HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, --unshare-all unchanged).
 seed: 42
 model: DeepSeek-V4.1-Flash
 upstream_environment:

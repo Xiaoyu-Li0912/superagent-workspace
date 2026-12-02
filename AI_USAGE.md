@@ -1,0 +1,9 @@
+# AI Tool Usage Statement
+
+OpenAI Codex assisted with understanding the upstream implementation, discussing system design, implementing and reviewing course adapters, designing regression tests, configuring HPC deployment, checking experiment status, analyzing logs, and preparing documentation and the report. Team members are responsible for reviewing the submission and understanding and explaining the system, experiments and references.
+
+Development assistance is distinct from the autonomous agent used during experiments. The configured runtime model, `DeepSeek-V4.1-Flash`, proposes method families, writes and modifies candidate programs, analyzes execution feedback, and plans subsequent search. The supervisor records model calls and costs. Candidate programs execute in an isolated environment; validation scores are computed independently by the supervisor rather than accepted from LLM claims.
+
+The prebuilt cold-start knowledge base is retained. The adapter uses the unmatched exact lookup key `course_classification`, so its modeling guidance is not injected into candidate prompts. Autonomous method-family proposals and within-run experience memory remain active; a generic family-label pool provides a fallback if proposals fail. Pretrained encoders are separate tools documented in the README and are not described as models trained from scratch.
+
+The reported results come from each selected autonomous run; the search engine selected the final candidate during execution. Submission preparation did not rerun search or reopen course test labels. Reproduction checks loaded frozen solutions and unlabeled features without feeding results back into search. Historical ledgers, candidate scores and frozen weights were not rewritten, and no substitute execution logs were generated. Report text and tables were prepared from the retained records and reviewed as team work.

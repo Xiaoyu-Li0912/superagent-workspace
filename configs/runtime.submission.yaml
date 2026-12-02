@@ -1,0 +1,20 @@
+# Matches runtime.json in both selected formal 15-hour experiments.
+steps: 1000
+time_limit_seconds: 54000
+candidate_timeout_seconds: 14400
+candidate_memory_mb: 12288
+candidate_cpus: 2
+request_timeout_seconds: 7200
+max_output_tokens: 65536
+max_calls: 2000
+budget_rmb: 20
+max_unknown_calls: 1000000
+unknown_call_estimate_rmb: 0.18
+network_retry_attempts: 6
+network_retry_backoff_seconds: 20
+network_cooldown_seconds: 45
+seed: 42
+model: DeepSeek-V4.1-Flash
+upstream_environment:
+  agent.search.num_gpus: 0
+  agent.memory_embedding_device: cpu
